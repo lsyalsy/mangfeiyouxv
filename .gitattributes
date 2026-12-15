@@ -1,6 +1,9 @@
 * text=auto
 *.sh text eol=lf
 *.py text eol=lf
+# Event manifests and generated event JSON are hash-addressed byte artifacts.
+# Never let core.autocrlf rewrite their working-tree line endings on checkout.
+*.json text eol=lf
 *.cmd text eol=crlf
 *.bat text eol=crlf
 *.ps1 text eol=crlf
