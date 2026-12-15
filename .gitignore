@@ -33,7 +33,10 @@ __pycache__/
 /源码/ros2_ws/install/
 /源码/ros2_ws/log/
 /源码/platform/dist/
-/源码/platform/public/
+# 网页实际加载的 live-orchard 模型/贴图/场景数据直接入库；
+# 其余 public 内容仍视为本地构建资源。
+/源码/platform/public/*
+!/源码/platform/public/live-orchard/
 /源码/platform/backups/
 /源码/platform/runtime/
 

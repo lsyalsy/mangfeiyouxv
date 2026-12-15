@@ -113,7 +113,7 @@
 | `dji_m350_with_zenmuse_l2_lidar_scanner.glb` | johnnokomis | https://sketchfab.com/3d-models/dji-m350-with-zenmuse-l2-lidar-scanner-6221a8447eb34495b6f9173c88e5991b | 846,809 面；照片扫描模型带白色垫板/地面残留，尚未删除 |
 | `construction_worker_in_orange_safety_vest.glb` | restore50 | https://sketchfab.com/3d-models/construction-worker-in-orange-safety-vest-1a97c94b13114a1cac814e063da45399 | 239,650 面，静态无骨骼 |
 | `casual_confidence.glb` | restore50 | https://sketchfab.com/3d-models/casual-confidence-892e69bfa04d407f97b21c01be6cc015 | 194,269 面，已下载但未放入当前场景 |
-| `quadcopter_dji_matrice_300_rtk.glb` | 19vitali99 | https://sketchfab.com/3d-models/quadcopter-dji-matrice-300-rtk-6677d02d66df4b73aad0d8e7bb9e3d9c | 904,036 面、34 材质；已下载但未放入当前场景 |
+| `quadcopter_dji_matrice_300_rtk.glb` | 19vitali99 | https://sketchfab.com/3d-models/quadcopter-dji-matrice-300-rtk-6677d02d66df4b73aad0d8e7bb9e3d9c | 904,036 面、34 材质；已用于 `3D资源/Blend/双舱自动停靠平台/双舱无人机自动停靠平台.blend`：删除原运输箱、归一化展示翼展约 0.90 m、复制为 A/B 两舱实例；未改动机身贴图。该尺寸为展示比例，不是实测适配数据。派生可复用资产：`3D资源/Blend/无人机_动态/M300_四旋翼_动态.blend` 与 `3D资源/无人机_动态/M300_四旋翼_动态.glb`，将原 `lambert20` 螺旋桨对象按四个电机拆为 `Rotor_01…04_Blade/Pivot`，添加反向旋转关键帧；网页副本为 `源码/platform/public/live-orchard/m300_animated.glb`，仅实时 PX4 主机位按需加载，`?drone=simple` 可回退程序化低模 |
 
 当前组合场景：`源码/scene/showcase/imported_orchard_scene.blend`、`.glb`、`imported_orchard_scene.png`。仅为静态资产导入和构图试验，不是真实 DEM、真实果园或仿真结果。
 
