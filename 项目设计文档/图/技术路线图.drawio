@@ -1,0 +1,94 @@
+<mxfile host="Electron">
+  <diagram id="3-fSV7AkabVWVEZT13N5" name="第 1 页">
+    <mxGraphModel dx="1201" dy="876" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="470" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1B1F24;" value="项目技术路线（巡检—飞防—运输 多任务协同）" vertex="1">
+          <mxGeometry height="30" width="820" x="40" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="in_c" parent="1" style="swimlane;startSize=22;html=1;fillColor=#F7F8FA;strokeColor=#D5DAE1;fontSize=12;fontColor=#5A626E;verticalAlign=middle;align=left;spacingLeft=10;" value="输入：数据 · 任务 · 硬件与事件" vertex="1">
+          <mxGeometry height="98" width="820" x="40" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="i1" parent="in_c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C0CC;fontSize=12;fontColor=#1B1F24;" value="公开 DEM·影像·文献参数" vertex="1">
+          <mxGeometry height="46" width="140" x="20" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="i2" parent="in_c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C0CC;fontSize=12;fontColor=#1B1F24;" value="巡检 / 飞防 / 运输 任务集" vertex="1">
+          <mxGeometry height="46" width="140" x="330" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="i3" parent="in_c" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#B8C0CC;fontSize=12;fontColor=#1B1F24;" value="飞控板 + 传感器 · 事件库" vertex="1">
+          <mxGeometry height="46" width="140" x="485" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="① 场景构建&lt;br&gt;&lt;small&gt;DEM·影像建地形；8×8 分块；株级属性表&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="60" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="② 航路网构建&lt;br&gt;&lt;small&gt;起降·换药·装卸点；三层高度；容量与最小间隔&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="215" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="③ 多机调度&lt;br&gt;&lt;small&gt;时间窗任务集；GA 分配排序；占用表消解冲突&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="370" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="④ 孪生在环&lt;br&gt;&lt;small&gt;SITL→HITL→多机 SITL；ros_gz_bridge；bag 录制&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="525" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="⑤ 推演评价&lt;br&gt;&lt;small&gt;覆盖·沉积·间隔·时延·时间；三组方案对照&lt;/small&gt;" vertex="1">
+          <mxGeometry height="96" width="140" x="680" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF9DB;strokeColor=#E9D58A;dashed=1;fontSize=12;fontColor=#1B1F24;verticalAlign=middle;" value="指标回流：评价结果回灌 ② 航路网与 ③ 调度参数，迭代 2~3 轮" vertex="1">
+          <mxGeometry height="50" width="320" x="280" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="out1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontSize=14;fontColor=#1B1F24;verticalAlign=middle;" value="输出：调度方案 · 评价报告 · 平台原型" vertex="1">
+          <mxGeometry height="50" width="220" x="640" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="loop_label" parent="1" style="text;html=1;fontSize=12;fontColor=#5A626E;align=left;verticalAlign=middle;" value="在环层级" vertex="1">
+          <mxGeometry height="40" width="110" x="40" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="k1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontSize=12;fontColor=#1B1F24;" value="SITL 软件在环（主线·必达）" vertex="1">
+          <mxGeometry height="40" width="210" x="160" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="k2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0E5;strokeColor=#F0B48A;fontSize=12;fontColor=#1B1F24;" value="HITL 硬件在环（本期：飞控板+传感器）" vertex="1">
+          <mxGeometry height="40" width="240" x="390" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="k3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;dashed=1;fontSize=12;fontColor=#8A94A6;" value="实机在环（不做·后续）" vertex="1">
+          <mxGeometry height="40" width="200" x="650" y="392" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i1" edge="1" parent="1" source="i1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i2" edge="1" parent="1" source="i2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_i3" edge="1" parent="1" source="i3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_12" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_23" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_34" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_45" edge="1" parent="1" source="s4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_out" edge="1" parent="1" source="s5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="out1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fb" edge="1" parent="1" source="note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C08A2E;dashed=1;endArrow=block;endSize=8;fontSize=12;fontColor=#8A5A00;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" target="s3" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_k12" edge="1" parent="1" source="k1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;" target="k2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_k23" edge="1" parent="1" source="k2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;endArrow=block;endSize=8;dashed=1;" target="k3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_fb2" edge="1" parent="1" source="note" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#C08A2E;dashed=1;endArrow=block;endSize=8;" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

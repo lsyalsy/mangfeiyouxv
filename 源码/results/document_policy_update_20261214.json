@@ -1,0 +1,102 @@
+[
+  {
+    "document": "芒飞有序_项目规划书.docx",
+    "paragraph_count_old": 411,
+    "paragraph_count_new": 411,
+    "same_paragraph_count": true,
+    "changed_paragraph_count": 1,
+    "changes": [
+      {
+        "index": 140,
+        "old": "技术要点：事件是巡检与处方之间的唯一接口，航迹、处方、评价三侧只读事件表，不直接读图像；处置分三级——确证（置信度达标，自动进入处方）、疑似（标记复核，不改喷量）、未知（分布外，上报并留存证据）；时延分双通道——火点与烟雾走实时通道（≤ 2 s，飞到即弹），虫害、长势、异物走异步通道（落地批处理，≤ 10 min 出巡检报告）；边缘侧由 ESP32 采集环境量、树莓派承担轻量检测与不确定度打分，大模型仅在中心侧按需复核。",
+        "new": "技术要点：事件是巡检与处方之间的唯一接口，航迹、处方、评价三侧只读事件表，不直接读图像；处置分三级——确证（置信度达标，自动进入处方）、疑似（新默认 suspected_spray15：SPRAY_UP，剂量因子 1.15）、未知（RECHECK，不自动给出喷施剂量，上报并留存证据）；普通确证事件按 1.40 增量，严重度 5 且 REAL 时 STOP；时延分双通道——火点与烟雾走实时通道（≤ 2 s，飞到即弹），虫害、长势、异物走异步通道（落地批处理，≤ 10 min 出巡检报告）；边缘侧由 ESP32 采集环境量、树莓派承担轻量检测与不确定度打分，大模型仅在中心侧按需复核。"
+      }
+    ],
+    "added_zip_parts": [],
+    "removed_zip_parts": [],
+    "changed_package_parts": [
+      "word/theme/theme1.xml",
+      "customXml/_rels/item1.xml.rels",
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels",
+      "word/settings.xml",
+      "word/webSettings.xml",
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/footer1.xml",
+      "docProps/app.xml",
+      "word/fontTable.xml",
+      "word/stylesWithEffects.xml",
+      "_rels/.rels",
+      "word/numbering.xml",
+      "word/styles.xml",
+      "customXml/item1.xml",
+      "customXml/itemProps1.xml"
+    ]
+  },
+  {
+    "document": "芒飞有序_技术方案.docx",
+    "paragraph_count_old": 1214,
+    "paragraph_count_new": 1214,
+    "same_paragraph_count": true,
+    "changed_paragraph_count": 7,
+    "changes": [
+      {
+        "index": 422,
+        "old": "标记待复核，不自动增量",
+        "new": "SPRAY_UP，剂量因子 1.15"
+      },
+      {
+        "index": 423,
+        "old": "否",
+        "new": "是，限 +15%"
+      },
+      {
+        "index": 426,
+        "old": "上报，记录证据图",
+        "new": "RECHECK；上报并留存证据"
+      },
+      {
+        "index": 428,
+        "old": "诱饵设计用于虚警测试：反光膜亮斑（形似病斑）、挂果袋、枯叶堆、水渍、地膜反光。只有“确证”才允许改喷量，这一条是防误喷的安全设计。",
+        "new": "诱饵设计用于虚警测试：反光膜亮斑（形似病斑）、挂果袋、枯叶堆、水渍、地膜反光。新生成器默认采用 suspected_spray15：疑似事件执行 SPRAY_UP、剂量因子 1.15；UNKNOWN 始终 RECHECK，不自动给出喷施剂量；严重度 5 且 REAL 的确证事件执行 STOP、剂量因子 0。旧 v1_recheck 仅用于复现旧归档，不改写 v1 事件的历史动作。"
+      },
+      {
+        "index": 518,
+        "old": "重度或未知",
+        "new": "严重 REAL 确证；未知"
+      },
+      {
+        "index": 519,
+        "old": "0",
+        "new": "STOP=0；RECHECK 不给剂量"
+      },
+      {
+        "index": 520,
+        "old": "标记后人工复核",
+        "new": "严重真实事件停喷；未知标记后人工复核"
+      }
+    ],
+    "added_zip_parts": [],
+    "removed_zip_parts": [],
+    "changed_package_parts": [
+      "word/theme/theme1.xml",
+      "customXml/_rels/item1.xml.rels",
+      "[Content_Types].xml",
+      "word/_rels/document.xml.rels",
+      "word/settings.xml",
+      "word/webSettings.xml",
+      "docProps/core.xml",
+      "word/document.xml",
+      "word/footer1.xml",
+      "docProps/app.xml",
+      "word/fontTable.xml",
+      "word/stylesWithEffects.xml",
+      "_rels/.rels",
+      "word/numbering.xml",
+      "word/styles.xml",
+      "customXml/item1.xml",
+      "customXml/itemProps1.xml"
+    ]
+  }
+]

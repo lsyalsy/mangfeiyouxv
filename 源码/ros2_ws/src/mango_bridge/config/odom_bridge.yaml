@@ -1,0 +1,8 @@
+# 独立 odom_bridge 参数；单机 SITL 位姿链路已验证，其他场景仍需复核。
+# 与 bridge.yaml 分开，避免把任务节点的参数传给只做位姿转换的节点。
+/**:
+  ros__parameters:
+    odom_topic: fmu/out/vehicle_odometry
+    pose_topic: inspection/uav_pose
+    frame_id: map
+    strict_ned: true

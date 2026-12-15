@@ -1,0 +1,255 @@
+{
+  "scope": "用户下载资产的静态组合试验；非真实果园、非真实 DEM、非仿真结果。",
+  "simulation_connected": false,
+  "tree_count": 8,
+  "ground_enhancement": {
+    "ground": {
+      "material": "Dry_Short_Grass_Soil_PBR",
+      "tile_m": 8.0,
+      "procedural_grass_geometry": false
+    },
+    "cutout": {
+      "leaf_images": [],
+      "clip_materials": [],
+      "opaque_materials": [],
+      "basins": [
+        "tree_basin_01_soft",
+        "tree_basin_02_soft",
+        "tree_basin_03_soft",
+        "tree_basin_04_soft",
+        "tree_basin_05_soft",
+        "tree_basin_06_soft",
+        "tree_basin_07_soft",
+        "tree_basin_08_soft"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "name": "orchard_tree_01",
+      "source": "tree_medium_a.glb",
+      "dimensions_m": [
+        3.865,
+        3.907,
+        4.0
+      ],
+      "location": [
+        -9.5,
+        1.0,
+        -0.185
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        8.0
+      ]
+    },
+    {
+      "name": "orchard_tree_02",
+      "source": "tree_medium_b.glb",
+      "dimensions_m": [
+        4.059,
+        4.08,
+        3.5
+      ],
+      "location": [
+        -9.0,
+        8.0,
+        -0.299
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        21.0
+      ]
+    },
+    {
+      "name": "orchard_tree_03",
+      "source": "tree_large_a.glb",
+      "dimensions_m": [
+        5.114,
+        5.373,
+        4.5
+      ],
+      "location": [
+        -4.142,
+        5.0,
+        0.001
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        42.0
+      ]
+    },
+    {
+      "name": "orchard_tree_04",
+      "source": "tree_large_a.glb",
+      "dimensions_m": [
+        4.577,
+        4.83,
+        4.5
+      ],
+      "location": [
+        5.023,
+        1.2,
+        0.465
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        73.0
+      ]
+    },
+    {
+      "name": "orchard_tree_05",
+      "source": "tree_medium_a.glb",
+      "dimensions_m": [
+        4.231,
+        4.196,
+        4.0
+      ],
+      "location": [
+        9.5,
+        7.5,
+        0.261
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        105.0
+      ]
+    },
+    {
+      "name": "orchard_tree_06",
+      "source": "tree_medium_b.glb",
+      "dimensions_m": [
+        4.418,
+        4.425,
+        3.5
+      ],
+      "location": [
+        5.0,
+        8.8,
+        0.174
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        142.0
+      ]
+    },
+    {
+      "name": "orchard_tree_07",
+      "source": "tree_large_a.glb",
+      "dimensions_m": [
+        3.92,
+        3.7,
+        4.5
+      ],
+      "location": [
+        9.8,
+        -4.0,
+        0.438
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        180.0
+      ]
+    },
+    {
+      "name": "orchard_tree_08",
+      "source": "tree_medium_a.glb",
+      "dimensions_m": [
+        4.844,
+        4.85,
+        4.0
+      ],
+      "location": [
+        -4.6,
+        -3.0,
+        -0.077
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        220.0
+      ]
+    },
+    {
+      "name": "rock_full_photoscanned_rock_0",
+      "source": "full_photoscanned_rock_01.glb",
+      "dimensions_m": [
+        1.31,
+        1.572,
+        0.59
+      ],
+      "location": [
+        -13.249,
+        10.007,
+        -0.47
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        24.0
+      ]
+    },
+    {
+      "name": "rock_moss_rock_07_rock_pack_v",
+      "source": "moss_rock_07_rock_pack_vol.1.glb",
+      "dimensions_m": [
+        1.147,
+        1.308,
+        0.503
+      ],
+      "location": [
+        13.4,
+        -8.819,
+        0.262
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        -18.0
+      ]
+    },
+    {
+      "name": "safety_worker",
+      "source": "construction_worker_in_orange_safety_vest.glb",
+      "dimensions_m": [
+        0.669,
+        0.562,
+        1.78
+      ],
+      "location": [
+        2.503,
+        -7.001,
+        0.968
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        -18.0
+      ]
+    },
+    {
+      "name": "mavic3_landing_pad_1p8m",
+      "source": "dji_mavic_3_on_a_drone_landing_pad.glb",
+      "pad_width_m": 1.8,
+      "dimensions_m": [
+        2.135,
+        2.135,
+        0.27
+      ],
+      "excluded_parts": [
+        "Cube",
+        "Object_2",
+        "Object_4",
+        "Object_5"
+      ]
+    }
+  ],
+  "credits": "各 GLB asset.extras 与 ASSET_CREDITS.md；主要作者 Jungle Jim、BrainIess、Kless Gyzen、restore50、johnnokomis。"
+}

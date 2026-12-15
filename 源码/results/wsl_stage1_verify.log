@@ -1,0 +1,19 @@
+== 阶段一验收：/mnt/d/ExperimentTRAE/芒飞有序 ==
+[PASS] Ubuntu 24.04
+[PASS] ROS 2 Jazzy（rclpy 可用）
+[PASS] Gazebo 可用：8.15.0
+[PASS] PX4 SITL 已编译：/home/mango/PX4-Autopilot/build/px4_sitl_default/bin/px4（v1.15.2）
+[PASS] Micro-XRCE-DDS Agent 已编译：/home/mango/Micro-XRCE-DDS-Agent/build/MicroXRCEAgent
+[PASS] 事件库 v1 校验通过（/mnt/d/ExperimentTRAE/芒飞有序/源码/events/out/manifest_v1.json）
+[PASS] 地形 world 结构校验通过：mango_terrain.sdf（候选 DEM 不等于真实样地）
+[PASS] 候选 DEM 保留 SITE_UNCONFIRMED/bounds_known=false 边界
+[PASS] Python 依赖齐全（numpy/Pillow/scipy/yaml/psutil/matplotlib）
+[PASS] GDAL 可用
+[PASS] 离线软件回归通过（python3 源码/scripts/verify_offline.py 可查看详情）
+[PASS] px4_msgs 已在 ROS_WS 构建并 source
+[PASS] mango_injector 已在 ROS_WS 构建并 source
+[PASS] mango_bridge 已在 ROS_WS 构建并 source
+[PASS] 单机 SITL 完整任务证据存在（仍需独立复核 ULog）
+
+结果：PASS=15  FAIL=0  WARN=0
+阶段一验收通过（WARN 项不阻塞，但需在联调前补齐）。

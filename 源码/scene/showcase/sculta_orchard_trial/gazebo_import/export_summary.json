@@ -1,0 +1,11 @@
+{
+  "tree_count": 4921,
+  "last_road_conflicts_resolved": 0,
+  "remaining_road_conflicts": [],
+  "terrain_faces": 4284,
+  "gazebo_ready_for_flight": false,
+  "note": "Gazebo trees are low-poly static proxies; drones are static visual proxies, not PX4 aircraft.",
+  "gazebo_load_pass": true,
+  "normals_fixed": true,
+  "trunk_collision_enabled": false
+}

@@ -1,0 +1,30 @@
+# ros_gz_bridge 配置（ROS 2 Jazzy / Gazebo Harmonic）。
+# /clock 已在 ROS 2 Jazzy / Gazebo Harmonic 实测；相机条目仍需按实际模型核对。
+#
+# 用法（在 ros2_ws 构建并 source 后）：
+#   ros2 run ros_gz_bridge parameter_bridge --ros-args \
+#     -p config_file:=$PWD/src/mango_bridge/config/ros_gz_bridge.yaml
+#
+# PX4 的 odometry/status/trajectory 等通过 uXRCE-DDS/px4_msgs 收发，
+# 不在此重复桥接。多机相机/激光雷达需按实际模型话题增加条目与命名空间，
+# 不能直接把下面的单台仿真话题复制给所有实例。
+---
+- ros_topic_name: "/clock"
+  gz_topic_name: "/clock"
+  ros_type_name: "rosgraph_msgs/msg/Clock"
+  gz_type_name: "gz.msgs.Clock"
+  direction: GZ_TO_ROS
+  lazy: false
+
+# 以下为可选的 X500 前置相机示例，默认注释。只有 SDF 中确实存在对应
+# Gazebo Transport 话题时才启用；不同 PX4/Gazebo 版本路径可能不同。
+# - ros_topic_name: "camera/image_raw"
+#   gz_topic_name: "/camera/image_raw"
+#   ros_type_name: "sensor_msgs/msg/Image"
+#   gz_type_name: "gz.msgs.Image"
+#   direction: GZ_TO_ROS
+# - ros_topic_name: "camera/camera_info"
+#   gz_topic_name: "/camera/camera_info"
+#   ros_type_name: "sensor_msgs/msg/CameraInfo"
+#   gz_type_name: "gz.msgs.CameraInfo"
+#   direction: GZ_TO_ROS

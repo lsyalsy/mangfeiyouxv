@@ -1,0 +1,340 @@
+$ D:\SoftWare\Anaconda\anaconda\envs\trae_env\python.exe -m unittest discover -s tests -t . -v
+ cwd=D:\ExperimentTRAE\芒飞有序\源码
+
+源 DEM：C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\source.tif  坐标系：EPSG:32647  后端：gdal
+高度图：C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\heightmap.png  33×33 uint16
+world ：C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\mango_terrain.sdf
+范围  ：200.0×200.0 m，高程 1400.0~1440.0 m
+坡度  ：均值 11.0°，最大 11.0°
+元数据：C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\mango_terrain_meta.json
+来源  ：UNSPECIFIED_PUBLIC_OR_USER_DEM / SITE_UNCONFIRMED / bounds_known=false
+警告  ：当前范围仍是未核实候选 bounds，不得称为已确认样地。
+
+加载：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\mango_terrain.sdf
+[PASS] world 节点存在
+[PASS] world 名称与元数据一致：mango_orchard vs mango_orchard
+[PASS] 存在 heightmap 模型
+[PASS] heightmap uri 非空：file://C:/Users/lsy/AppData/Local/Temp/tmppq0w4d88/heightmap.png
+[PASS] 高度图文件存在：C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\heightmap.png
+[PASS] heightmap size 为三元组：200.00 200.00 40.000
+[PASS] 高度图为 2^n+1 正方形：33×33
+[PASS] 高度图边长与元数据一致：33 vs 33
+[PASS] 高度图为 16 位：I;16
+[PASS] 高度图 sha256 一致
+[PASS] world sha256 与元数据一致（未被手改）
+[PASS] 水平尺寸与范围一致：200.00×200.00 vs 200.00×200.00
+[PASS] 垂直尺寸与高程差一致：40.00 vs 40.00
+[PASS] 模型位姿 x/y/z 与元数据一致：[100.0, 100.0, 1400.0] vs (100.0, 100.0, 1400.0)
+[PASS] 地形模型为 static：true
+[PASS] 包含插件 gz-sim-physics-system
+[PASS] 包含插件 gz-sim-user-commands-system
+[PASS] 包含插件 gz-sim-scene-broadcaster-system
+[PASS] 坡度统计合理：均值 10.99°，最大 10.99°
+
+全部通过（19 项）。启动：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmppq0w4d88\mango_terrain.sdf
+源 DEM：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\source.tif  坐标系：EPSG:32647  后端：gdal
+高度图：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\flipped\heightmap.png  33×33 uint16
+world ：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\flipped\mango_terrain.sdf
+范围  ：200.0×200.0 m，高程 1400.0~1440.0 m
+坡度  ：均值 11.0°，最大 11.0°
+元数据：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\flipped\mango_terrain_meta.json
+来源  ：UNSPECIFIED_PUBLIC_OR_USER_DEM / SITE_UNCONFIRMED / bounds_known=false
+警告  ：当前范围仍是未核实候选 bounds，不得称为已确认样地。
+
+加载：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\flipped\mango_terrain.sdf
+源 DEM：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\source.tif  坐标系：EPSG:32647  后端：gdal
+高度图：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\unflipped\heightmap.png  33×33 uint16
+world ：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\unflipped\mango_terrain.sdf
+范围  ：200.0×200.0 m，高程 1400.0~1440.0 m
+坡度  ：均值 11.0°，最大 11.0°
+元数据：C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\unflipped\mango_terrain_meta.json
+来源  ：UNSPECIFIED_PUBLIC_OR_USER_DEM / SITE_UNCONFIRMED / bounds_known=false
+警告  ：当前范围仍是未核实候选 bounds，不得称为已确认样地。
+
+加载：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmp91lgeh4e\unflipped\mango_terrain.sdf
+源 DEM：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\small_dem.tif  坐标系：GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]  后端：rasterio
+高度图：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\heightmap.png  33×33 uint16
+world ：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\mango_terrain.sdf
+范围  ：200.0×200.0 m，高程 1477.3~1488.2 m
+坡度  ：均值 3.2°，最大 14.1°
+元数据：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\mango_terrain_meta.json
+来源  ：PUBLIC_DEM_SITE_UNCONFIRMED / SITE_UNCONFIRMED / bounds_known=false
+警告  ：95 个原始空洞/非有限格点已用中位数填充，不是实测高程；详见 meta warnings。
+警告  ：当前范围仍是未核实候选 bounds，不得称为已确认样地。
+
+加载：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\mango_terrain.sdf
+[PASS] world 节点存在
+[PASS] world 名称与元数据一致：mango_orchard vs mango_orchard
+[PASS] 存在 heightmap 模型
+[PASS] heightmap uri 非空：file://C:/Users/lsy/AppData/Local/Temp/tmpjkaf496v/out/heightmap.png
+[PASS] 高度图文件存在：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\heightmap.png
+[PASS] heightmap size 为三元组：200.00 200.00 10.875
+[PASS] 高度图为 2^n+1 正方形：33×33
+[PASS] 高度图边长与元数据一致：33 vs 33
+[PASS] 高度图为 16 位：I;16
+[PASS] 高度图 sha256 一致
+[PASS] world sha256 与元数据一致（未被手改）
+[PASS] 水平尺寸与范围一致：200.00×200.00 vs 200.00×200.00
+[PASS] 垂直尺寸与高程差一致：10.88 vs 10.88
+[PASS] 模型位姿 x/y/z 与元数据一致：[100.0, 100.0, 1477.312] vs (100.0, 100.0, 1477.31)
+[PASS] 地形模型为 static：true
+[PASS] 包含插件 gz-sim-physics-system
+[PASS] 包含插件 gz-sim-user-commands-system
+[PASS] 包含插件 gz-sim-scene-broadcaster-system
+[PASS] 坡度统计合理：均值 3.23°，最大 14.13°
+
+全部通过（19 项）。启动：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out\mango_terrain.sdf
+源 DEM：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\small_dem.tif  坐标系：GEOGCS["WGS 84",DATUM["WGS_1984",SPHEROID["WGS 84",6378137,298.257223563,AUTHORITY["EPSG","7030"]],AUTHORITY["EPSG","6326"]],PRIMEM["Greenwich",0,AUTHORITY["EPSG","8901"]],UNIT["degree",0.0174532925199433,AUTHORITY["EPSG","9122"]],AXIS["Latitude",NORTH],AXIS["Longitude",EAST],AUTHORITY["EPSG","4326"]]  后端：rasterio
+高度图：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out_confirmed\heightmap.png  33×33 uint16
+world ：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out_confirmed\mango_terrain.sdf
+范围  ：200.0×200.0 m，高程 1477.3~1488.2 m
+坡度  ：均值 3.2°，最大 14.1°
+元数据：C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out_confirmed\mango_terrain_meta.json
+来源  ：PUBLIC_DEM_SITE_UNCONFIRMED / SITE_BOUNDS_USER_CONFIRMED / bounds_known=true
+警告  ：95 个原始空洞/非有限格点已用中位数填充，不是实测高程；详见 meta warnings。
+
+加载：gz sim -r C:\Users\lsy\AppData\Local\Temp\tmpjkaf496v\out_confirmed\mango_terrain.sdf
+============================================================
+校验对象：C:\Users\lsy\AppData\Local\Temp\tmpcm37voe4\duplicate.json
+文件数：1    事件总数：2
+分类：{'FIRE': 2}
+真伪：{'DECOY': 2}
+处置：{'CONFIRMED': 2}
+动作：{'SPRAY_UP': 2}
+============================================================
+报告：C:\Users\lsy\AppData\Local\Temp\tmpcm37voe4\report.json
+[ERROR] event_id 重复 1 个：['EV-20261204-0001']
+[WARN ] duplicate.json[0]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] duplicate.json[1]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+
+未通过：1 个错误
+[01/30] events_v1_g01_s20261204.json  139 条  seed=20261204
+[02/30] events_v1_g02_s20269123.json  102 条  seed=20269123
+[03/30] events_v1_g03_s20277042.json  98 条  seed=20277042
+[04/30] events_v1_g04_s20284961.json  132 条  seed=20284961
+[05/30] events_v1_g05_s20292880.json  112 条  seed=20292880
+[06/30] events_v1_g06_s20300799.json  136 条  seed=20300799
+[07/30] events_v1_g07_s20308718.json  133 条  seed=20308718
+[08/30] events_v1_g08_s20316637.json  143 条  seed=20316637
+[09/30] events_v1_g09_s20324556.json  126 条  seed=20324556
+[10/30] events_v1_g10_s20332475.json  126 条  seed=20332475
+[11/30] events_v1_g11_s20340394.json  103 条  seed=20340394
+[12/30] events_v1_g12_s20348313.json  140 条  seed=20348313
+[13/30] events_v1_g13_s20356232.json  139 条  seed=20356232
+[14/30] events_v1_g14_s20364151.json  134 条  seed=20364151
+[15/30] events_v1_g15_s20372070.json  102 条  seed=20372070
+[16/30] events_v1_g16_s20379989.json  133 条  seed=20379989
+[17/30] events_v1_g17_s20387908.json  103 条  seed=20387908
+[18/30] events_v1_g18_s20395827.json  105 条  seed=20395827
+[19/30] events_v1_g19_s20403746.json  110 条  seed=20403746
+[20/30] events_v1_g20_s20411665.json  140 条  seed=20411665
+[21/30] events_v1_g21_s20419584.json  138 条  seed=20419584
+[22/30] events_v1_g22_s20427503.json  111 条  seed=20427503
+[23/30] events_v1_g23_s20435422.json  115 条  seed=20435422
+[24/30] events_v1_g24_s20443341.json  140 条  seed=20443341
+[25/30] events_v1_g25_s20451260.json  139 条  seed=20451260
+[26/30] events_v1_g26_s20459179.json  134 条  seed=20459179
+[27/30] events_v1_g27_s20467098.json  126 条  seed=20467098
+[28/30] events_v1_g28_s20475017.json  116 条  seed=20475017
+[29/30] events_v1_g29_s20482936.json  97 条  seed=20482936
+[30/30] events_v1_g30_s20490855.json  104 条  seed=20490855
+
+完成：30 组 / 3676 条事件
+  真事件 2192，诱饵 1484
+  分类：{'PEST': 1066, 'DISEASE': 989, 'GROWTH': 665, 'FOREIGN': 575, 'FIRE': 381}
+  manifest：C:\Users\lsy\AppData\Local\Temp\tmp1hckdwc1\manifest_v1.json
+============================================================
+校验对象：D:\ExperimentTRAE\芒飞有序\源码\events\out\manifest_v1.json
+文件数：30    事件总数：3676
+分类：{'FIRE': 381, 'DISEASE': 989, 'PEST': 1066, 'GROWTH': 665, 'FOREIGN': 575}
+真伪：{'DECOY': 1484, 'REAL': 2192}
+处置：{'CONFIRMED': 981, 'SUSPECTED': 2151, 'UNKNOWN': 544}
+动作：{'SPRAY_UP': 877, 'RECHECK': 2695, 'STOP': 104}
+============================================================
+[WARN ] events_v1_g01_s20261204.json[0]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g01_s20261204.json[6]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g01_s20261204.json[57]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g02_s20269123.json[47]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g02_s20269123.json[64]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g02_s20269123.json[87]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g03_s20277042.json[20]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g03_s20277042.json[83]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g04_s20284961.json[53]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g04_s20284961.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g04_s20284961.json[68]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g04_s20284961.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[9]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[31]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[35]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[45]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[85]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g05_s20292880.json[98]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] events_v1_g06_s20300799.json[4]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）
+[WARN ] 其余 133 条警告略
+
+通过：153 条警告（不影响验收）
+test_batch_exit_code_not_masked_by_old_pass_summary (tests.test_bench.BenchTests.test_batch_exit_code_not_masked_by_old_pass_summary) ... ok
+test_clock_with_high_rtf_is_pass_exit_0 (tests.test_bench.BenchTests.test_clock_with_high_rtf_is_pass_exit_0) ... ok
+test_clock_with_low_rtf_is_measured_fail_exit_1 (tests.test_bench.BenchTests.test_clock_with_low_rtf_is_measured_fail_exit_1) ... ok
+test_early_termination_is_invalid_even_with_high_rtf (tests.test_bench.BenchTests.test_early_termination_is_invalid_even_with_high_rtf) ... ok
+test_insufficient_measured_samples_is_invalid (tests.test_bench.BenchTests.test_insufficient_measured_samples_is_invalid) ... ok
+test_keyboard_interrupt_main_writes_invalid_and_returns_2 (tests.test_bench.BenchTests.test_keyboard_interrupt_main_writes_invalid_and_returns_2) ... ok
+test_legacy_zero_rtf_without_clock_is_invalid_not_fail (tests.test_bench.BenchTests.test_legacy_zero_rtf_without_clock_is_invalid_not_fail) ... ok
+test_main_full_duration_with_rows_but_no_clock_returns_2 (tests.test_bench.BenchTests.test_main_full_duration_with_rows_but_no_clock_returns_2) ... ok
+test_no_clock_is_invalid_exit_2_and_null_mean (tests.test_bench.BenchTests.test_no_clock_is_invalid_exit_2_and_null_mean) ... ok
+test_plot_invalid_only_returns_2_and_all_pass_returns_0 (tests.test_bench.BenchTests.test_plot_invalid_only_returns_2_and_all_pass_returns_0) ... ok
+test_plot_mixed_invalid_fail_pass_returns_1_and_csv_statuses (tests.test_bench.BenchTests.test_plot_mixed_invalid_fail_pass_returns_1_and_csv_statuses) ... ok
+test_plot_without_summary_returns_2 (tests.test_bench.BenchTests.test_plot_without_summary_returns_2) ... ok
+test_missing_gdal_and_rasterio_returns_2_without_import_exit (tests.test_dem.BackendSelectionTests.test_missing_gdal_and_rasterio_returns_2_without_import_exit) ... DEM 处理失败：未找到 GDAL 或 rasterio。Ubuntu 可执行：sudo apt install gdal-bin python3-gdal；Windows 可执行 python -m pip install -r dem/requirements.txt。
+ok
+test_npz_keeps_south_first_and_scene_check_passes (tests.test_dem.DemPipelineTests.test_npz_keeps_south_first_and_scene_check_passes) ... ok
+test_npz_south_first_independent_of_display_flip (tests.test_dem.DemPipelineTests.test_npz_south_first_independent_of_display_flip) ... ok
+test_rasterio_nodata_count_and_all_void_failure (tests.test_dem.RasterioBackendTests.test_rasterio_nodata_count_and_all_void_failure) ... ok
+test_rasterio_warp_npz_provenance_and_scene_check (tests.test_dem.RasterioBackendTests.test_rasterio_warp_npz_provenance_and_scene_check) ... ok
+test_duplicate_event_id_enters_json_report (tests.test_events.EventReproducibilityTests.test_duplicate_event_id_enters_json_report) ... ok
+test_existing_v1_groups_keep_manifest_hashes (tests.test_events.EventReproducibilityTests.test_existing_v1_groups_keep_manifest_hashes) ... ok
+test_explicit_legacy_policy_generates_old_actions_and_replays (tests.test_events.EventReproducibilityTests.test_explicit_legacy_policy_generates_old_actions_and_replays) ... ok
+test_invalid_arguments_are_rejected (tests.test_events.EventReproducibilityTests.test_invalid_arguments_are_rejected) ... ok
+test_malformed_manifest_and_invalid_numeric_config_do_not_crash (tests.test_events.EventReproducibilityTests.test_malformed_manifest_and_invalid_numeric_config_do_not_crash) ... ok
+test_manifest_config_tampering_and_unregistered_file_are_errors (tests.test_events.EventReproducibilityTests.test_manifest_config_tampering_and_unregistered_file_are_errors) ... ok
+test_manifest_missing_group_and_wrong_totals_are_errors (tests.test_events.EventReproducibilityTests.test_manifest_missing_group_and_wrong_totals_are_errors) ... ok
+test_modified_old_v1_action_still_detected (tests.test_events.EventReproducibilityTests.test_modified_old_v1_action_still_detected) ... ok
+test_new_default_manifest_is_deterministic_across_processes (tests.test_events.EventReproducibilityTests.test_new_default_manifest_is_deterministic_across_processes) ... ok
+test_new_manifest_config_records_tree_count (tests.test_events.EventReproducibilityTests.test_new_manifest_config_records_tree_count) ... ok
+test_new_policy_actions_manifest_and_validation_end_to_end (tests.test_events.EventReproducibilityTests.test_new_policy_actions_manifest_and_validation_end_to_end) ... ok
+test_policy_tampering_is_detected_without_bypassing_replay (tests.test_events.EventReproducibilityTests.test_policy_tampering_is_detected_without_bypassing_replay) ... ok
+test_regenerate_existing_v1_byte_for_byte (tests.test_events.EventReproducibilityTests.test_regenerate_existing_v1_byte_for_byte)
+用旧版本号/创建时间覆盖项，应精确重建旧 manifest 与全部事件组。 ... ok
+test_validator_accepts_v1_manifest (tests.test_events.EventReproducibilityTests.test_validator_accepts_v1_manifest) ... ok
+test_dose_factors_and_severity_boundaries (tests.test_events.PrescriptionTests.test_dose_factors_and_severity_boundaries) ... ok
+test_invalid_inputs_raise_instead_of_defaulting_to_spray (tests.test_events.PrescriptionTests.test_invalid_inputs_raise_instead_of_defaulting_to_spray) ... ok
+test_manifest_policy_legacy_default_only_for_v1 (tests.test_events.PrescriptionTests.test_manifest_policy_legacy_default_only_for_v1) ... ok
+test_authorization_optional_only_relaxes_authorization_gate (tests.test_perception.GalleryAuditTests.test_authorization_optional_only_relaxes_authorization_gate) ... ok
+test_configurable_names_instance_image_counts_and_ready (tests.test_perception.GalleryAuditTests.test_configurable_names_instance_image_counts_and_ready) ... ok
+test_duplicate_and_cross_split_hash_leak_detected (tests.test_perception.GalleryAuditTests.test_duplicate_and_cross_split_hash_leak_detected) ... ok
+test_empty_gallery_cli_returns_one_and_writes_json (tests.test_perception.GalleryAuditTests.test_empty_gallery_cli_returns_one_and_writes_json) ... ok
+test_empty_gallery_lists_all_default_gaps_and_missing_authorization (tests.test_perception.GalleryAuditTests.test_empty_gallery_lists_all_default_gaps_and_missing_authorization) ... ok
+test_image_without_label_detected (tests.test_perception.GalleryAuditTests.test_image_without_label_detected) ... ok
+test_invalid_names_and_targets (tests.test_perception.GalleryAuditTests.test_invalid_names_and_targets) ... ok
+test_invalid_yolo_row_and_unknown_class (tests.test_perception.GalleryAuditTests.test_invalid_yolo_row_and_unknown_class) ... ok
+test_license_json_and_custom_names_mapping (tests.test_perception.GalleryAuditTests.test_license_json_and_custom_names_mapping) ... ok
+test_orphan_label_detected (tests.test_perception.GalleryAuditTests.test_orphan_label_detected) ... ok
+test_parse_target_values (tests.test_perception.GalleryAuditTests.test_parse_target_values) ... ok
+test_same_split_duplicate_is_not_cross_split_leak (tests.test_perception.GalleryAuditTests.test_same_split_duplicate_is_not_cross_split_leak) ... ok
+test_valid_alias_counts_as_val_for_leakage (tests.test_perception.GalleryAuditTests.test_valid_alias_counts_as_val_for_leakage) ... ok
+test_cli_empty_csv_returns_two_and_error_json (tests.test_perception.PredictionCSVAndCLITests.test_cli_empty_csv_returns_two_and_error_json) ... ok
+test_cli_writes_json_and_returns_zero (tests.test_perception.PredictionCSVAndCLITests.test_cli_writes_json_and_returns_zero) ... ok
+test_csv_missing_columns_empty_and_partial_ood (tests.test_perception.PredictionCSVAndCLITests.test_csv_missing_columns_empty_and_partial_ood) ... ok
+test_csv_with_optional_ood_and_source_hash (tests.test_perception.PredictionCSVAndCLITests.test_csv_with_optional_ood_and_source_hash) ... ok
+test_auroc_ties_use_average_ranks (tests.test_perception.PredictionMetricTests.test_auroc_ties_use_average_ranks) ... ok
+test_default_threshold_curve_has_each_unique_score (tests.test_perception.PredictionMetricTests.test_default_threshold_curve_has_each_unique_score) ... ok
+test_empty_and_invalid_inputs_raise_clear_errors (tests.test_perception.PredictionMetricTests.test_empty_and_invalid_inputs_raise_clear_errors) ... ok
+test_known_confusion_matrix_and_formulas (tests.test_perception.PredictionMetricTests.test_known_confusion_matrix_and_formulas) ... ok
+test_known_threshold_08 (tests.test_perception.PredictionMetricTests.test_known_threshold_08) ... ok
+test_perfect_and_reversed_auroc (tests.test_perception.PredictionMetricTests.test_perfect_and_reversed_auroc) ... ok
+test_threshold_curve_coverage_and_flags (tests.test_perception.PredictionMetricTests.test_threshold_curve_coverage_and_flags) ... ok
+test_zero_denominators_are_undefined_not_fake_zero (tests.test_perception.PredictionMetricTests.test_zero_denominators_are_undefined_not_fake_zero) ... ok
+test_cli_no_trees_and_illegal_coordinates_return_nonzero (tests.test_pointcloud.CLITests.test_cli_no_trees_and_illegal_coordinates_return_nonzero) ... ok
+test_missing_empty_and_invalid_rows_return_nonzero (tests.test_pointcloud.CLITests.test_missing_empty_and_invalid_rows_return_nonzero) ... ok
+test_package_level_imports_for_unified_verify (tests.test_pointcloud.CLITests.test_package_level_imports_for_unified_verify) ... ok
+test_real_cli_xyz_and_truth (tests.test_pointcloud.CLITests.test_real_cli_xyz_and_truth) ... ok
+test_synthetic_cli_writes_traceable_report (tests.test_pointcloud.CLITests.test_synthetic_cli_writes_traceable_report) ... ok
+test_distance_gate_and_hungarian_one_to_one (tests.test_pointcloud.EvaluationTests.test_distance_gate_and_hungarian_one_to_one) ... ok
+test_empty_truth_and_bad_distance_rejected (tests.test_pointcloud.EvaluationTests.test_empty_truth_and_bad_distance_rejected) ... ok
+test_f1_formula_and_unmatched_details (tests.test_pointcloud.EvaluationTests.test_f1_formula_and_unmatched_details) ... ok
+test_perfect_matching_and_median_relative_errors (tests.test_pointcloud.EvaluationTests.test_perfect_matching_and_median_relative_errors) ... ok
+test_synthetic_failure_status_is_not_hidden (tests.test_pointcloud.EvaluationTests.test_synthetic_failure_status_is_not_hidden) ... ok
+test_csv_header_and_reordered_columns (tests.test_pointcloud.PointCloudIOTests.test_csv_header_and_reordered_columns) ... ok
+test_empty_nan_inf_bad_shape_and_bad_row (tests.test_pointcloud.PointCloudIOTests.test_empty_nan_inf_bad_shape_and_bad_row) ... ok
+test_missing_file_and_unsupported_extension_are_readable (tests.test_pointcloud.PointCloudIOTests.test_missing_file_and_unsupported_extension_are_readable) ... ok
+test_ply_ascii_little_and_big_endian (tests.test_pointcloud.PointCloudIOTests.test_ply_ascii_little_and_big_endian) ... ok
+test_xyz_reads_comments_and_hash (tests.test_pointcloud.PointCloudIOTests.test_xyz_reads_comments_and_hash) ... ok
+test_invalid_config_and_nonfinite_points (tests.test_pointcloud.PreprocessAndGroundTests.test_invalid_config_and_nonfinite_points) ... ok
+test_only_ground_raises_no_trees (tests.test_pointcloud.PreprocessAndGroundTests.test_only_ground_raises_no_trees) ... ok
+test_ransac_and_quantile_ground_models_known_plane (tests.test_pointcloud.PreprocessAndGroundTests.test_ransac_and_quantile_ground_models_known_plane) ... ok
+test_statistical_and_radius_filters_remove_isolated_point (tests.test_pointcloud.PreprocessAndGroundTests.test_statistical_and_radius_filters_remove_isolated_point) ... ok
+test_voxel_downsample_averages_and_preserves_extent (tests.test_pointcloud.PreprocessAndGroundTests.test_voxel_downsample_averages_and_preserves_extent) ... ok
+test_ac4_f1_height_threshold_and_marker (tests.test_pointcloud.SyntheticAndPipelineTests.test_ac4_f1_height_threshold_and_marker) ... ok
+test_per_tree_schema_fields_matches_and_hash (tests.test_pointcloud.SyntheticAndPipelineTests.test_per_tree_schema_fields_matches_and_hash) ... ok
+test_quantile_ground_path_also_detects_trees (tests.test_pointcloud.SyntheticAndPipelineTests.test_quantile_ground_path_also_detects_trees) ... ok
+test_real_data_never_claims_external_accuracy (tests.test_pointcloud.SyntheticAndPipelineTests.test_real_data_never_claims_external_accuracy) ... ok
+test_synthetic_is_deterministic_and_labeled (tests.test_pointcloud.SyntheticAndPipelineTests.test_synthetic_is_deterministic_and_labeled) ... ok
+test_cli_returns_2_for_invalid_output_location (tests.test_px4_world.PX4WorldTestCase.test_cli_returns_2_for_invalid_output_location) ... ok
+test_duplicate_with_default_model_is_rejected_without_overwrite (tests.test_px4_world.PX4WorldTestCase.test_duplicate_with_default_model_is_rejected_without_overwrite) ... ok
+test_duplicate_within_orchard_is_rejected (tests.test_px4_world.PX4WorldTestCase.test_duplicate_within_orchard_is_rejected) ... ok
+test_exclude_blocks_only_imports_terrain_via_cli (tests.test_px4_world.PX4WorldTestCase.test_exclude_blocks_only_imports_terrain_via_cli) ... ok
+test_manifest_records_unconfirmed_site_and_safety_warning (tests.test_px4_world.PX4WorldTestCase.test_manifest_records_unconfirmed_site_and_safety_warning) ... ok
+test_merge_preserves_px4_and_copies_selected_models_with_poses (tests.test_px4_world.PX4WorldTestCase.test_merge_preserves_px4_and_copies_selected_models_with_poses) ... ok
+test_missing_orchard_uri_asset_is_rejected_before_write (tests.test_px4_world.PX4WorldTestCase.test_missing_orchard_uri_asset_is_rejected_before_write) ... ok
+test_missing_required_px4_plugin_is_rejected (tests.test_px4_world.PX4WorldTestCase.test_missing_required_px4_plugin_is_rejected) ... ok
+test_output_outside_orchard_directory_is_rejected (tests.test_px4_world.PX4WorldTestCase.test_output_outside_orchard_directory_is_rejected) ... ok
+test_horizontal_boundary_and_z_separately (tests.test_ros2_logic.ArrivalTests.test_horizontal_boundary_and_z_separately) ... ok
+test_attitude_round_trip_known_yaw (tests.test_ros2_logic.CoordinateTests.test_attitude_round_trip_known_yaw) ... ok
+test_identity_and_cardinal_attitude (tests.test_ros2_logic.CoordinateTests.test_identity_and_cardinal_attitude) ... ok
+test_invalid_quaternion_rejected (tests.test_ros2_logic.CoordinateTests.test_invalid_quaternion_rejected) ... ok
+test_known_ned_to_enu_points (tests.test_ros2_logic.CoordinateTests.test_known_ned_to_enu_points) ... ok
+test_distance_boundary_and_unhit_events_remain (tests.test_ros2_logic.InjectorTriggerTests.test_distance_boundary_and_unhit_events_remain) ... ok
+test_invalid_event_values_rejected (tests.test_ros2_logic.InjectorTriggerTests.test_invalid_event_values_rejected) ... ok
+test_repeated_pose_and_duplicate_ids_do_not_republish (tests.test_ros2_logic.InjectorTriggerTests.test_repeated_pose_and_duplicate_ids_do_not_republish) ... ok
+test_altitude_geofence_relative_to_nonzero_home_z (tests.test_ros2_logic.MissionStateTests.test_altitude_geofence_relative_to_nonzero_home_z) ... ok
+test_first_update_armed_with_position_does_not_rearm_or_takeoff (tests.test_ros2_logic.MissionStateTests.test_first_update_armed_with_position_does_not_rearm_or_takeoff) ... ok
+test_first_update_unarmed_no_odom_waits_then_recovers_without_arm (tests.test_ros2_logic.MissionStateTests.test_first_update_unarmed_no_odom_waits_then_recovers_without_arm) ... ok
+test_first_update_with_armed_and_no_odom_requests_rtl_immediately (tests.test_ros2_logic.MissionStateTests.test_first_update_with_armed_and_no_odom_requests_rtl_immediately) ... ok
+test_first_update_with_historical_armed_and_no_odom_requests_rtl (tests.test_ros2_logic.MissionStateTests.test_first_update_with_historical_armed_and_no_odom_requests_rtl) ... ok
+test_geofence_horizontal_and_altitude (tests.test_ros2_logic.MissionStateTests.test_geofence_horizontal_and_altitude) ... ok
+test_large_monotonic_timestamp_does_not_immediately_time_out (tests.test_ros2_logic.MissionStateTests.test_large_monotonic_timestamp_does_not_immediately_time_out) ... ok
+test_mission_complete_rtl_and_disarm (tests.test_ros2_logic.MissionStateTests.test_mission_complete_rtl_and_disarm) ... ok
+test_nan_position_is_invalid (tests.test_ros2_logic.MissionStateTests.test_nan_position_is_invalid) ... ok
+test_odom_loss_before_arm_waits_and_after_arm_rtl (tests.test_ros2_logic.MissionStateTests.test_odom_loss_before_arm_waits_and_after_arm_rtl) ... ok
+test_offboard_loss_grace_then_rtl (tests.test_ros2_logic.MissionStateTests.test_offboard_loss_grace_then_rtl) ... ok
+test_require_offboard_confirmation_startup_failure_does_not_arm (tests.test_ros2_logic.MissionStateTests.test_require_offboard_confirmation_startup_failure_does_not_arm) ... ok
+test_rtl_after_mission_false_keeps_hover_setpoint (tests.test_ros2_logic.MissionStateTests.test_rtl_after_mission_false_keeps_hover_setpoint) ... ok
+test_rtl_requires_landed_confirmation_before_complete (tests.test_ros2_logic.MissionStateTests.test_rtl_requires_landed_confirmation_before_complete) ... ok
+test_rtl_retry_without_new_odom (tests.test_ros2_logic.MissionStateTests.test_rtl_retry_without_new_odom) ... ok
+test_takeoff_target_relative_to_nonzero_home_z (tests.test_ros2_logic.MissionStateTests.test_takeoff_target_relative_to_nonzero_home_z) ... ok
+test_takeoff_timeout_requests_rtl (tests.test_ros2_logic.MissionStateTests.test_takeoff_timeout_requests_rtl) ... ok
+test_takeoff_without_home_is_rejected (tests.test_ros2_logic.MissionStateTests.test_takeoff_without_home_is_rejected) ... ok
+test_time_cannot_go_backwards (tests.test_ros2_logic.MissionStateTests.test_time_cannot_go_backwards) ... ok
+test_unknown_armed_state_cannot_set_home_and_later_arm (tests.test_ros2_logic.MissionStateTests.test_unknown_armed_state_cannot_set_home_and_later_arm) ... ok
+test_warmup_offboard_arm_takeoff_navigate_hold_and_next (tests.test_ros2_logic.MissionStateTests.test_warmup_offboard_arm_takeoff_navigate_hold_and_next) ... ok
+test_waypoint_timeout_requests_rtl_and_stops_position_setpoint (tests.test_ros2_logic.MissionStateTests.test_waypoint_timeout_requests_rtl_and_stops_position_setpoint) ... ok
+test_all_task_python_files_compile (tests.test_ros2_logic.StaticConfigTests.test_all_task_python_files_compile) ... ok
+test_bridge_yaml_and_ros_gz_yaml_parse (tests.test_ros2_logic.StaticConfigTests.test_bridge_yaml_and_ros_gz_yaml_parse) ... ok
+test_package_xml_parse_and_dependencies (tests.test_ros2_logic.StaticConfigTests.test_package_xml_parse_and_dependencies) ... ok
+test_setup_and_launch_ast_parse (tests.test_ros2_logic.StaticConfigTests.test_setup_and_launch_ast_parse) ... ok
+test_shell_script_has_safety_contract (tests.test_ros2_logic.StaticConfigTests.test_shell_script_has_safety_contract) ... ok
+test_strict_boolean_interpretation_for_launch_strings (tests.test_ros2_logic.StaticConfigTests.test_strict_boolean_interpretation_for_launch_strings) ... ok
+test_accept_top_level_list_and_default_hold (tests.test_ros2_logic.WaypointValidationTests.test_accept_top_level_list_and_default_hold) ... ok
+test_invalid_json_and_missing_file_have_context (tests.test_ros2_logic.WaypointValidationTests.test_invalid_json_and_missing_file_have_context) ... ok
+test_load_example_json (tests.test_ros2_logic.WaypointValidationTests.test_load_example_json) ... ok
+test_reject_missing_nonfinite_and_wrong_frame (tests.test_ros2_logic.WaypointValidationTests.test_reject_missing_nonfinite_and_wrong_frame) ... ok
+test_event_manifest_all_groups_and_missing_tree_policy (tests.test_scene.DatabaseAndEventsTests.test_event_manifest_all_groups_and_missing_tree_policy) ... ok
+test_invalid_event_is_not_masked_by_missing_tree_or_skipped (tests.test_scene.DatabaseAndEventsTests.test_invalid_event_is_not_masked_by_missing_tree_or_skipped) ... ok
+test_real_v1_manifest_with_4000_trees_reports_all_seeds (tests.test_scene.DatabaseAndEventsTests.test_real_v1_manifest_with_4000_trees_reports_all_seeds) ... ok
+test_schema_checks_foreign_keys_and_verify (tests.test_scene.DatabaseAndEventsTests.test_schema_checks_foreign_keys_and_verify) ... ok
+test_cli_glb_sdf_heightmap_db_and_manifest (tests.test_scene.EndToEndCLITests.test_cli_glb_sdf_heightmap_db_and_manifest) ... D:\ExperimentTRAE\芒飞有序\源码\tests\test_scene.py:505: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  pixels = list(image.getdata())
+ok
+test_missing_terrain_gate_and_invalid_parameters_exit_2 (tests.test_scene.EndToEndCLITests.test_missing_terrain_gate_and_invalid_parameters_exit_2) ... ok
+test_regenerating_fewer_trees_removes_stale_block_glbs (tests.test_scene.EndToEndCLITests.test_regenerating_fewer_trees_removes_stale_block_glbs) ... ok
+test_same_seed_trees_and_manifest_core_reproducible (tests.test_scene.EndToEndCLITests.test_same_seed_trees_and_manifest_core_reproducible) ... ok
+test_z_up_input_is_written_as_gltf_y_up (tests.test_scene.GLBAxisTests.test_z_up_input_is_written_as_gltf_y_up) ... ok
+test_check_orchard_reports_missing_asset_without_crashing (tests.test_scene.OrchardCheckTests.test_check_orchard_reports_missing_asset_without_crashing) ... ok
+test_4000_ids_blocks_spacing_and_gen_events_match (tests.test_scene.OrchardLayoutTests.test_4000_ids_blocks_spacing_and_gen_events_match) ... ok
+test_4x5_full_grid_and_invalid_arguments (tests.test_scene.OrchardLayoutTests.test_4x5_full_grid_and_invalid_arguments) ... ok
+test_asc_two_by_two_with_and_without_nodata_header (tests.test_scene.TerrainGridTests.test_asc_two_by_two_with_and_without_nodata_header) ... ok
+test_known_plane_bilinear_and_bounds (tests.test_scene.TerrainGridTests.test_known_plane_bilinear_and_bounds) ... ok
+test_synthetic_slope_npz_hash_and_real_dem_compat (tests.test_scene.TerrainGridTests.test_synthetic_slope_npz_hash_and_real_dem_compat) ... ok
+test_dem_evidence_requires_structure_and_unconfirmed_site_metadata (tests.test_verify_offline.VerifyOfflineTests.test_dem_evidence_requires_structure_and_unconfirmed_site_metadata) ... ok
+test_external_blockers_have_unblock_conditions (tests.test_verify_offline.VerifyOfflineTests.test_external_blockers_have_unblock_conditions) ... ok
+test_failing_label_returns_nonzero_result (tests.test_verify_offline.VerifyOfflineTests.test_failing_label_returns_nonzero_result) ... ok
+test_missing_runtime_evidence_does_not_inherit_machine_wide_conclusions (tests.test_verify_offline.VerifyOfflineTests.test_missing_runtime_evidence_does_not_inherit_machine_wide_conclusions) ... ok
+test_partial_label_does_not_overwrite_formal_report (tests.test_verify_offline.VerifyOfflineTests.test_partial_label_does_not_overwrite_formal_report) ... ok
+test_runtime_evidence_requires_ulog_and_completion_log (tests.test_verify_offline.VerifyOfflineTests.test_runtime_evidence_requires_ulog_and_completion_log) ... ok
+test_three_vehicle_isolation_requires_bridge_and_three_instances (tests.test_verify_offline.VerifyOfflineTests.test_three_vehicle_isolation_requires_bridge_and_three_instances) ... ok
+
+----------------------------------------------------------------------
+Ran 155 tests in 9.487s
+
+OK

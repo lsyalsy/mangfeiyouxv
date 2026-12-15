@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-12",
+  "scope": "隔离 MySQL 8.0.44 / mango_test_browser；临时管理员、编辑者、查看者；未接触正式 MySQL80 业务库",
+  "frontend_reference": {
+    "selected_flow": "ui-flow-starters/flows/03-workbench",
+    "reused_patterns": ["状态计数", "搜索/筛选", "表格与详情联动", "URL 选中设备", "Esc 关闭", "窄屏表格横向滚动", "只读/证据边界"],
+    "excluded": ["模拟车辆与循环轨迹", "模拟实时连接", "localStorage 业务数据", "Three.js 车队场景替换"],
+    "additional_flow_02_checks": ["提交锁", "失败保留输入", "用户表单校验"]
+  },
+  "build": {
+    "command": "npm run build",
+    "passed": true,
+    "modules": 1605,
+    "note": "使用项目现有 Node 24.12.0；未新增前端依赖"
+  },
+  "checks": [
+    {"item": "管理员登录、会话刷新后进入总览", "passed": true, "evidence": "修复 bootstrap current_user 导致 user 对象反复变化的无限请求后，总览正常"},
+    {"item": "管理员查看用户与审计并创建编辑者", "passed": true, "evidence": "浏览器创建 editor01 成功，用户表由 1 行变 2 行，出现成功 toast"},
+    {"item": "编辑者登录、菜单无用户管理", "passed": true},
+    {"item": "编辑者创建任务草稿", "passed": true, "evidence": "MIS-DRAFT-20261212-123345-7A21；页面显示 MySQL 草稿·未下发，刷新总览仍可见"},
+    {"item": "查看者总览与任务页只读", "passed": true, "evidence": "无新建任务、无用户与审计；任务页显示当前为只读查看者"},
+    {"item": "查看者直接访问 /users", "passed": true, "evidence": "重定向至 /"},
+    {"item": "窄屏 599px 设备页", "passed": true, "evidence": "顶栏账号入口可见；表格在自身容器横向滚动，页面未整体撑破"},
+    {"item": "设备详情 URL 与 Esc", "passed": true, "evidence": "关闭后 device 参数清除；历史 SITL 设备补充只读详情支持"},
+    {"item": "密码哈希/会话/CSRF/并发/迁移", "passed": true, "evidence": "tests.test_mysql_platform 真实 MySQL 集成测试通过；详见 mysql_integration_status.json"}
+  ],
+  "fixed_during_browser_check": [
+    "登录后 /api/bootstrap 无限重复请求：保持相同用户对象引用，避免加载 effect 重入",
+    "设备来源从 REGISTERED_LOCAL 改为 REGISTERED_MYSQL 后同步前端判断",
+    "移动端账号入口增加顶栏按钮，侧栏导航独立滚动、底部账号区固定",
+    "设备选中状态与 URL 查询参数双向同步",
+    "任务详情显示 created_by",
+    "历史 SITL 设备不请求 MySQL 遥测接口"
+  ],
+  "not_verified": [
+    "真实公网/HTTPS 与跨主机局域网访问",
+    "屏幕阅读器完整认证流程",
+    "正式 mango_orchard 的管理员授权、建库和数据迁移",
+    "真实 MQTT/ROS 2/MAVLink 设备在线接入",
+    "真实无人机任务下发"
+  ]
+}

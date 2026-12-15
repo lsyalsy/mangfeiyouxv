@@ -1,0 +1,62 @@
+# mango_bridge 参数示例。单机 SITL 已验证；多机/HITL/真机/果园航线未验证。
+# 航点坐标为 PX4 本地 NED：x=北、y=东、z=向下；不是 GPS/UTM/事件库坐标。
+# 航点 z 是 PX4 本地 NED 绝对坐标，不自动减去 home.z；生成任务前应读取
+# 首次 home.z，并按“目标绝对 z=home.z-目标相对高度”换算。起飞段除外：
+# takeoff_altitude_m 始终相对首次记录的 home.z。
+# 命名空间优先通过 launch 的 namespace 或 ROS_NAMESPACE 设置；话题保持相对名。
+/**:
+  ros__parameters:
+    odom_topic: fmu/out/vehicle_odometry
+    status_topic: fmu/out/vehicle_status
+    land_detected_topic: fmu/out/vehicle_land_detected
+    offboard_mode_topic: fmu/in/offboard_control_mode
+    setpoint_topic: fmu/in/trajectory_setpoint
+    command_topic: fmu/in/vehicle_command
+    pose_topic: inspection/uav_pose
+    pose_frame_id: map
+
+    # 必填；launch 默认指向安装后的示例。直接 ros2 run 时必须显式覆盖。
+    waypoints_file: ""
+
+    # 安全默认：只监听和发布 ENU 位姿，不请求 Offboard、不解锁。
+    # 首次 SITL 确认后再显式改为 true；真机需另行审批与人工接管。
+    auto_start: false
+    publish_pose: true
+
+    # 必须等于 PX4 MAV_SYS_ID；PX4 SITL 实例 i 通常为 i+1。
+    target_system: 1
+    target_component: 1
+    source_system: 1
+    source_component: 1
+
+    setpoint_rate_hz: 10.0
+
+    # 到位：水平和垂直分别判定。到达后在目标位置悬停 hold_s。
+    arrival_radius_m: 1.2
+    arrival_z_tolerance_m: 1.0
+    default_hold_s: 3.0
+    waypoint_timeout_s: 60.0
+
+    # 起飞点为首次有效 VehicleOdometry 的本地 NED；先爬到 home.z-5 m。
+    takeoff_altitude_m: 5.0
+    takeoff_timeout_s: 30.0
+
+    # 先连续发送设定点，再请求 Offboard，再请求 Arm。
+    stream_before_offboard_s: 1.0
+    offboard_to_arm_delay_s: 0.5
+    # false 遵循官方示例的 Offboard 请求后即 Arm 顺序；
+    # true 则必须先看到 nav_state=14，否则启动超时且不解锁。
+    require_offboard_confirmation_for_arm: false
+    command_retry_s: 2.0
+    startup_timeout_s: 20.0
+
+    # 定位超过 1 s 未更新/无效，或 Offboard 丢失超过 0.5 s，请求 RTL。
+    odom_timeout_s: 1.0
+    offboard_loss_grace_s: 0.5
+
+    # 0 表示不启用对应围栏；这只是软件最后一道辅助检查，不能替代 PX4 围栏。
+    geofence_radius_m: 150.0
+    max_altitude_m: 60.0
+
+    # true：完成全部航点后请求 RTL；false：在最后航点持续位置悬停。
+    rtl_after_mission: true

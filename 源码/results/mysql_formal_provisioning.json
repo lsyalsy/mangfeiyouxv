@@ -1,0 +1,109 @@
+{
+  "state": "SUCCESS",
+  "host": "127.0.0.1",
+  "port": 3306,
+  "database": "mango_orchard",
+  "app_user": "mango_app",
+  "version": "8.0.44",
+  "table_count": 21,
+  "app_user_count": 0,
+  "schema_check": {
+    "ok": true,
+    "engine": "InnoDB",
+    "foreign_keys": [
+      {
+        "table_name": "tree",
+        "constraint_name": "fk_tree_plot"
+      },
+      {
+        "table_name": "obstacle",
+        "constraint_name": "fk_obstacle_plot"
+      },
+      {
+        "table_name": "event",
+        "constraint_name": "fk_event_plot"
+      },
+      {
+        "table_name": "event",
+        "constraint_name": "fk_event_tree"
+      },
+      {
+        "table_name": "node",
+        "constraint_name": "fk_node_plot"
+      },
+      {
+        "table_name": "edge",
+        "constraint_name": "fk_edge_from"
+      },
+      {
+        "table_name": "edge",
+        "constraint_name": "fk_edge_to"
+      },
+      {
+        "table_name": "task",
+        "constraint_name": "fk_task_plot"
+      },
+      {
+        "table_name": "assignment",
+        "constraint_name": "fk_assignment_task"
+      },
+      {
+        "table_name": "occupancy",
+        "constraint_name": "fk_occupancy_edge"
+      },
+      {
+        "table_name": "user_session",
+        "constraint_name": "fk_session_user"
+      },
+      {
+        "table_name": "device",
+        "constraint_name": "fk_device_creator"
+      },
+      {
+        "table_name": "telemetry",
+        "constraint_name": "fk_telemetry_device"
+      },
+      {
+        "table_name": "event_review",
+        "constraint_name": "fk_review_user"
+      },
+      {
+        "table_name": "mission_draft",
+        "constraint_name": "fk_mission_user"
+      },
+      {
+        "table_name": "route_draft",
+        "constraint_name": "fk_route_user"
+      }
+    ],
+    "foreign_key_count": 16,
+    "required_foreign_key_count": 16,
+    "required_primary_key_count": 21,
+    "required_unique_key_count": 10,
+    "missing_foreign_keys": [],
+    "missing_primary_keys": [],
+    "missing_unique_keys": [],
+    "wrong_engine": [],
+    "non_utf8mb4": [],
+    "counts": {
+      "plot": 0,
+      "tree": 0,
+      "obstacle": 0,
+      "event": 0,
+      "node": 0,
+      "edge": 0,
+      "task": 0,
+      "assignment": 0,
+      "occupancy": 0,
+      "metric_result": 0
+    },
+    "integrity_check": [
+      "ok"
+    ],
+    "foreign_key_violations": [],
+    "tree_count": 0,
+    "event_count": 0,
+    "plot_count": 0
+  },
+  "env_file": "D:\\ExperimentTRAE\\芒飞有序\\源码\\platform\\mysql.env.local.cmd"
+}

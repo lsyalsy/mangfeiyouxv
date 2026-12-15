@@ -1,0 +1,122 @@
+{
+  "started_at": "2026-12-13T05:27:51+00:00",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "mango_orchard",
+    "user": "mango_app",
+    "password_configured": true
+  },
+  "sources": {
+    "sqlite": {
+      "path": "results\\orchard_synthetic_4000\\orchard.db",
+      "sha256": "f220e66042dc85501d335b3e4781d59ee5ddbe9df37513dd9757bc879336e8f3"
+    }
+  },
+  "inserted": {
+    "core": {
+      "plot": 1,
+      "tree": 4000,
+      "obstacle": 0,
+      "event": 3676,
+      "node": 0,
+      "edge": 0,
+      "task": 0,
+      "assignment": 0,
+      "occupancy": 0,
+      "metric_result": 0
+    }
+  },
+  "already_migrated": false,
+  "core_verification": {
+    "passed": true,
+    "tables": {
+      "plot": {
+        "source": 1,
+        "target": 1,
+        "missing": 0,
+        "changed": 0
+      },
+      "tree": {
+        "source": 4000,
+        "target": 4000,
+        "missing": 0,
+        "changed": 0
+      },
+      "obstacle": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "event": {
+        "source": 3676,
+        "target": 3676,
+        "missing": 0,
+        "changed": 0
+      },
+      "node": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "edge": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "task": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "assignment": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "occupancy": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "metric_result": {
+        "source": 0,
+        "target": 0,
+        "missing": 0,
+        "changed": 0
+      }
+    },
+    "differences": []
+  },
+  "counts": {
+    "plot": 1,
+    "tree": 4000,
+    "obstacle": 0,
+    "event": 3676,
+    "node": 0,
+    "edge": 0,
+    "task": 0,
+    "assignment": 0,
+    "occupancy": 0,
+    "metric_result": 0,
+    "app_user": 1,
+    "user_session": 2,
+    "login_attempt": 2,
+    "audit_log": 4,
+    "device": 0,
+    "telemetry": 0,
+    "event_review": 0,
+    "mission_draft": 0,
+    "route_draft": 0,
+    "migration_item": 0,
+    "migration_run": 1
+  },
+  "passed": true,
+  "finished_at": "2026-12-13T05:27:52+00:00"
+}

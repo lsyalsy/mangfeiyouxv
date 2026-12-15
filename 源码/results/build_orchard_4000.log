@@ -1,0 +1,9 @@
+﻿{
+  "out_dir": "results\\orchard_synthetic_4000",
+  "data_origin": "SYNTHETIC_TEST",
+  "tree_count": 4000,
+  "block_count": 96,
+  "geometry_area_mu": 98.7,
+  "test_subset": false,
+  "asset_hash": "fe8d06442b375ddf16dd91affb5707b96b76a76fd17ad99eca0a6b2c8a1c8570"
+}

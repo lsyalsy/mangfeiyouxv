@@ -1,0 +1,958 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""“芒”飞有序 Web 平台的 MySQL 业务 API、只读证据与设备接入服务。
+
+默认仅监听 127.0.0.1；显式 --allow-network 才可监听局域网。事件归档、
+飞行证据和验收报告只读；用户、设备、草稿、复核、遥测和审计写入 MySQL。
+除 HTTP JSON 上报外，不模拟 MQTT、ROS 2、MAVLink 或真实飞行控制。
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import hmac
+import importlib.util
+import json
+import mimetypes
+import re
+import secrets
+import sys
+import threading
+import time
+import traceback
+from collections import Counter
+from pathlib import Path
+
+# 允许从 源码/platform 直接运行，也允许测试用 importlib 按文件加载；
+# 必须在导入 PyMySQL/webplatform/live_control 前完成。
+PLATFORM_DIR = Path(__file__).resolve().parent
+_SOURCE_DIR_BOOTSTRAP = PLATFORM_DIR.parent
+for _import_dir in (str(_SOURCE_DIR_BOOTSTRAP), str(PLATFORM_DIR)):
+    if _import_dir not in sys.path:
+        sys.path.insert(0, _import_dir)
+try:
+    import run as mango_run
+    mango_run.bootstrap_deps()
+except ImportError:
+    _deps = _SOURCE_DIR_BOOTSTRAP / ".pydeps" / (
+        f"win-cp{sys.version_info.major}{sys.version_info.minor}"
+        if sys.platform.startswith("win") else
+        f"linux-cp{sys.version_info.major}{sys.version_info.minor}"
+    )
+    if _deps.is_dir():
+        sys.path.insert(0, str(_deps))
+
+from webplatform import auth, repository
+from webplatform.db import DatabaseError, MySQLConfig, connect, initialize_schema, mysql_version
+import live_control
+from datetime import datetime, timezone
+from http import HTTPStatus
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, unquote, urlparse
+
+SOURCE_DIR = PLATFORM_DIR.parent
+RESULTS_DIR = SOURCE_DIR / "results"
+EVENTS_DIR = SOURCE_DIR / "events" / "out"
+SHOWCASE_DIR = SOURCE_DIR / "scene" / "showcase"
+DIST_DIR = PLATFORM_DIR / "dist"
+EVIDENCE_RUN_DIR = RESULTS_DIR / "sitl_runs" / "flight_square_20261211_042211"
+BENCHMARK_DIR = RESULTS_DIR / "sitl_benchmark"
+
+MAX_BODY_BYTES = 1024 * 1024
+SESSION_COOKIE = "mango_session"
+CSRF_COOKIE = "mango_csrf"
+COOKIE_SECURE = False
+
+
+def now_iso() -> str:
+    return datetime.now(timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def read_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+
+
+def load_manifest():
+    return read_json(EVENTS_DIR / "manifest_v1.json", {})
+
+
+def load_benchmark():
+    path = BENCHMARK_DIR / "summary_table.csv"
+    try:
+        with path.open(encoding="utf-8-sig", newline="") as handle:
+            rows = list(csv.DictReader(handle))
+        for row in rows:
+            for key in ("rtf_mean", "rtf_p10", "rtf_min", "cpu_mean_pct",
+                        "mem_peak_mb", "elapsed_s"):
+                if row.get(key):
+                    try:
+                        row[key] = float(row[key])
+                    except ValueError:
+                        pass
+        return rows
+    except FileNotFoundError:
+        return []
+
+
+def historical_devices():
+    multi = read_json(
+        RESULTS_DIR / "multi_sitl" / "check_3_20261211_112020" / "isolation_summary.json",
+        {},
+    )
+    devices = []
+    for index in range(3):
+        item = (multi.get("instances") or {}).get(str(index), {})
+        devices.append({
+            "id": f"SITL-PX4-{index + 1:02d}",
+            "name": f"PX4 仿真机 {index + 1:02d}",
+            "type": "drone",
+            "model": "PX4 v1.15.2 SITL",
+            "protocol": "ROS2 / uXRCE-DDS",
+            "status": "OFFLINE",
+            "status_label": "当前未连接",
+            "origin": "HISTORICAL_SITL",
+            "system_id": item.get("status", {}).get("system_id", index + 1),
+            "namespace": item.get("namespace", f"/px4_{index}"),
+            "last_evidence_at": "2026-12-11T11:20:20+08:00",
+            "location": "PX4 空场景；非果园",
+            "verified": ["话题命名空间隔离", "只读位姿"] if item else [],
+            "not_verified": ["多机起飞", "协同与冲突消解", "果园航线"],
+        })
+    return devices
+
+
+def parse_local_position_track():
+    """从真实 PX4 topic 文本提取约 10 Hz 的轨迹，不插值或伪造航点。"""
+    path = EVIDENCE_RUN_DIR / "fmu_out_vehicle_local_position.txt"
+    if not path.exists():
+        return {"points": [], "source": str(path.name), "warning": "轨迹文件不存在"}
+    points = []
+    block = {}
+    first_t = None
+    last_kept_t = -10.0
+    fields = ("timestamp", "x", "y", "z", "vx", "vy", "vz", "heading")
+
+    def consume():
+        nonlocal first_t, last_kept_t
+        if not all(k in block for k in ("timestamp", "x", "y", "z")):
+            block.clear()
+            return
+        t = (float(block["timestamp"]) / 1_000_000.0)
+        if first_t is None:
+            first_t = t
+        rel = t - first_t
+        if rel - last_kept_t >= 0.1:
+            points.append({
+                "t": round(rel, 3),
+                "x": round(block["x"], 4),
+                "y": round(block["y"], 4),
+                "z": round(block["z"], 4),
+                "vx": round(block.get("vx", 0.0), 4),
+                "vy": round(block.get("vy", 0.0), 4),
+                "vz": round(block.get("vz", 0.0), 4),
+                "heading": round(block.get("heading", 0.0), 4),
+            })
+            last_kept_t = rel
+        block.clear()
+
+    with path.open(encoding="utf-8", errors="replace") as handle:
+        for raw in handle:
+            line = raw.strip()
+            if line == "---":
+                consume()
+                continue
+            for key in fields:
+                if line.startswith(key + ":"):
+                    value = line.split(":", 1)[1].strip()
+                    try:
+                        block[key] = float(value)
+                    except ValueError:
+                        pass
+                    break
+        consume()
+    return {
+        "points": points,
+        "source": "fmu_out_vehicle_local_position.txt",
+        "coordinate_frame": "PX4 local NED；不是果园坐标或 UTM",
+        "sampling": "由原始 topic 文本按至少 0.1 s 间隔抽样",
+    }
+
+
+_FLIGHT_CACHE = None
+
+
+def flight_payload():
+    global _FLIGHT_CACHE
+    if _FLIGHT_CACHE is None:
+        summary = read_json(EVIDENCE_RUN_DIR / "flight_summary.json", {})
+        waypoints = read_json(EVIDENCE_RUN_DIR / "waypoints.json", {})
+        track = parse_local_position_track()
+        _FLIGHT_CACHE = {"summary": summary, "route": waypoints, "track": track}
+    return _FLIGHT_CACHE
+
+
+def events_payload(query, reviews=None):
+    group_no = int(query.get("group", ["1"])[0])
+    if not 1 <= group_no <= 30:
+        raise ValueError("group 必须在 1~30 之间")
+    manifest = load_manifest()
+    groups = manifest.get("groups", [])
+    if group_no > len(groups):
+        raise FileNotFoundError("事件组不存在")
+    group_info = groups[group_no - 1]
+    path = EVENTS_DIR / group_info["file"]
+    data = read_json(path, {})
+    events = data.get("events", [])
+    category = query.get("category", [""])[0].upper()
+    truth = query.get("truth", [""])[0].upper()
+    disposal = query.get("disposal", [""])[0].upper()
+    action = query.get("action", [""])[0].upper()
+    search = query.get("q", [""])[0].strip().lower()
+    reviews = reviews if reviews is not None else {}
+
+    filtered = []
+    for event in events:
+        if category and event.get("category") != category:
+            continue
+        if truth and event.get("truth_label") != truth:
+            continue
+        if disposal and event.get("disposal") != disposal:
+            continue
+        if action and event.get("action") != action:
+            continue
+        if search and search not in json.dumps(event, ensure_ascii=False).lower():
+            continue
+        item = dict(event)
+        review = reviews.get(f"g{group_no:02d}:{event.get('event_id')}")
+        item["platform_review"] = review
+        filtered.append(item)
+
+    page = max(1, int(query.get("page", ["1"])[0]))
+    page_size = min(500, max(1, int(query.get("pageSize", ["12"])[0])))
+    total = len(filtered)
+    start = (page - 1) * page_size
+    return {
+        "group": group_no,
+        "group_info": group_info,
+        "seed": data.get("seed"),
+        "lib_version": data.get("lib_version"),
+        "policy": "v1_recheck",
+        "policy_note": "旧 v1 事件按归档时的 RECHECK 口径展示；新生成器默认 suspected_spray15，不能回写本文件。",
+        "total_in_group": len(events),
+        "filtered_total": total,
+        "page": page,
+        "page_size": page_size,
+        "items": filtered[start:start + page_size],
+        "category_counts": dict(Counter(e.get("category") for e in events)),
+        "truth_counts": dict(Counter(e.get("truth_label") for e in events)),
+        "disposal_counts": dict(Counter(e.get("disposal") for e in events)),
+        "action_counts": dict(Counter(e.get("action") for e in events)),
+    }
+
+
+def prescription_module():
+    path = SOURCE_DIR / "events" / "prescription.py"
+    spec = importlib.util.spec_from_file_location("mango_prescription", path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+def bootstrap_payload(conn):
+    manifest = load_manifest()
+    handoff = read_json(RESULTS_DIR / "wsl_runtime_handoff.json", {})
+    midterm = read_json(RESULTS_DIR / "midterm_offline_status.json", {})
+    dem = read_json(RESULTS_DIR / "dem_candidate_26p5_101p7" / "mango_terrain_meta.json", {})
+    candidate = read_json(SOURCE_DIR / "data" / "dem" / "candidate_area.json", {})
+    showcase = read_json(SHOWCASE_DIR / "showcase_manifest.json", {})
+    reviews = repository.review_map(conn)
+    return {
+        "project": {
+            "name": "“芒”飞有序",
+            "full_name": "攀西山地芒果园低空航路网优化推演与数字孪生调度平台",
+            "design_area_mu": 100,
+            "design_tree_count": 4000,
+            "semantic_unit": "单株 ID + 独立属性；几何允许低模与分块合并",
+            "mode": "MYSQL_MULTIUSER_EVIDENCE_CONSOLE",
+            "data_notice": "MySQL 中心库保存用户与业务记录；历史证据只读。尚未连接真实果园或完成公网安全部署。",
+        },
+        "manifest": {
+            "totals": manifest.get("totals", {}),
+            "group_count": len(manifest.get("groups", [])),
+            "lib_version": manifest.get("lib_version"),
+            "sha256_recorded": bool(manifest.get("groups")),
+        },
+        "handoff": handoff,
+        "midterm": midterm,
+        "benchmark": load_benchmark(),
+        "dem": {"meta": dem, "candidate": candidate},
+        "showcase": showcase,
+        "devices": historical_devices() + repository.list_devices(conn),
+        "missions": mission_payload(conn)["items"],
+        "review_count": len(reviews),
+        "server_time": now_iso(),
+    }
+
+
+def mission_payload(conn):
+    custom = repository.list_missions(conn)
+    historical = {
+        "id": "MIS-SITL-20261211-01",
+        "name": "四航点 square 飞行验证",
+        "type": "基础飞行验证",
+        "device_id": "SITL-PX4-01",
+        "status": "COMPLETED",
+        "status_label": "历史记录完成",
+        "origin": "REAL_PX4_SITL",
+        "created_at": "2026-12-11T04:22:11+08:00",
+        "duration_s": 45.584,
+        "route_name": "SITL 当前 home 局部航线",
+        "evidence_run": "flight_square_20261211_042211",
+        "notice": "PX4 空场景，非果园航线；完成起飞、四航点、RTL、落地与 disarm。",
+        "dispatch_enabled": False,
+    }
+    return {"items": [historical] + custom}
+
+
+def route_payload(conn):
+    saved = repository.list_routes(conn)
+    source = read_json(EVIDENCE_RUN_DIR / "waypoints.json", {})
+    builtin = {
+        "id": "RTE-SITL-SQUARE",
+        "name": "SITL 四航点验证航线",
+        "origin": "HISTORICAL_SITL",
+        "frame": source.get("frame", "ned"),
+        "altitude_m": source.get("relative_altitude_m", 5),
+        "data_origin": source.get("data_origin"),
+        "notice": source.get("comment"),
+        "waypoints": source.get("waypoints", []),
+        "editable": False,
+        "dispatch_enabled": False,
+    }
+    return {"items": [builtin] + saved}
+
+
+class Handler(BaseHTTPRequestHandler):
+    server_version = "MangoPlatform/0.1"
+    protocol_version = "HTTP/1.1"
+
+    def log_message(self, fmt, *args):
+        # 避免设备 token 或完整请求体进入日志；仅记录方法、路径和状态。
+        if args and isinstance(args[0], str) and "requestline" in fmt and args[0].startswith("("):
+            return
+        print(f"[{self.log_date_time_string()}] {self.command} {urlparse(self.path).path} {args[1] if len(args) > 1 else ''}")
+
+    def handle_one_request(self):
+        try:
+            return super().handle_one_request()
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            self.close_connection = True
+            return
+
+    def _cors(self):
+        origin = self.headers.get("Origin", "")
+        allowed = {
+            "http://127.0.0.1:5173", "http://localhost:5173",
+            "http://127.0.0.1:4173", "http://localhost:4173",
+        }
+        if SERVER_CONFIG.get("allowed_origin"):
+            allowed.add(SERVER_CONFIG["allowed_origin"])
+        if origin in allowed:
+            self.send_header("Access-Control-Allow-Origin", origin)
+            self.send_header("Vary", "Origin")
+            self.send_header("Access-Control-Allow-Credentials", "true")
+            self.send_header("Access-Control-Allow-Headers",
+                             "Content-Type, Authorization, X-Device-Token, X-CSRF-Token")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+
+    def _cookie(self, name: str, value: str, *, max_age: int | None = None,
+                http_only: bool = True) -> str:
+        parts = [f"{name}={value}", "Path=/", "SameSite=Lax"]
+        if http_only:
+            parts.append("HttpOnly")
+        if COOKIE_SECURE:
+            parts.append("Secure")
+        if max_age is not None:
+            parts.append(f"Max-Age={max_age}")
+        return "; ".join(parts)
+
+    def _clear_auth_cookies(self) -> list[str]:
+        return [
+            self._cookie(SESSION_COOKIE, "", max_age=0),
+            self._cookie(CSRF_COOKIE, "", max_age=0, http_only=False),
+        ]
+
+    def _cookies(self) -> dict[str, str]:
+        result = {}
+        for item in self.headers.get("Cookie", "").split(";"):
+            if "=" in item:
+                key, value = item.split("=", 1)
+                result[key.strip()] = value.strip()
+        return result
+
+    def _open_db(self):
+        return connect(SERVER_CONFIG["mysql"])
+
+    def _auth(self, conn, *, write: bool = False, allowed_roles=None):
+        user, session = auth.require_user(conn, self._cookies().get(SESSION_COOKIE))
+        if write:
+            supplied = self.headers.get("X-CSRF-Token", "")
+            cookie_csrf = self._cookies().get(CSRF_COOKIE, "")
+            expected = session.get("csrf_token", "")
+            if not supplied or not cookie_csrf or not expected or not (
+                    hmac.compare_digest(supplied, expected)
+                    and hmac.compare_digest(cookie_csrf, expected)):
+                raise auth.Forbidden("CSRF 校验失败，请刷新页面后重试")
+        if allowed_roles is not None:
+            auth.require_role(user, allowed_roles)
+        self.current_user = user
+        self.current_session = session
+        return user, session
+
+    def _json(self, status, payload, extra_headers=None, set_cookies=None):
+        body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self._cors()
+        for key, value in (extra_headers or {}).items():
+            self.send_header(key, value)
+        for cookie in set_cookies or []:
+            self.send_header("Set-Cookie", cookie)
+        self.end_headers()
+        self.wfile.write(body)
+
+    def _live_stream(self):
+        """只读 SSE：直接读取网关原子替换的本机快照，避免每连接调用 WSL。"""
+        self.send_response(200)
+        self.send_header("Content-Type", "text/event-stream; charset=utf-8")
+        self.send_header("Cache-Control", "no-store, no-transform")
+        self.send_header("Connection", "close")
+        self.send_header("X-Accel-Buffering", "no")
+        self._cors()
+        self.end_headers()
+        self.close_connection = True
+        last_signature = None
+        last_heartbeat = 0.0
+        while True:
+            snapshot = live_control.read_session()
+            if snapshot is None:
+                snapshot = {
+                    "connected": False,
+                    "mode": "SITL_ONLY",
+                    "error": "等待控制网关状态快照",
+                    "server_time": time.time(),
+                }
+            snapshot = live_control.sse_status(snapshot)
+            snapshot["stream_time"] = time.time()
+            signature = (snapshot.get("run_id"), snapshot.get("odom_seq"),
+                         snapshot.get("mission_state"), snapshot.get("server_time"),
+                         snapshot.get("status_stale"), snapshot.get("connected"))
+            now = time.time()
+            if signature != last_signature or now - last_heartbeat >= 5:
+                payload = json.dumps(snapshot, ensure_ascii=False, allow_nan=False)
+                event = (f"event: status\ndata: {payload}\n\n").encode("utf-8")
+                self.wfile.write(event)
+                self.wfile.flush()
+                last_signature = signature
+                last_heartbeat = now
+            time.sleep(0.5)
+
+    def _error(self, status, message):
+        self._json(status, {"error": message, "status": status})
+
+    def _read_json(self):
+        length = int(self.headers.get("Content-Length", "0") or "0")
+        if length <= 0:
+            return {}
+        if length > MAX_BODY_BYTES:
+            raise ValueError("请求体超过 1 MB 限制")
+        raw = self.rfile.read(length)
+        text = raw.decode("utf-8")
+        return json.loads(text, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(f"非法数值 {value}")))
+
+    def do_OPTIONS(self):
+        self.send_response(HTTPStatus.NO_CONTENT)
+        self._cors()
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
+    def do_GET(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+        query = parse_qs(parsed.query)
+        conn = None
+        try:
+            if path == "/api/health":
+                return self._json(200, {"ok": True, "service": "mango-platform",
+                                         "time": now_iso(), "database": "MYSQL"})
+            if not path.startswith("/api/"):
+                if path.startswith("/scene-assets/"):
+                    conn = self._open_db()
+                    self._auth(conn)
+                    return self._scene_asset(unquote(path.rsplit("/", 1)[-1]))
+                return self._static(path)
+            conn = self._open_db()
+            if path == "/api/auth/me":
+                resolved = auth.resolve_session(conn, self._cookies().get(SESSION_COOKIE))
+                if resolved is None:
+                    return self._json(200, {"user": None, "csrf_token": None},
+                                      set_cookies=self._clear_auth_cookies())
+                user, session = resolved
+                return self._json(200, {"user": user, "csrf_token": session["csrf_token"]})
+            user, session = self._auth(conn)
+            if path == "/api/bootstrap":
+                return self._json(200, {**bootstrap_payload(conn), "current_user": user})
+            if path == "/api/flight":
+                return self._json(200, flight_payload())
+            if path == "/api/live/status":
+                return self._json(200, live_control.status())
+            if path == "/api/live/orchard-mission":
+                return self._json(200, live_control.orchard_mission())
+            if path == "/api/live/stream":
+                return self._live_stream()
+            if path == "/api/live/audit":
+                auth.require_role(user, auth.WRITE_ROLES)
+                limit = min(300, max(1, int(query.get("limit", ["100"])[0])))
+                return self._json(200, live_control.audit(limit))
+            if path.startswith("/api/live/requests/"):
+                auth.require_role(user, auth.WRITE_ROLES)
+                request_id = unquote(path.rsplit("/", 1)[-1])
+                return self._json(200, live_control.request_status(request_id))
+            if path == "/api/live/mqtt":
+                return self._json(200, {
+                    **live_control.mqtt_status(),
+                    "devices": live_control.mqtt_devices(),
+                })
+            if path.startswith("/api/live/mqtt/") and path.endswith("/telemetry"):
+                device_id = unquote(path.split("/")[4])
+                limit = min(100, max(1, int(query.get("limit", ["30"])[0])))
+                return self._json(200, live_control.mqtt_telemetry(device_id, limit))
+            if path == "/api/events":
+                return self._json(200, events_payload(query, repository.review_map(conn)))
+            if path == "/api/missions":
+                return self._json(200, mission_payload(conn))
+            if path == "/api/routes":
+                return self._json(200, route_payload(conn))
+            if path.startswith("/api/devices/") and path.endswith("/telemetry"):
+                device_id = unquote(path.split("/")[3])
+                limit = min(200, max(1, int(query.get("limit", ["50"])[0])))
+                return self._json(200, self._telemetry(conn, device_id, limit))
+            if path == "/api/devices":
+                return self._json(200, {"items": repository.list_devices(conn)})
+            if path == "/api/users":
+                auth.require_role(user, {"ADMIN"})
+                return self._json(200, {"items": auth.list_users(conn)})
+            if path == "/api/audit":
+                auth.require_role(user, {"ADMIN"})
+                limit = min(500, max(1, int(query.get("limit", ["100"])[0])))
+                return self._json(200, {"items": auth.list_audit(conn, limit)})
+            if path == "/api/evidence/bundle":
+                return self._json(200, {
+                    "exported_at": now_iso(),
+                    "notice": "仅索引现有证据，不重新执行 SITL 或离线测试。",
+                    "handoff": read_json(RESULTS_DIR / "wsl_runtime_handoff.json", {}),
+                    "midterm": read_json(RESULTS_DIR / "midterm_offline_status.json", {}),
+                    "benchmark": load_benchmark(),
+                    "flight_summary": read_json(EVIDENCE_RUN_DIR / "flight_summary.json", {}),
+                })
+            return self._error(404, "接口不存在")
+        except auth.AuthError as exc:
+            return self._error(exc.status, str(exc))
+        except live_control.LiveControlError as exc:
+            return self._error(exc.status, str(exc))
+        except (ValueError, TypeError, json.JSONDecodeError) as exc:
+            return self._error(400, f"请求参数有误：{exc}")
+        except FileNotFoundError as exc:
+            return self._error(404, str(exc) or "资源不存在")
+        except DatabaseError as exc:
+            print("DATABASE ERROR", str(exc))
+            return self._error(503, f"MySQL 不可用或配置有误：{exc}")
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+            # 客户端已断开时无法再写错误响应，不应打印成服务内部故障。
+            return
+        except Exception as exc:
+            print("API ERROR", type(exc).__name__, str(exc))
+            return self._error(500, "服务处理失败，请查看控制台")
+        finally:
+            if conn is not None:
+                conn.close()
+
+    def do_POST(self):
+        parsed = urlparse(self.path)
+        path = parsed.path
+        conn = None
+        try:
+            body = self._read_json()
+            if not path.startswith("/api/"):
+                return self._error(404, "接口不存在")
+            conn = self._open_db()
+            ip = self.client_address[0]
+            if path == "/api/auth/login":
+                return self._login(conn, body, ip)
+            if path.startswith("/api/ingest/"):
+                device_id = unquote(path.rsplit("/", 1)[-1])
+                return self._ingest(conn, device_id, body)
+            user, session = self._auth(conn, write=True)
+            if path == "/api/auth/logout":
+                with conn.cursor() as cursor:
+                    cursor.execute("UPDATE user_session SET revoked_at=%s WHERE id=%s",
+                                   (auth.iso_now(), session["id"]))
+                auth.audit(conn, user=user, action="AUTH_LOGOUT", object_type="SESSION",
+                           object_id=session["id"], result="SUCCESS", ip=ip)
+                conn.commit()
+                return self._json(200, {"ok": True},
+                                   set_cookies=self._clear_auth_cookies())
+            if path == "/api/auth/password":
+                auth.change_own_password(
+                    conn, user=user, session_id=session["id"],
+                    current_password=str(body.get("current_password", "")),
+                    new_password=str(body.get("new_password", "")), ip=ip,
+                )
+                conn.commit()
+                return self._json(200, {"ok": True, "notice": "密码已修改，其他会话已退出"})
+            if path == "/api/users":
+                auth.require_role(user, {"ADMIN"})
+                created = auth.create_user(
+                    conn, actor=user, username=body.get("username"),
+                    password=str(body.get("password", "")),
+                    display_name=body.get("display_name"), role=body.get("role"),
+                )
+                conn.commit()
+                return self._json(201, {"user": created})
+            match = re.fullmatch(r"/api/users/(\d+)/(update|reset-password)", path)
+            if match:
+                auth.require_role(user, {"ADMIN"})
+                user_id, action = int(match.group(1)), match.group(2)
+                if action == "update":
+                    changes = {key: body[key] for key in
+                               ("display_name", "role", "is_active") if key in body}
+                    updated = auth.update_user(conn, actor=user, user_id=user_id,
+                                               changes=changes, ip=ip)
+                    conn.commit()
+                    return self._json(200, {"user": updated})
+                auth.reset_password(conn, actor=user, user_id=user_id,
+                                    new_password=str(body.get("new_password", "")), ip=ip)
+                conn.commit()
+                return self._json(200, {"ok": True})
+            if path == "/api/devices":
+                auth.require_role(user, auth.WRITE_ROLES)
+                return self._create_device(conn, body, user, ip)
+            if path == "/api/events/review":
+                auth.require_role(user, auth.WRITE_ROLES)
+                return self._review_event(conn, body, user, ip)
+            if path == "/api/missions":
+                auth.require_role(user, auth.WRITE_ROLES)
+                return self._create_mission(conn, body, user, ip)
+            if path == "/api/routes":
+                auth.require_role(user, auth.WRITE_ROLES)
+                return self._create_route(conn, body, user, ip)
+            if path == "/api/prescription/test":
+                return self._prescription_test(body)
+            if path == "/api/live/command":
+                auth.require_role(user, auth.WRITE_ROLES)
+                action = str(body.get("action", ""))
+                request_id = str(body.get("request_id") or "")
+                try:
+                    result = live_control.send_command(action, body)
+                except live_control.LiveControlError as exc:
+                    auth.audit(conn, user=user, action=f"FLIGHT_{action.upper()}",
+                              object_type="SITL_FLIGHT", object_id=exc.request_id or request_id or None,
+                              result="REJECTED" if exc.status < 500 else "UNAVAILABLE",
+                              ip=ip, detail={"error": str(exc)[:300]}, commit=True)
+                    conn.commit()
+                    return self._error(exc.status, str(exc))
+                audit_entry = {
+                    "time": time.time(), "user_id": user.get("id"),
+                    "username": user.get("username"),
+                    "action": f"FLIGHT_{action.upper()}",
+                    "object_type": "SITL_FLIGHT",
+                    "request_id": result.get("request_id"),
+                    "result": "ACCEPTED", "ip": ip, "mode": "SITL_ONLY",
+                    "delivery": result.get("delivery"),
+                    "gateway_status": result.get("status"),
+                }
+                try:
+                    auth.audit(conn, user=user, action=audit_entry["action"],
+                              object_type="SITL_FLIGHT",
+                              object_id=result.get("request_id"),
+                              result="ACCEPTED", ip=ip,
+                              detail={"mode": "SITL_ONLY",
+                                      "delivery": result.get("delivery"),
+                                      "gateway_status": result.get("status")}, commit=True)
+                    conn.commit()
+                except Exception as audit_exc:
+                    # 飞控可能已经执行；不能把审计库故障伪装成命令失败，更不能
+                    # 触发操作员换 ID 重发。独立 JSONL 保留可追溯降级记录。
+                    conn.rollback()
+                    audit_entry["result"] = "ACCEPTED_AUDIT_FALLBACK"
+                    audit_entry["audit_error"] = type(audit_exc).__name__
+                    live_control.write_platform_audit_fallback(audit_entry)
+                    result["platform_audit"] = "FALLBACK_JSONL"
+                return self._json(202, result)
+            return self._error(404, "接口不存在")
+        except auth.AuthError as exc:
+            if path == "/api/live/command" and conn is not None:
+                self._audit_live_auth_failure(conn, path, body, ip, exc)
+            return self._error(exc.status, str(exc))
+        except PermissionError as exc:
+            if path == "/api/live/command" and conn is not None:
+                self._audit_live_auth_failure(conn, path, body, ip, exc)
+            return self._error(403 if "CSRF" in str(exc) else 401, str(exc))
+        except (ValueError, TypeError, json.JSONDecodeError) as exc:
+            return self._error(400, f"请求内容有误：{exc}")
+        except FileNotFoundError as exc:
+            return self._error(404, str(exc) or "资源不存在")
+        except DatabaseError as exc:
+            print("DATABASE ERROR", str(exc))
+            return self._error(503, f"MySQL 不可用或配置有误：{exc}")
+        except Exception as exc:
+            if exc.__class__.__name__ == "IntegrityError":
+                conn.rollback() if conn is not None else None
+                return self._error(409, "数据冲突或违反数据库约束，请检查唯一标识和关联记录")
+            print("POST ERROR", type(exc).__name__, str(exc))
+            traceback.print_exc()
+            return self._error(500, "服务处理失败，请查看控制台")
+        finally:
+            if conn is not None:
+                conn.close()
+
+    def _audit_live_auth_failure(self, conn, path, body, ip, exc):
+        """CSRF/角色/会话拒绝也留审计；不记录 Token、密码或完整请求体。"""
+        try:
+            request_id = str(body.get("request_id") or "")
+            if not re.fullmatch(r"[A-Za-z0-9_.:-]{8,100}", request_id):
+                request_id = None
+            actor = getattr(self, "current_user", None)
+            action = str(body.get("action") or "unknown")[:24]
+            auth.audit(conn, user=actor, action=f"FLIGHT_{action.upper()}",
+                       object_type="SITL_FLIGHT", object_id=request_id,
+                       result="REJECTED", ip=ip,
+                       detail={"stage": "authentication_or_authorization",
+                               "error": str(exc)[:200]}, commit=True)
+            conn.commit()
+        except Exception as audit_exc:
+            conn.rollback()
+            print("LIVE_AUTH_AUDIT_ERROR", type(audit_exc).__name__)
+
+    def _login(self, conn, body, ip):
+        username = str(body.get("username", "")).strip()[:64]
+        password = str(body.get("password", ""))
+        with auth.login_rate_limited_attempt(conn, username, ip):
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT * FROM app_user WHERE username=%s", (username,))
+                row = cursor.fetchone()
+            valid = bool(row and row.get("is_active") and auth.verify_password(
+                password, row.get("password_hash", "")))
+            auth.record_login_attempt(conn, username, ip, valid)
+            if not valid:
+                # 未知用户也记录审计，但不记录密码或用户输入的敏感内容。
+                audit_user = auth.public_user(row) if row else None
+                auth.audit(conn, user=audit_user, action="AUTH_LOGIN",
+                           object_type="SESSION", result="FAILED", ip=ip,
+                           detail={"username": username}, commit=True)
+                raise auth.Unauthorized("用户名或密码错误，或账号已停用")
+            user = auth.public_user(row)
+            raw_token, csrf_token, _ = auth.create_session(
+                conn, user, ip, self.headers.get("User-Agent"))
+            auth.audit(conn, user=user, action="AUTH_LOGIN", object_type="SESSION",
+                       result="SUCCESS", ip=ip, commit=True)
+        cookies = [
+            self._cookie(SESSION_COOKIE, raw_token, max_age=12 * 3600),
+            self._cookie(CSRF_COOKIE, csrf_token, max_age=12 * 3600, http_only=False),
+        ]
+        return self._json(200, {"user": user, "csrf_token": csrf_token},
+                          set_cookies=cookies)
+
+    def _create_device(self, conn, body, user, ip):
+        result, _ = repository.create_device(conn, body=body, user=user)
+        conn.commit()
+        return self._json(201, result)
+
+    def _ingest(self, conn, device_id, payload):
+        token = ""
+        header = self.headers.get("Authorization", "")
+        if header.lower().startswith("bearer "):
+            token = header[7:].strip()
+        token = token or self.headers.get("X-Device-Token", "").strip()
+        idempotency_key = self.headers.get("Idempotency-Key", "").strip() or None
+        try:
+            result, inserted = repository.ingest_telemetry(
+                conn, device_id=device_id, payload=payload,
+                remote=self.client_address[0], token=token, source_key=idempotency_key,
+            )
+        except PermissionError as exc:
+            row = repository.get_device_row(conn, device_id)
+            if row is not None and row.get("protocol") != "HTTP":
+                return self._error(409, str(exc))
+            return self._error(401, str(exc))
+        conn.commit()
+        return self._json(202, {"accepted": True, "duplicate": not inserted,
+                                 "device_id": device_id, **result})
+
+    def _telemetry(self, conn, device_id, limit):
+        if repository.get_device_row(conn, device_id) is None:
+            if device_id.startswith("SITL-"):
+                return self._json(200, {"items": [], "notice": "历史 SITL 证据请在驾驶舱回放；当前没有实时遥测。"})
+            raise FileNotFoundError("设备不存在")
+        return self._json(200, {"items": repository.list_telemetry(conn, device_id, limit)})
+
+    def _review_event(self, conn, body, user, ip):
+        try:
+            group_no = int(body.get("group", 0))
+        except (TypeError, ValueError) as exc:
+            raise ValueError("group 必须是整数") from exc
+        event_id = str(body.get("event_id", "")).strip()
+        status = body.get("status", "REVIEWED")
+        if not 1 <= group_no <= 30 or not event_id:
+            raise ValueError("group 与 event_id 不能为空")
+        if status not in {"REVIEWED", "IGNORED", "REOPENED"}:
+            raise ValueError("不支持的复核状态")
+        note = str(body.get("note", "")).strip()[:1000]
+        review = repository.upsert_review(
+            conn, group_no=group_no, event_id=event_id, status=status,
+            note=note, user=user, ip=ip,
+        )
+        conn.commit()
+        return self._json(200, {"ok": True, "review": review,
+                                 "notice": "复核记录保存于 MySQL，未修改事件库 v1。"})
+
+    def _create_mission(self, conn, body, user, ip):
+        mission = repository.create_mission(conn, body=body, user=user, ip=ip)
+        conn.commit()
+        return self._json(201, mission)
+
+    def _create_route(self, conn, body, user, ip):
+        route = repository.create_route(conn, body=body, user=user, ip=ip)
+        conn.commit()
+        return self._json(201, route)
+
+    def _prescription_test(self, body):
+        module = prescription_module()
+        policy = body.get("policy", module.DEFAULT_DISPOSITION_POLICY)
+        result = module.prescribe(
+            body.get("disposal"), int(body.get("severity")), body.get("truth_label"), policy
+        )
+        return self._json(200, {
+            "action": result.action,
+            "dose_factor": result.dose_factor,
+            "requires_recheck": result.requires_recheck,
+            "policy": policy,
+            "dose_version": module.DOSE_VERSION,
+            "notice": "仅调用现有处方映射进行试算；不会生成已执行记录或下发喷施指令。",
+        })
+
+    def _scene_asset(self, filename):
+        if not re.fullmatch(r"[\w\-. ()]+\.(?:png|jpg|jpeg|glb)", filename, re.I):
+            return self._error(400, "不支持的场景资源")
+        path = (SHOWCASE_DIR / filename).resolve()
+        if path.parent != SHOWCASE_DIR.resolve() or not path.is_file():
+            return self._error(404, "场景资源不存在")
+        size = path.stat().st_size
+        self.send_response(200)
+        self.send_header("Content-Type", mimetypes.guess_type(path.name)[0] or "application/octet-stream")
+        self.send_header("Content-Length", str(size))
+        self.send_header("Cache-Control", "public, max-age=3600")
+        self._cors()
+        self.end_headers()
+        with path.open("rb") as handle:
+            while chunk := handle.read(1024 * 1024):
+                self.wfile.write(chunk)
+
+    def _static(self, path):
+        if not DIST_DIR.exists():
+            return self._json(503, "前端尚未构建。请先在 platform 目录执行 npm run build，或运行 Vite 开发服务。")
+        relative = path.lstrip("/")
+        candidate = (DIST_DIR / relative).resolve()
+        dist_resolved = DIST_DIR.resolve()
+        if relative and candidate.is_file() and dist_resolved in candidate.parents:
+            file_path = candidate
+        elif path.startswith(("/live-orchard/", "/assets/", "/scene-assets/")):
+            # 静态资源缺失必须返回 404；回退 index.html 会让 JSON/图片以
+            # HTTP 200 + text/html 伪装成功，进而触发难以定位的前端降级。
+            return self._error(404, "静态资源不存在")
+        else:
+            file_path = DIST_DIR / "index.html"
+        if not file_path.exists():
+            return self._error(404, "页面不存在")
+        body = file_path.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", mimetypes.guess_type(file_path.name)[0] or "application/octet-stream")
+        if file_path.suffix in {".html", ".json"}:
+            self.send_header("Cache-Control", "no-cache")
+        elif path.startswith("/assets/"):
+            # Vite 构建产物带内容哈希，可长期缓存。
+            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+        else:
+            self.send_header("Cache-Control", "public, max-age=3600")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+
+SERVER_CONFIG: dict = {"mysql": None, "allowed_origin": None}
+
+
+def main():
+    global COOKIE_SECURE
+    parser = argparse.ArgumentParser(description="芒飞有序 MySQL 多用户 Web 平台")
+    parser.add_argument("--host", default="127.0.0.1")
+    parser.add_argument("--port", type=int, default=8787)
+    parser.add_argument("--no-browser", action="store_true")
+    parser.add_argument("--allow-network", action="store_true",
+                        help="允许监听非回环地址；仅限可信局域网，不得直接暴露公网")
+    parser.add_argument("--secure-cookies", action="store_true",
+                        help="HTTPS 反向代理部署时给会话 Cookie 加 Secure")
+    parser.add_argument("--allowed-origin", default=None,
+                        help="局域网前端来源，例如 http://192.168.1.20:5173")
+    parser.add_argument("--init-db", action="store_true",
+                        help="可选：启动前用当前连接幂等建表；生产运行账号通常只有 DML，"
+                             "应改用管理员连接先执行 webplatform.manage init-db")
+    args = parser.parse_args()
+    loopback = {"127.0.0.1", "localhost", "::1"}
+    if args.host not in loopback and not (args.allow_network and args.host == "0.0.0.0"):
+        parser.error("非回环监听必须显式使用 --host 0.0.0.0 --allow-network")
+    try:
+        config = MySQLConfig.from_env()
+        conn = connect(config)
+        try:
+            version = mysql_version(conn)
+            if args.init_db:
+                initialize_schema(conn)
+            with conn.cursor() as cursor:
+                cursor.execute("SELECT COUNT(*) AS n FROM app_user WHERE is_active=1 AND role='ADMIN'")
+                admins = int(cursor.fetchone()["n"])
+        finally:
+            conn.close()
+    except DatabaseError as exc:
+        parser.exit(2, f"MySQL 启动检查失败：{exc}\n请先配置 MANGO_MYSQL_* 并执行 init-db。\n")
+    if admins == 0:
+        parser.exit(2, "中心库没有有效管理员；请先运行 webplatform.manage create-admin。\n")
+    SERVER_CONFIG.update({"mysql": config, "allowed_origin": args.allowed_origin})
+    COOKIE_SECURE = bool(args.secure_cookies)
+    server = ThreadingHTTPServer((args.host, args.port), Handler)
+    url = f"http://127.0.0.1:{args.port}"
+    print(f"芒飞有序平台已启动：{url}")
+    print(f"MySQL：{config.public_dict()}（版本 {version}）")
+    print(f"证据目录：{RESULTS_DIR}")
+    print("按 Ctrl+C 停止；" + ("正在监听局域网，请勿直接暴露公网。" if args.host == "0.0.0.0"
+                               else "服务仅监听本机回环地址。"))
+    if not args.no_browser:
+        import webbrowser
+        threading.Timer(0.8, lambda: webbrowser.open(url)).start()
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print("\n正在停止平台服务…")
+    finally:
+        server.server_close()
+
+
+if __name__ == "__main__":
+    main()

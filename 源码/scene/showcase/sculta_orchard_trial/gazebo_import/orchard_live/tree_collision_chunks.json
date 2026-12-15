@@ -1,0 +1,1979 @@
+{
+  "chunk_size_m": 96.0,
+  "chunks": [
+    {
+      "kind": "canopy",
+      "cell": [
+        -7,
+        6
+      ],
+      "file": "tree_canopy_c-7_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-7_6.obj",
+      "triangles": 1170,
+      "sha256": "46361cbd42758d9853d16fb808cd66e8afb0bc4dbf3757517437a6822c5f5963"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -7,
+        7
+      ],
+      "file": "tree_canopy_c-7_7.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-7_7.obj",
+      "triangles": 884,
+      "sha256": "642455af8373f296e0f012402aabb2b25a0408e89a4458d53d1448b61cda21f4"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -6,
+        5
+      ],
+      "file": "tree_canopy_c-6_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-6_5.obj",
+      "triangles": 650,
+      "sha256": "37e0eceb2ba75256416878fc2b54c232faddc8fc59761143315ebc431d72ebdf"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -6,
+        6
+      ],
+      "file": "tree_canopy_c-6_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-6_6.obj",
+      "triangles": 2054,
+      "sha256": "fae257324227d6cb0569981cb5122f9ef4552d71741d6870e0c24a170a55777b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -6,
+        7
+      ],
+      "file": "tree_canopy_c-6_7.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-6_7.obj",
+      "triangles": 676,
+      "sha256": "68a6cad1dce83a9590997b1c6ec753ac0c377258e7eb3984a827d7e0589e6d55"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -5,
+        5
+      ],
+      "file": "tree_canopy_c-5_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-5_5.obj",
+      "triangles": 1846,
+      "sha256": "ee7a842c89dea6f046b4617e413d00956fbfa190314ad8fbca19eb7a6fdd81fc"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -5,
+        6
+      ],
+      "file": "tree_canopy_c-5_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-5_6.obj",
+      "triangles": 1716,
+      "sha256": "f3e98e5422ac0a48aa2a47db46e6df14d04b0c99134201292cd8a307c3b5165a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -5,
+        7
+      ],
+      "file": "tree_canopy_c-5_7.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-5_7.obj",
+      "triangles": 26,
+      "sha256": "06961760ebeef433857b337c9f7bd1060a532fab9d56736be56aa8758b0e8351"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -4,
+        3
+      ],
+      "file": "tree_canopy_c-4_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-4_3.obj",
+      "triangles": 364,
+      "sha256": "15898e36ce99463070b5a3f6d0046d326a854d3a486bdbbb9b4400176ae5e75a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -4,
+        4
+      ],
+      "file": "tree_canopy_c-4_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-4_4.obj",
+      "triangles": 1664,
+      "sha256": "77ed9862202ce3f962dffad7321ecffa449d83914c5eedd5a91cd1e64cb0cb03"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -4,
+        5
+      ],
+      "file": "tree_canopy_c-4_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-4_5.obj",
+      "triangles": 2106,
+      "sha256": "97c0950203eb27bfdb8ac995158efe3ad8592d8091e4958698d6027c1b347e5a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -4,
+        6
+      ],
+      "file": "tree_canopy_c-4_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-4_6.obj",
+      "triangles": 572,
+      "sha256": "8c553f460dafa417b26683151b1baa42068d878f01487605177b23244043b4b6"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        1
+      ],
+      "file": "tree_canopy_c-3_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_1.obj",
+      "triangles": 182,
+      "sha256": "65e2ef5416f829eb394290aefa522c09855953a7191d2280c0b97bce91fbabc3"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        2
+      ],
+      "file": "tree_canopy_c-3_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_2.obj",
+      "triangles": 1014,
+      "sha256": "78246bc93e2c82be2f2a7fd32fe78e2209465ab282ee2eee7ab05517659bd2fb"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        3
+      ],
+      "file": "tree_canopy_c-3_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_3.obj",
+      "triangles": 962,
+      "sha256": "4a9d25e07f05fcd0cae6b767018c23cff611cb58a5e47ee0804cb9c573dd4ef5"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        4
+      ],
+      "file": "tree_canopy_c-3_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_4.obj",
+      "triangles": 1950,
+      "sha256": "f097d7fe125bf69ab0271893abd7ae729c92c6bcad8c924d36843ac8e928fe04"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        5
+      ],
+      "file": "tree_canopy_c-3_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_5.obj",
+      "triangles": 2106,
+      "sha256": "3f55e92ac983ff32c319ef2198738e3a13e9fad5cab2c2d64a4d39c3a8ce0566"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -3,
+        6
+      ],
+      "file": "tree_canopy_c-3_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-3_6.obj",
+      "triangles": 182,
+      "sha256": "4a15c9755e480017dc492db37bad885049dc75c6ee5cc52c5129a57ff3645c4f"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        -2
+      ],
+      "file": "tree_canopy_c-2_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_-2.obj",
+      "triangles": 1170,
+      "sha256": "c8aa5648f4e33bd59112871fffe5f0d7df27af8fa03da83aa3603340e7726056"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        -1
+      ],
+      "file": "tree_canopy_c-2_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_-1.obj",
+      "triangles": 2054,
+      "sha256": "8aeb9375af538f324135ddb3ec37a867694dec2fae7df9514427b04e08b317e8"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        0
+      ],
+      "file": "tree_canopy_c-2_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_0.obj",
+      "triangles": 1456,
+      "sha256": "585b8902a561161e086c134dd0f43edcab19625566aab0eb22590ceaa2be6d31"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        1
+      ],
+      "file": "tree_canopy_c-2_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_1.obj",
+      "triangles": 1586,
+      "sha256": "049643c5e438aa288c2b1dc9e216953fa75fc373639120e486491946ca14fb1d"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        2
+      ],
+      "file": "tree_canopy_c-2_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_2.obj",
+      "triangles": 2184,
+      "sha256": "f91bd247b2051ade8d24881675def544aecdd34ebeedb37e065141c32483d961"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        3
+      ],
+      "file": "tree_canopy_c-2_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_3.obj",
+      "triangles": 1950,
+      "sha256": "6dfe5496f45073aae79eecac821efa9fedeaaee6877b568250491c48715a62cb"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        4
+      ],
+      "file": "tree_canopy_c-2_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_4.obj",
+      "triangles": 2028,
+      "sha256": "5a128853e2d5e76b20359bc1a37a7804a514d0d52d6e9ac858b7cfcdda089a7b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        5
+      ],
+      "file": "tree_canopy_c-2_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_5.obj",
+      "triangles": 2262,
+      "sha256": "d1b9d03fbac968772668c1786a4a7a13df0d59114a9e935f3499be4a952c8520"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -2,
+        6
+      ],
+      "file": "tree_canopy_c-2_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-2_6.obj",
+      "triangles": 962,
+      "sha256": "b95d7bdf334658667feb3c7cae388286c77dafcab5bf8125fa6fe1e23e07a196"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        -3
+      ],
+      "file": "tree_canopy_c-1_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_-3.obj",
+      "triangles": 260,
+      "sha256": "bb94fd7e37a3979757800333d6c9cb393dc686f823544b59bc62bf0dd0786c98"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        -2
+      ],
+      "file": "tree_canopy_c-1_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_-2.obj",
+      "triangles": 2106,
+      "sha256": "c04ea30541d99ddbd58a3c1b7409345ac40016adbbf73e520c05de0c2d7bcc1f"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        -1
+      ],
+      "file": "tree_canopy_c-1_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_-1.obj",
+      "triangles": 1976,
+      "sha256": "2159ca01bb9e690c42a09a0d1bc9d74636d5e6af93469047c4690ab20a8f0529"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        0
+      ],
+      "file": "tree_canopy_c-1_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_0.obj",
+      "triangles": 2002,
+      "sha256": "a92eac92a79bd1357de803fa59577b9624a2376401aa62aa40ff3fc8b221395e"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        1
+      ],
+      "file": "tree_canopy_c-1_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_1.obj",
+      "triangles": 2054,
+      "sha256": "2d876753731f0a40232837f91705dcc640eed29be49d9bb13dd646e72002cb9a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        2
+      ],
+      "file": "tree_canopy_c-1_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_2.obj",
+      "triangles": 1950,
+      "sha256": "10f64e833b01caa3000577c5eb3f18dd7ee5c4c2cdbd506ad3e3208e3c590cb7"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        3
+      ],
+      "file": "tree_canopy_c-1_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_3.obj",
+      "triangles": 2184,
+      "sha256": "6f34407bbf42a2836ecb7b4dba75198e4c33880b8adaf139e7725e0fce465d9b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        4
+      ],
+      "file": "tree_canopy_c-1_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_4.obj",
+      "triangles": 2080,
+      "sha256": "e2048127e68ec721df39b3b125c24a2f0a9d0e1ba66e98516ae36a24c136dc9c"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        5
+      ],
+      "file": "tree_canopy_c-1_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_5.obj",
+      "triangles": 2080,
+      "sha256": "8fae1b14b51486e46f86ef4e1503717f8cd7a01a66c1f6e989bc611a8850271c"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        -1,
+        6
+      ],
+      "file": "tree_canopy_c-1_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c-1_6.obj",
+      "triangles": 1482,
+      "sha256": "a560b4f8692d3cd87772f7b74092151862c466c7dd34711bfb8f1a2636b7615a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        -4
+      ],
+      "file": "tree_canopy_c0_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_-4.obj",
+      "triangles": 494,
+      "sha256": "cb9288fa0f639d4cd8adf9738f942d533620ae0e6a56c69f21b9a8f480794190"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        -3
+      ],
+      "file": "tree_canopy_c0_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_-3.obj",
+      "triangles": 1872,
+      "sha256": "89e3f2dbe43d17a6b74438562c4cff345bab2f1fe9b09dc9dc36822ff4ecfd98"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        -2
+      ],
+      "file": "tree_canopy_c0_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_-2.obj",
+      "triangles": 2002,
+      "sha256": "2677aaa342ac9036f7367f952cf19ced0e1855c6967b68c6772d160903911883"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        -1
+      ],
+      "file": "tree_canopy_c0_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_-1.obj",
+      "triangles": 2002,
+      "sha256": "0657c25c68e5f4c8e3555220d624a233dab65df6c81fd1f9022daa46efeeebe1"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        0
+      ],
+      "file": "tree_canopy_c0_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_0.obj",
+      "triangles": 2002,
+      "sha256": "c462e9d26422fdee974f24b23523907560d4265d4b160d50753a57e7053ce193"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        1
+      ],
+      "file": "tree_canopy_c0_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_1.obj",
+      "triangles": 2028,
+      "sha256": "dce166eb27e907217a18fb5f33d66efdfe17bf149a36cb95215c2578b0097b79"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        2
+      ],
+      "file": "tree_canopy_c0_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_2.obj",
+      "triangles": 2002,
+      "sha256": "8d918eff5f84c3b1821c313986c8c96230edac4c63c25c364d3c5594f41da9ee"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        3
+      ],
+      "file": "tree_canopy_c0_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_3.obj",
+      "triangles": 2158,
+      "sha256": "4aed023e03f3dee769b2fe5a3cdda64ff3011bbd702725f0e9e76c61378805b3"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        4
+      ],
+      "file": "tree_canopy_c0_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_4.obj",
+      "triangles": 1352,
+      "sha256": "f7faa309ce79bd7b34b30e6b07c38c5056051f12525592a5082b808012df4132"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        5
+      ],
+      "file": "tree_canopy_c0_5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_5.obj",
+      "triangles": 208,
+      "sha256": "ac02dcda08debcc6591a044861a7c449eadc96668346f1d49be6c314347a5500"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        0,
+        6
+      ],
+      "file": "tree_canopy_c0_6.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c0_6.obj",
+      "triangles": 104,
+      "sha256": "f5b285a1439d7b21b510d8fecde3bcea4eff25305ba2420ffb20c318d1e255c0"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        -4
+      ],
+      "file": "tree_canopy_c1_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_-4.obj",
+      "triangles": 130,
+      "sha256": "72353983eefbfdae67c358c22ed3bd1be223d55cdb68666307b84d91d2b40f50"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        -3
+      ],
+      "file": "tree_canopy_c1_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_-3.obj",
+      "triangles": 2002,
+      "sha256": "57a39503625fa3c37b3af3e6707111acbf05c518b38f95bff5df9271b7579f0b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        -2
+      ],
+      "file": "tree_canopy_c1_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_-2.obj",
+      "triangles": 2080,
+      "sha256": "81ab8e2d25da1a6134193a73f388323db0c7159b2f8fae7fb871503ef1430a98"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        -1
+      ],
+      "file": "tree_canopy_c1_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_-1.obj",
+      "triangles": 2028,
+      "sha256": "0a47c9a0bb91cb54ee2910b0a821c3d7d1d3ef0b3bfa1b2641ed1870a9201c15"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        0
+      ],
+      "file": "tree_canopy_c1_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_0.obj",
+      "triangles": 2028,
+      "sha256": "3c890388d446e5bdf63a17ca70163a9e99ef1d50868cb3afb1b4b99b65d49a2a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        1
+      ],
+      "file": "tree_canopy_c1_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_1.obj",
+      "triangles": 2210,
+      "sha256": "967466c742e9bb6249378fcea97ee5d233d945dbf5504fbbe3d9bbbbc6817a89"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        2
+      ],
+      "file": "tree_canopy_c1_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_2.obj",
+      "triangles": 2028,
+      "sha256": "9b2644810ecfc2c34af33de73c8aad53a05e31569d5c4b43faec7fea0e1fc77f"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        3
+      ],
+      "file": "tree_canopy_c1_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_3.obj",
+      "triangles": 2054,
+      "sha256": "03cfac5507a9b013cd8597c288d56c76dc2413fe818301ebf50ee1109f3a4481"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        1,
+        4
+      ],
+      "file": "tree_canopy_c1_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c1_4.obj",
+      "triangles": 442,
+      "sha256": "8c5220b1870d9d92f939a74eb9dec3524727f65101bac53f6ed5c7359401c00b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        -4
+      ],
+      "file": "tree_canopy_c2_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_-4.obj",
+      "triangles": 1352,
+      "sha256": "6f68832aaf6a8bae77dd2a825887207e594de82cf66dd50566caecf54879a2f9"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        -3
+      ],
+      "file": "tree_canopy_c2_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_-3.obj",
+      "triangles": 2002,
+      "sha256": "8bc76a8f6442228eac871afc89f9abb77ef467b150d16a2dc90a3ef144b9aff1"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        -2
+      ],
+      "file": "tree_canopy_c2_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_-2.obj",
+      "triangles": 2132,
+      "sha256": "3c00390b91cfe8c11de862bfe5045644c95ad7728f57aab794e0ac1f8d233e7b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        -1
+      ],
+      "file": "tree_canopy_c2_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_-1.obj",
+      "triangles": 2002,
+      "sha256": "9a6f05ef2139f116cf20fa0a8e09325d57046117cd720f92c96f081e3e8867d5"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        0
+      ],
+      "file": "tree_canopy_c2_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_0.obj",
+      "triangles": 2132,
+      "sha256": "53581336827c66c6e62f8cbd023244b6b3960c3b0c3c199053a34ffb3f4cc3e7"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        1
+      ],
+      "file": "tree_canopy_c2_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_1.obj",
+      "triangles": 2054,
+      "sha256": "8590a6b07faf0b8aaec69874ed4cc4b53b31a2defeb7e1d05baf6c932a904b97"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        2
+      ],
+      "file": "tree_canopy_c2_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_2.obj",
+      "triangles": 1950,
+      "sha256": "2d91696ddbb6e66d9d437578552a7681d7307586fd36cfd359d712bdf0769ca2"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        3
+      ],
+      "file": "tree_canopy_c2_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_3.obj",
+      "triangles": 1690,
+      "sha256": "cc0bdbc9d160704db42ecdab40129c96fab90a52a85d5de0c494d865ca7eda86"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        2,
+        4
+      ],
+      "file": "tree_canopy_c2_4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c2_4.obj",
+      "triangles": 52,
+      "sha256": "bb65dd15501312fb7fc8f1e72545c5604bb0921e3db1c7448e4ca21498dbc225"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        -5
+      ],
+      "file": "tree_canopy_c3_-5.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_-5.obj",
+      "triangles": 390,
+      "sha256": "35a32a4d85eab968610e82bc3112cec4d2c8c0f9731f63d3e30659ed2fcda703"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        -4
+      ],
+      "file": "tree_canopy_c3_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_-4.obj",
+      "triangles": 1976,
+      "sha256": "8e1a729bc7408f779ae1c5689f3eaacb019f269cdbde05a10e1a17915a637474"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        -3
+      ],
+      "file": "tree_canopy_c3_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_-3.obj",
+      "triangles": 2080,
+      "sha256": "f4684c2d65a69c6790ab4b1fb4632cf0e57fb303af0356ce0d15c8f622dec71b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        -2
+      ],
+      "file": "tree_canopy_c3_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_-2.obj",
+      "triangles": 2184,
+      "sha256": "f27a42ee34a1940a892d63a94fd3416fc92ce024e7f8a68bbf5062caf664f297"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        -1
+      ],
+      "file": "tree_canopy_c3_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_-1.obj",
+      "triangles": 2028,
+      "sha256": "2e78c0aa146e9e9031307f761b3ec0667e2e3b3a481c791bbce860ddc4c9f8f5"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        0
+      ],
+      "file": "tree_canopy_c3_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_0.obj",
+      "triangles": 2158,
+      "sha256": "1e83ceb409c195016a24f92be01f61cdd231dfb5c26e33493982d6759a89700e"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        1
+      ],
+      "file": "tree_canopy_c3_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_1.obj",
+      "triangles": 2106,
+      "sha256": "05c3c4e6b5c22da3be34f2506b078c6afe777305fd90b463ba773b446891de0a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        2
+      ],
+      "file": "tree_canopy_c3_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_2.obj",
+      "triangles": 1560,
+      "sha256": "daaae114d105039b2cb19623a530084f24b9c992548b1fe435463ae818809e73"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        3,
+        3
+      ],
+      "file": "tree_canopy_c3_3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c3_3.obj",
+      "triangles": 52,
+      "sha256": "7dffa79bc6711ce3281fcb27462f91be5e1f0e4f5bb89b88bd354897cfd61b8e"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        -4
+      ],
+      "file": "tree_canopy_c4_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_-4.obj",
+      "triangles": 1144,
+      "sha256": "6f6ea4e1a710e97b51467b69151cf34afa98c230ae1f3a48e095eb70eeb7907a"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        -3
+      ],
+      "file": "tree_canopy_c4_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_-3.obj",
+      "triangles": 1560,
+      "sha256": "7b8a2256f2e40fdd76a0dba58c892e558e89b00abe7f94cb532a46a74329ea22"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        -2
+      ],
+      "file": "tree_canopy_c4_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_-2.obj",
+      "triangles": 390,
+      "sha256": "71481538406dd0ad6d82d46d1c7c0720a2b8a10218f28dc972a13d356189c1ce"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        -1
+      ],
+      "file": "tree_canopy_c4_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_-1.obj",
+      "triangles": 1612,
+      "sha256": "86a6534abf0ac04fe3cf993e13b1eb8e0a7a10fd894a7a472193594dc78020a9"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        0
+      ],
+      "file": "tree_canopy_c4_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_0.obj",
+      "triangles": 1950,
+      "sha256": "a76ad0a3e469e59badc1faf6a94dd646479d7edd7213deaa5c0a437e22c5150b"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        1
+      ],
+      "file": "tree_canopy_c4_1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_1.obj",
+      "triangles": 1300,
+      "sha256": "611a3d4c5bbf85d413f360259b1c0d52a63d31511ea56845357787c04a5e5925"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        4,
+        2
+      ],
+      "file": "tree_canopy_c4_2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c4_2.obj",
+      "triangles": 104,
+      "sha256": "ccafc05e8ee4d507d7fd627ba6873173075756a0b4bb60012f910e9b72ee02fb"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        5,
+        -3
+      ],
+      "file": "tree_canopy_c5_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c5_-3.obj",
+      "triangles": 104,
+      "sha256": "cebd2cef67af3d9aff5f65e7f9fd521e43f1c56a6a5b9dc4ff5b9d5d66e91562"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        5,
+        -1
+      ],
+      "file": "tree_canopy_c5_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c5_-1.obj",
+      "triangles": 1742,
+      "sha256": "434deeceae5e9bd8f1c1744b02233942d15126506ae670c0d1ec0a6d3bcf6a2e"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        5,
+        0
+      ],
+      "file": "tree_canopy_c5_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c5_0.obj",
+      "triangles": 1300,
+      "sha256": "fefedd117f10f7d2b7a27bc64bc88d7be8da0e60e84e3ee9ef7275ffb7775be0"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        6,
+        -2
+      ],
+      "file": "tree_canopy_c6_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c6_-2.obj",
+      "triangles": 52,
+      "sha256": "6fed93a444ecb37d62c996cac404ca57779a37d02fbff07ea63885ae7c45df39"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        6,
+        -1
+      ],
+      "file": "tree_canopy_c6_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c6_-1.obj",
+      "triangles": 1508,
+      "sha256": "aafd3f5af1c973c820518213ce666124b755fc6016412ce4dfac9e2108dd9a41"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        6,
+        0
+      ],
+      "file": "tree_canopy_c6_0.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c6_0.obj",
+      "triangles": 78,
+      "sha256": "2cbe8d5b87939d6789de48433d74e3c322a5bfbc0e4230cd05fb13c420bcf617"
+    },
+    {
+      "kind": "canopy",
+      "cell": [
+        7,
+        -1
+      ],
+      "file": "tree_canopy_c7_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_canopy_c7_-1.obj",
+      "triangles": 26,
+      "sha256": "13d5e7b3656f4cac10c1c6839cef334e7aa37c17519d73a7b6a526618f31f888"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -7,
+        6
+      ],
+      "file": "tree_trunk_c-7_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-7_6.obj",
+      "triangles": 720,
+      "sha256": "5c4bb0c7c11370dcde863efd1b5ac2816951894c6393cdabc6939ba05b0e46be"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -7,
+        7
+      ],
+      "file": "tree_trunk_c-7_7.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-7_7.obj",
+      "triangles": 544,
+      "sha256": "a7ba0eb14bac6aeacacbe2b9f545e6bc0543dec2e87c70d4c63631594585b29d"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -6,
+        5
+      ],
+      "file": "tree_trunk_c-6_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-6_5.obj",
+      "triangles": 400,
+      "sha256": "83d419d36f9a53c1f6097621f7f090c6cb4080aeba8d702342dc9d5790a07be0"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -6,
+        6
+      ],
+      "file": "tree_trunk_c-6_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-6_6.obj",
+      "triangles": 1264,
+      "sha256": "cd610b7f579123d36a7a224d62b6217eba4b2bc621011d538b17eb4017d2aef9"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -6,
+        7
+      ],
+      "file": "tree_trunk_c-6_7.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-6_7.obj",
+      "triangles": 416,
+      "sha256": "4b7ad663d6b3ff379d1defa7c45d4f0dd3da8a84964c5e97644499879522dd61"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -5,
+        5
+      ],
+      "file": "tree_trunk_c-5_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-5_5.obj",
+      "triangles": 1136,
+      "sha256": "5a0b720901f9304a07326e3cc4239cc5ea3aeef39410c693f97c259eaa266106"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -5,
+        6
+      ],
+      "file": "tree_trunk_c-5_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-5_6.obj",
+      "triangles": 1056,
+      "sha256": "0e249a50a0916e671efcf08de2baa8701f55b021ad5079fe7ef15918df49f91c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -5,
+        7
+      ],
+      "file": "tree_trunk_c-5_7.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-5_7.obj",
+      "triangles": 16,
+      "sha256": "17375036409f45badd647075075cbc36f7bb2003d21c2c9a6c347e78d564dab6"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -4,
+        3
+      ],
+      "file": "tree_trunk_c-4_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-4_3.obj",
+      "triangles": 224,
+      "sha256": "416d9ec7645c408536f9307ec850834c9e23ffb3f615f775707ca3722c789e21"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -4,
+        4
+      ],
+      "file": "tree_trunk_c-4_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-4_4.obj",
+      "triangles": 1024,
+      "sha256": "fe1eecb8e33be78b3c03d468061790807f85cf50114f2402d07d7767205e7238"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -4,
+        5
+      ],
+      "file": "tree_trunk_c-4_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-4_5.obj",
+      "triangles": 1296,
+      "sha256": "600e33ac8d8ede1f49880058f2b1cb5f3c3223861b9b88d0e2e18f880df8208e"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -4,
+        6
+      ],
+      "file": "tree_trunk_c-4_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-4_6.obj",
+      "triangles": 352,
+      "sha256": "dd93f4aa3082d700e7c693424a280622dc7162b8217e3409f5b674ae1febcf63"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        1
+      ],
+      "file": "tree_trunk_c-3_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_1.obj",
+      "triangles": 112,
+      "sha256": "1d54b91568ab4de9a20bb5f9dbce8b3c4bcee2357f7740490e5e32d33b0e9f65"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        2
+      ],
+      "file": "tree_trunk_c-3_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_2.obj",
+      "triangles": 624,
+      "sha256": "830edd3af6fa92a1cac82445da8798bb3d34d6e8dd6dc2b1f737b94ee9e70c0b"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        3
+      ],
+      "file": "tree_trunk_c-3_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_3.obj",
+      "triangles": 592,
+      "sha256": "3b75024ed572e0c38c80b4c68922e16ee9900afc735c5e71104ee98e2b89d41b"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        4
+      ],
+      "file": "tree_trunk_c-3_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_4.obj",
+      "triangles": 1200,
+      "sha256": "59d86dc906f79271beda1ce55885138cd2e26220a47f3ea53b932c5809cee0ce"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        5
+      ],
+      "file": "tree_trunk_c-3_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_5.obj",
+      "triangles": 1296,
+      "sha256": "4fb576d59c0831ce9c2b05161ac038efd8d4207e7089010f09d001fae1b537cc"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -3,
+        6
+      ],
+      "file": "tree_trunk_c-3_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-3_6.obj",
+      "triangles": 112,
+      "sha256": "554625c235177750a2a68e4d2f87fae99713598e25064464930bc48951de0f89"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        -2
+      ],
+      "file": "tree_trunk_c-2_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_-2.obj",
+      "triangles": 720,
+      "sha256": "f4c001c18b67b389d47ee76c62de94c60d7adacb1ea649f20538b6628ec13fa1"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        -1
+      ],
+      "file": "tree_trunk_c-2_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_-1.obj",
+      "triangles": 1264,
+      "sha256": "3274877d7f9145b9bb4933d250a0bf7985a70784330f19f593589c4f0cc54fe7"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        0
+      ],
+      "file": "tree_trunk_c-2_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_0.obj",
+      "triangles": 896,
+      "sha256": "f4bc4e6e15ae23ff0f53c951b692583e518bf05ddefd6968481eae8345ba0ff7"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        1
+      ],
+      "file": "tree_trunk_c-2_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_1.obj",
+      "triangles": 976,
+      "sha256": "55fe251c35fc05258d29b6a328592630f6bd066929f1cd3eb6ad7a2b58cf1f2b"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        2
+      ],
+      "file": "tree_trunk_c-2_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_2.obj",
+      "triangles": 1344,
+      "sha256": "bab84ea59d7a60b3ff0b9e0b11d743165e764ece71e0c63262dc7fca7958c713"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        3
+      ],
+      "file": "tree_trunk_c-2_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_3.obj",
+      "triangles": 1200,
+      "sha256": "ccb34cb4c058ab9f8119a17e2cbaf9371f5e2757d46dcbb5a6bf3fb3217f246a"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        4
+      ],
+      "file": "tree_trunk_c-2_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_4.obj",
+      "triangles": 1248,
+      "sha256": "8b942d56421ef07f1f23c7d33349eaccb8b7b8e6e8390add5850e9301097e35f"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        5
+      ],
+      "file": "tree_trunk_c-2_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_5.obj",
+      "triangles": 1392,
+      "sha256": "9cdb91e083b4eb9ae5ce427ef8a674b5b596c94523b132d84329bd830b00d22e"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -2,
+        6
+      ],
+      "file": "tree_trunk_c-2_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-2_6.obj",
+      "triangles": 592,
+      "sha256": "a6f7a027fbcfdf4bcc3fedec4b7becc987fe9314bbe6dcb8062c761e290c52da"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        -3
+      ],
+      "file": "tree_trunk_c-1_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_-3.obj",
+      "triangles": 160,
+      "sha256": "a1b2bcdf4d7a08822be1d8ee1384e94c634f45ad81f7cb5936f4e1923bc7f48c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        -2
+      ],
+      "file": "tree_trunk_c-1_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_-2.obj",
+      "triangles": 1296,
+      "sha256": "7afc4c39a1438e56af7481a7955e7605c013d730e8d89bf3039451a1d0aecff3"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        -1
+      ],
+      "file": "tree_trunk_c-1_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_-1.obj",
+      "triangles": 1216,
+      "sha256": "017baba61cfeaae63c5670f35086f60bb4af285516ee16fc7a86fa8beb2b39a4"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        0
+      ],
+      "file": "tree_trunk_c-1_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_0.obj",
+      "triangles": 1232,
+      "sha256": "d229361ebdbcb9663bc968f881be100af420fef1c39aaf5278000f2962717f55"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        1
+      ],
+      "file": "tree_trunk_c-1_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_1.obj",
+      "triangles": 1264,
+      "sha256": "b38b222e678a4c9b9f94d2a717009b5012e676123602b45eb3a91dff06a89740"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        2
+      ],
+      "file": "tree_trunk_c-1_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_2.obj",
+      "triangles": 1200,
+      "sha256": "2da20952c7bda2473ce8a94858ada2069175e1fdf41516f90feff025ddfc20bf"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        3
+      ],
+      "file": "tree_trunk_c-1_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_3.obj",
+      "triangles": 1344,
+      "sha256": "127916e87e2f5d11ca63c85293ee13610d870f166c35ba4f5dac44caa3030d71"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        4
+      ],
+      "file": "tree_trunk_c-1_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_4.obj",
+      "triangles": 1280,
+      "sha256": "cfe60b8d94efa4c2ef9cf8f3bd0c4c6813f594962e00675cfc3d770ad90a8a38"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        5
+      ],
+      "file": "tree_trunk_c-1_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_5.obj",
+      "triangles": 1280,
+      "sha256": "c6ea7c19fc09441be5b11c4b4d0a92042eca5fac5f2292c128059a4c3f8af373"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        -1,
+        6
+      ],
+      "file": "tree_trunk_c-1_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c-1_6.obj",
+      "triangles": 912,
+      "sha256": "51a1e18d0b0a4b0f577645a85545a44fadb29068283b457e8d67aeba487fcd5e"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        -4
+      ],
+      "file": "tree_trunk_c0_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_-4.obj",
+      "triangles": 304,
+      "sha256": "bd96c249617182fd27783ed3175c6b18f7f10aedffeccf15de7897a779a3a66d"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        -3
+      ],
+      "file": "tree_trunk_c0_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_-3.obj",
+      "triangles": 1152,
+      "sha256": "b64880eb943a5c567634ecac3dc5c96f10820305bb4a4e07d37f2650c6a6393e"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        -2
+      ],
+      "file": "tree_trunk_c0_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_-2.obj",
+      "triangles": 1232,
+      "sha256": "bf60d1a80c240231ede668b299902e215d87d8c5b5e47b84d2e34a0cdfa19037"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        -1
+      ],
+      "file": "tree_trunk_c0_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_-1.obj",
+      "triangles": 1232,
+      "sha256": "cdd84b889cc23a7e68c38735ae23e05d6d36307dc536bebb98e06437b2d899d8"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        0
+      ],
+      "file": "tree_trunk_c0_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_0.obj",
+      "triangles": 1232,
+      "sha256": "8ecb16405537da305f8f11d53de6ac3b7653c04c50fc3bdaf5ff5a1fae9bafe0"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        1
+      ],
+      "file": "tree_trunk_c0_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_1.obj",
+      "triangles": 1248,
+      "sha256": "feca021ae11545ab7985458e50ec4c30bd576647bbe99e51ead356656de58534"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        2
+      ],
+      "file": "tree_trunk_c0_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_2.obj",
+      "triangles": 1232,
+      "sha256": "6e6756757bb2921ed5178fd5bec77bb32bafeeb107577fa0d759817e92527a1c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        3
+      ],
+      "file": "tree_trunk_c0_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_3.obj",
+      "triangles": 1328,
+      "sha256": "21e3c8d10c3b07c57492d013b03ad85f0df99530550959f0d92f1cd9acebcf95"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        4
+      ],
+      "file": "tree_trunk_c0_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_4.obj",
+      "triangles": 832,
+      "sha256": "abd07bf2e5e9d1c1c70c62bf885f3ce9753cf080dc4e4ad48ee49b3ffa60fb48"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        5
+      ],
+      "file": "tree_trunk_c0_5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_5.obj",
+      "triangles": 128,
+      "sha256": "3fd9b571a7ca728a48b135d62538841928a778c1841d82a402baaf0953a9b948"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        0,
+        6
+      ],
+      "file": "tree_trunk_c0_6.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c0_6.obj",
+      "triangles": 64,
+      "sha256": "14ef582c16fc4b7da03c77dde2df601b9dc0d7240d8c73b154068674467ac8fd"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        -4
+      ],
+      "file": "tree_trunk_c1_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_-4.obj",
+      "triangles": 80,
+      "sha256": "fa7a336bf604f97c9e025588566323075ea52af9f853d8991879d74840a2199a"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        -3
+      ],
+      "file": "tree_trunk_c1_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_-3.obj",
+      "triangles": 1232,
+      "sha256": "60dbd78349ac0cc241a5e04a83e9edb31eb1bc8fd39463711d5a38c1a5bdd3eb"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        -2
+      ],
+      "file": "tree_trunk_c1_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_-2.obj",
+      "triangles": 1280,
+      "sha256": "3bc230175eb92a687d0880e7c9bbcfba13e49a258a96945b6806bea5091fbdf6"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        -1
+      ],
+      "file": "tree_trunk_c1_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_-1.obj",
+      "triangles": 1248,
+      "sha256": "dfb3abfceb406d0004d91fc6f36be1156e8b5fdc968089781df2fc998cef67ab"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        0
+      ],
+      "file": "tree_trunk_c1_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_0.obj",
+      "triangles": 1248,
+      "sha256": "fd34ac84aa0585a2e228d3506ab363b8cdf9ad4fe77ae72d7caa4b2497172fa4"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        1
+      ],
+      "file": "tree_trunk_c1_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_1.obj",
+      "triangles": 1360,
+      "sha256": "a5d806d1859c0dd3db6709347baa2432f9446fe1297ea8e5609da9a14a78165c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        2
+      ],
+      "file": "tree_trunk_c1_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_2.obj",
+      "triangles": 1248,
+      "sha256": "592506803aab7df6709d4de2ba549ffc40bf98cfb82f5d0a39cc0e1c5b88aeb2"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        3
+      ],
+      "file": "tree_trunk_c1_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_3.obj",
+      "triangles": 1264,
+      "sha256": "2e1c823f371725bc75792cbca265d00d981d8f2e0e9f6b34a04fe582765f8583"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        1,
+        4
+      ],
+      "file": "tree_trunk_c1_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c1_4.obj",
+      "triangles": 272,
+      "sha256": "ff8eced2e6bbd83714c5a20e28d7c6d705c1091d4a88b5f179c336ca96367873"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        -4
+      ],
+      "file": "tree_trunk_c2_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_-4.obj",
+      "triangles": 832,
+      "sha256": "f03686278c5dd2d6b20f64fa6605a12b06a5aa71e144dca0159bd323bef973f9"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        -3
+      ],
+      "file": "tree_trunk_c2_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_-3.obj",
+      "triangles": 1232,
+      "sha256": "478827a237cf625af699eec73a9f2d0400793bdf47615413490a4a5a9afe6d93"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        -2
+      ],
+      "file": "tree_trunk_c2_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_-2.obj",
+      "triangles": 1312,
+      "sha256": "ec759d74ff3ec18a22ea221cca29c9faadb0e92fbed83f679982f03cf56a5bcb"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        -1
+      ],
+      "file": "tree_trunk_c2_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_-1.obj",
+      "triangles": 1232,
+      "sha256": "c289a5f9bda0c8531aa2f54ca3b7bcc8d3cb480143722a14893ad1b9c138ef43"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        0
+      ],
+      "file": "tree_trunk_c2_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_0.obj",
+      "triangles": 1312,
+      "sha256": "de84fd4611f43cb685a64f9e30d9098420b844c8dc66cbeb527880e9b4f1cf26"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        1
+      ],
+      "file": "tree_trunk_c2_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_1.obj",
+      "triangles": 1264,
+      "sha256": "346d9526aea04a459082059eeb52b49513500d13b39833941488bfc3248360f1"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        2
+      ],
+      "file": "tree_trunk_c2_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_2.obj",
+      "triangles": 1200,
+      "sha256": "1e83ff6819770d776edd7ee78f8dae8132a74812c4f5934337a7dfccbd29d7ab"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        3
+      ],
+      "file": "tree_trunk_c2_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_3.obj",
+      "triangles": 1040,
+      "sha256": "ddbe453b40f3c4f98cfd31c5f285af1c6caf24b7bfdbb642ac9cc9f2ff12d7d8"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        2,
+        4
+      ],
+      "file": "tree_trunk_c2_4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c2_4.obj",
+      "triangles": 32,
+      "sha256": "c7a73eda022867e22f56c08a4010c795a03dc7eb48aad501ef055e9435417810"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        -5
+      ],
+      "file": "tree_trunk_c3_-5.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_-5.obj",
+      "triangles": 240,
+      "sha256": "78031ab75b2b24d8399b95dcdcb169a0e83c821774096874c56af4c70c70c932"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        -4
+      ],
+      "file": "tree_trunk_c3_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_-4.obj",
+      "triangles": 1216,
+      "sha256": "68559fa103ed64f4a7a4af33afa00faae74f6446f9f1a242a8b7f11c447a371a"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        -3
+      ],
+      "file": "tree_trunk_c3_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_-3.obj",
+      "triangles": 1280,
+      "sha256": "08da39062b5e5479c4f22b9d4e35542948a015f8d005e34fcf0a6b15c54aa353"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        -2
+      ],
+      "file": "tree_trunk_c3_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_-2.obj",
+      "triangles": 1344,
+      "sha256": "1db9209bbe1692b4183653767a18f366d17a42141e22e57ba7783df78c48f9d4"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        -1
+      ],
+      "file": "tree_trunk_c3_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_-1.obj",
+      "triangles": 1248,
+      "sha256": "61bc9806082d1246e6ae24a7867538e670b59fac9f36311403554171489f9ef6"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        0
+      ],
+      "file": "tree_trunk_c3_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_0.obj",
+      "triangles": 1328,
+      "sha256": "f7085b6d32024942eed84bcea11dd0c3698abe768954806c114bd74be24bffce"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        1
+      ],
+      "file": "tree_trunk_c3_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_1.obj",
+      "triangles": 1296,
+      "sha256": "6afd11df7b54e2d1a49f0ae858e3fe9597fdb4a8e3d60d8881949dad3512097f"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        2
+      ],
+      "file": "tree_trunk_c3_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_2.obj",
+      "triangles": 960,
+      "sha256": "51ec4a5d08ec18b57d6e029ad902abb02f7e5ab94426ad30f3a48e33641f6c12"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        3,
+        3
+      ],
+      "file": "tree_trunk_c3_3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c3_3.obj",
+      "triangles": 32,
+      "sha256": "1a952b56a8fcdd9a01328e183d02c95d88846ef92ba3732d2404f4899dfa4385"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        -4
+      ],
+      "file": "tree_trunk_c4_-4.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_-4.obj",
+      "triangles": 704,
+      "sha256": "cfc7b43dfe775ce01b1308529b569330052802a9d21a9fe1cfb3e12771276de1"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        -3
+      ],
+      "file": "tree_trunk_c4_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_-3.obj",
+      "triangles": 960,
+      "sha256": "2f81a1f4b8d6b40e0d99acb4777abdd6a3e0ec7deb20c2560cc6f550c9bf9bef"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        -2
+      ],
+      "file": "tree_trunk_c4_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_-2.obj",
+      "triangles": 240,
+      "sha256": "f2c1cd5dab2b9bc274d3a054a329842cbf715970ef1944d099102706028d658c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        -1
+      ],
+      "file": "tree_trunk_c4_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_-1.obj",
+      "triangles": 992,
+      "sha256": "7b9c8cedf4e709aada5f716a7072f927ac8a023362e1749f03a46cbfbdaae46b"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        0
+      ],
+      "file": "tree_trunk_c4_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_0.obj",
+      "triangles": 1200,
+      "sha256": "fe278906486c0b90483cf9e3fc623008bbb7d20bf34e19ce23b784b76be43240"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        1
+      ],
+      "file": "tree_trunk_c4_1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_1.obj",
+      "triangles": 800,
+      "sha256": "17623a137ad37d645e4d5f2788105e47ca037e874ed804d8684a8ff1f25ad830"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        4,
+        2
+      ],
+      "file": "tree_trunk_c4_2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c4_2.obj",
+      "triangles": 64,
+      "sha256": "3a1c998bc22d16a6b612176c3ac47a603005b82446fba4e64ad8a7eed6b39fcd"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        5,
+        -3
+      ],
+      "file": "tree_trunk_c5_-3.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c5_-3.obj",
+      "triangles": 64,
+      "sha256": "2c1e2e465736709dae249dde97f658aed9e8ae1fb891192f96ef2308600d948a"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        5,
+        -1
+      ],
+      "file": "tree_trunk_c5_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c5_-1.obj",
+      "triangles": 1072,
+      "sha256": "fb79cee13a8ff67269f52dcf393eb97a24b1f4a5eecbd0f299f90f87d0e1c97f"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        5,
+        0
+      ],
+      "file": "tree_trunk_c5_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c5_0.obj",
+      "triangles": 800,
+      "sha256": "f8cf187b4580f4f3cb15e95fda39b278da74236229c2a53dd424f713878333c6"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        6,
+        -2
+      ],
+      "file": "tree_trunk_c6_-2.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c6_-2.obj",
+      "triangles": 32,
+      "sha256": "0948e45152911030692ee7497c64b37222092e4fec772aa190cfc0016a35a89c"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        6,
+        -1
+      ],
+      "file": "tree_trunk_c6_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c6_-1.obj",
+      "triangles": 928,
+      "sha256": "86e8feb7820b702cca4d0c4e83d1876651b22e719b0961fe81198096d3094274"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        6,
+        0
+      ],
+      "file": "tree_trunk_c6_0.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c6_0.obj",
+      "triangles": 48,
+      "sha256": "90e6b6152201d09b67ad756a4e16ff06e308dc66b9224aaa46383a938e341832"
+    },
+    {
+      "kind": "trunk",
+      "cell": [
+        7,
+        -1
+      ],
+      "file": "tree_trunk_c7_-1.obj",
+      "uri": "model://orchard_live/meshes/tree_trunk_c7_-1.obj",
+      "triangles": 16,
+      "sha256": "2ced6c23bf213b2a8f0b59345f240b66f7114e3cf18d092c0d2b5cb0b75cef59"
+    }
+  ],
+  "total_triangles": 206682,
+  "triangles_by_kind": {
+    "canopy": 127946,
+    "trunk": 78736
+  },
+  "tree_count": 4921,
+  "coverage": {
+    "verified_tree_kind_count": 9842,
+    "expected_tree_kind_count": 9842,
+    "missing_count": 0,
+    "max_origin_error_m": 0.0,
+    "position_tolerance_m": 1e-05,
+    "obj_first_ring_vertices_verified": true
+  },
+  "normal_policy": "per-triangle vertex normals",
+  "base_frame": "final_trees.csv z (visual instance origin)"
+}

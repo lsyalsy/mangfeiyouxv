@@ -1,0 +1,30 @@
+{
+  "origin": "世界原点位于停机坪底部中心；pad对象原点已设为(0,0,0)",
+  "crop_bounds_relative_to_pad_m": [
+    -10,
+    10,
+    -8,
+    8
+  ],
+  "terrain_vertices": 692,
+  "terrain_faces": 218,
+  "grass_linked_counts": {
+    "reeds": 55,
+    "base": 90
+  },
+  "simple_grass_clumps": 1176,
+  "tree_heights_m": {
+    "tree_01": null,
+    "tree_02": null,
+    "tree_03": null,
+    "tree_04": null,
+    "tree_05": null
+  },
+  "license_note": "grass.glb为Sketchfab Standard，仅本地使用，不再分发修改版；干草地材质CC-BY-4.0",
+  "collision": "未生成；裁切地形仅视觉",
+  "layout_scale": "树高与停机坪/无人机保持用户确认尺寸；树相对停机坪的XY偏移同步缩至1/5",
+  "terrain_size_m": [
+    20,
+    16
+  ]
+}

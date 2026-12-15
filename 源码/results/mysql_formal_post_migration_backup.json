@@ -1,0 +1,17 @@
+{
+  "result": "PASS",
+  "database": "mango_orchard",
+  "host": "127.0.0.1",
+  "port": 3306,
+  "user": "mango_app",
+  "backup": "D:\\ExperimentTRAE\\芒飞有序\\源码\\platform\\backups\\mango_orchard_post_migration_20261213_173328.sql",
+  "bytes": 1198944,
+  "sha256": "399b966cb7203460c047bc2cbfa0d2df005aa9d6ca08c051a0ed5d5ab1720b17",
+  "create_table_statements": 21,
+  "contains_tree_extended_insert": true,
+  "contains_event_extended_insert": true,
+  "contains_migration_run": true,
+  "restore_verified": false,
+  "restore_note": "Post-migration dump completed; second scratch restore was cancelled/timed out before any change. Pre-migration dump restore passed in mysql_formal_backup_restore.json.",
+  "flags": "--single-transaction --no-tablespaces; routines/triggers not explicitly dumped by app account; schema has no custom routines/triggers expected"
+}

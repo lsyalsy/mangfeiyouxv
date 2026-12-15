@@ -1,0 +1,9 @@
+{
+  "state": "SUCCESS",
+  "service": "MySQL80",
+  "port": 3306,
+  "precheck": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\mysql_formal_precheck.json",
+  "database_exists": false,
+  "table_count": 0,
+  "active_admin_count": null
+}

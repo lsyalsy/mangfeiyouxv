@@ -1,0 +1,70 @@
+/* 实时 SITL 控制台：仅 live- 前缀，避免覆盖旧页面。 */
+.live-panel-wrap { display: flex; flex-direction: column; gap: 14px; margin-bottom: 18px; }
+.live-banner { display: flex; align-items: center; gap: 11px; border: 1px solid #dce7dd; background: #f2f7f0; border-radius: 9px; padding: 11px 14px; }
+.live-banner.is-offline { background: #f8f6f0; border-color: #e8e0d1; }
+.live-banner-icon { width: 33px; height: 33px; border-radius: 8px; display: grid; place-items: center; background: #e3eee1; color: #477557; flex-shrink: 0; }
+.live-banner.is-offline .live-banner-icon { background: #eee9de; color: #927b52; }
+.live-banner > div:nth-child(2) { flex: 1; min-width: 0; }
+.live-banner strong { display: block; font-size: 12.5px; color: #35523e; }
+.live-banner span { display: block; font-size: 10.5px; color: #7a897e; margin-top: 2px; }
+.live-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 14px; }
+.live-state-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid #edf0ec; }
+.live-state-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 16px; border-bottom: 1px solid #edf0ec; }
+.live-state-item { position: relative; }
+.live-state-item:nth-child(3n+2), .live-state-item:nth-child(3n+3) { border-left: 1px solid #edf0ec; }
+.live-state-item:nth-child(n+4) { border-top: 1px solid #edf0ec; }
+.live-state-item > span:first-child { font-size: 10px; color: #89958c; }
+.live-state-item .badge { align-self: flex-start; font-size: 9.5px; }
+.live-instruments { display: grid; grid-template-columns: repeat(4, 1fr); padding: 14px 16px; gap: 12px; }
+.live-instruments > div { min-width: 0; }
+.live-instruments span { display: block; font-size: 9.5px; color: #89958c; }
+.live-instruments strong { display: block; font-size: 20px; font-weight: 600; color: #314b39; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.live-instruments small { font-size: 9px; color: #8b978e; margin-left: 4px; font-weight: 400; }
+.live-instruments .live-coord { font-size: 12px; font-family: Consolas, monospace; padding-top: 7px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.live-instruments .live-text { font-size: 14px; padding-top: 5px; }
+.live-hint { display: flex; align-items: flex-start; gap: 6px; color: #8a958d; font-size: 10px; line-height: 1.6; padding: 0 16px 12px; }
+.live-cache { margin: 0 16px 14px; background: #f6f4ee; color: #8b7a5d; border-radius: 6px; padding: 8px 10px; font-size: 10px; }
+.live-mission-progress { display: flex; align-items: center; justify-content: space-between; padding: 15px 16px 10px; }
+.live-mission-state { display: flex; align-items: center; gap: 8px; color: var(--green); }
+.live-mission-state strong { font-size: 13px; letter-spacing: .3px; }
+.live-mission-state.is-failed { color: var(--red); }
+.live-mission-progress > span { font-size: 10.5px; color: #849087; }
+.live-mission-progress b { color: #405846; font-size: 13px; }
+.live-progress-track { height: 4px; margin: 0 16px 8px; background: #edf1ec; border-radius: 4px; overflow: hidden; }
+.live-progress-track i { display: block; height: 100%; background: #6f9b79; transition: width .3s; }
+.live-grid .key-value { padding: 0 16px; }
+.live-grid .key-value dt { font-size: 9.5px; }
+.live-grid .key-value dd { font-size: 10.5px; }
+.live-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 14px 16px 8px; }
+.live-actions .button { font-size: 11px; }
+.live-command-detail { margin: 0 16px 14px; color: #718276; font-size: 10px; line-height: 1.6; word-break: break-word; }
+.live-bottom-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 14px; }
+.live-mqtt-summary { display: flex; align-items: center; gap: 10px; padding: 13px 16px; }
+.live-mqtt-summary > div { flex: 1; min-width: 0; }
+.live-mqtt-summary strong { display: block; font-size: 11.5px; }
+.live-mqtt-summary span { display: block; font-size: 9.5px; color: #8a958d; margin-top: 2px; word-break: break-all; }
+.live-mqtt-counts { display: flex; gap: 20px; border-top: 1px solid #edf0ec; margin: 0 16px; padding: 11px 0 14px; font-size: 10px; color: #849087; }
+.live-mqtt-counts b { color: #3d5845; margin-left: 4px; }
+.live-mqtt-rows { margin: 0 16px 12px; border-top: 1px solid #edf1ec; padding-top: 7px; }
+.live-mqtt-rows > div { display: grid; grid-template-columns: 1.3fr repeat(3, 1fr); gap: 7px; align-items: center; padding: 4px 0; font-size: 9.5px; color: #7c8c80; }
+.live-mqtt-rows b { font-size: 9.5px; color: #496351; font-weight: 500; text-align: right; }
+.live-mqtt-rows small { display: block; color: #9aa49d; font-size: 8.5px; margin-top: 5px; }
+.live-audit-list { padding: 4px 16px 12px; max-height: 190px; overflow-y: auto; }
+.live-audit-list > div { display: flex; align-items: flex-start; gap: 7px; padding: 7px 0; border-top: 1px solid #eef1ed; }
+.live-audit-list > div > svg { margin-top: 2px; }
+.live-audit-list > div > span { flex: 1; min-width: 0; font-size: 10px; color: #68796e; }
+.live-audit-list strong { font-size: 10px; color: #3f5746; }
+.live-audit-list small { display: block; color: #9aa49d; font-size: 8.5px; word-break: break-all; margin-top: 2px; }
+.live-audit-list time { color: #98a29b; font-size: 8.5px; white-space: nowrap; }
+.live-ack { display: flex; align-items: flex-start; gap: 9px; margin-top: 16px; padding: 13px; background: #f7faf5; border: 1px solid #dfe8dd; border-radius: 8px; font-size: 11.5px; line-height: 1.7; cursor: pointer; }
+.live-ack input { width: 16px; height: 16px; margin-top: 3px; accent-color: var(--green); flex-shrink: 0; }
+.live-modal-note { color: #929d95; font-size: 10px; margin-top: 13px; }
+.text-red { color: var(--red); }
+@media (max-width: 1080px) { .live-grid { grid-template-columns: 1fr; }.live-bottom-grid { grid-template-columns: 1fr; } }
+@media (max-width: 620px) {
+  .live-banner { flex-wrap: wrap; }.live-banner > div:nth-child(2) { flex-basis: calc(100% - 50px); }.live-banner > .badge { margin-left: 44px; }
+  .live-state-grid { grid-template-columns: 1fr 1fr; }.live-state-item:nth-child(3) { border-left: 0; }.live-state-item:nth-child(n+3) { border-top: 1px solid #edf0ec; }
+  .live-state-item:nth-child(even) { border-left: 1px solid #edf0ec; }
+  .live-instruments { grid-template-columns: 1fr 1fr; }.live-actions { grid-template-columns: 1fr 1fr; }
+  .live-audit-list time { display: none; }
+}

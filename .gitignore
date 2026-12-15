@@ -1,0 +1,84 @@
+# ===== 大文件、归档与本地打包产物 =====
+*.zip
+*.7z
+*.rar
+/3D资源/
+/中间产物/
+/云端/
+/log/
+/.screenshots/
+/.pytest_cache/
+*.blend
+*.blend1
+*.blend2
+*.ulg
+*.vhdx
+
+# ===== 根目录旧文档、日志与临时导出 =====
+/芒飞有序_*.docx
+/debug.log
+/dump_*.txt
+/tmp_tables.txt
+
+# ===== 依赖、缓存与构建产物 =====
+node_modules/
+.pydeps/
+.tools/
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+/源码/ros2_ws/build/
+/源码/ros2_ws/install/
+/源码/ros2_ws/log/
+/源码/platform/dist/
+/源码/platform/public/
+/源码/platform/backups/
+/源码/platform/runtime/
+
+# ===== 本地数据与场景素材（本仓库只保留核心源码与文档） =====
+/源码/data/
+/源码/scene/assets/*
+!/源码/scene/assets/ASSET_CREDITS.md
+
+# ===== scene/showcase：只保留源码、清单与文本配置，不跟踪模型和渲染产物 =====
+/源码/scene/showcase/**/*.blend
+/源码/scene/showcase/**/*.blend1
+/源码/scene/showcase/**/*.glb
+/源码/scene/showcase/**/*.gltf
+/源码/scene/showcase/**/*.obj
+/源码/scene/showcase/**/*.mtl
+/源码/scene/showcase/**/*.fbx
+/源码/scene/showcase/**/*.stl
+/源码/scene/showcase/**/*.dae
+/源码/scene/showcase/**/*.ply
+/源码/scene/showcase/**/*.las
+/源码/scene/showcase/**/*.laz
+/源码/scene/showcase/**/*.png
+/源码/scene/showcase/**/*.jpg
+/源码/scene/showcase/**/*.jpeg
+/源码/scene/showcase/**/*.webp
+/源码/scene/showcase/**/*.gif
+/源码/scene/showcase/**/*.exr
+/源码/scene/showcase/**/*.hdr
+/源码/scene/showcase/**/*.tif
+/源码/scene/showcase/**/*.tiff
+/源码/scene/showcase/**/*.dds
+/源码/scene/showcase/**/*.ktx2
+/源码/scene/showcase/**/*.mp4
+/源码/scene/showcase/**/*.mov
+/源码/scene/showcase/**/*.wav
+/源码/scene/showcase/**/*.ogg
+/源码/scene/showcase/**/*.log
+
+# ===== results：只跟踪顶层核验报告，不跟踪各次运行明细 =====
+/源码/results/*
+!/源码/results/*.json
+!/源码/results/*.md
+!/源码/results/*.log
+
+# ===== 本地密钥与数据库密码 =====
+/源码/platform/mysql.env.local.cmd
+/源码/platform/runtime/control_token
+/源码/platform/runtime/mqtt_sim_token

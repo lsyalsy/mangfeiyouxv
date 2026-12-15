@@ -1,0 +1,45 @@
+{
+  "accuracy_warning": "仅为合成数据回归，不代表真实精度",
+  "counts": {
+    "fn": 0,
+    "fp": 0,
+    "predicted": 16,
+    "tp": 16,
+    "truth": 16
+  },
+  "crown_diam_error": {
+    "count": 16,
+    "max_abs_error": 0.13793652563760617,
+    "mean_abs_error": 0.06481409705193686,
+    "median_abs_error": 0.0652925990636486,
+    "median_relative_error": 0.03008956927278965,
+    "median_relative_error_percent": 3.0089569272789647,
+    "median_signed_error": -0.0652925990636486,
+    "rmse": 0.0735678596050056
+  },
+  "f1": 1.0,
+  "height_error": {
+    "count": 16,
+    "max_abs_error": 0.04313205039210466,
+    "mean_abs_error": 0.026884162934177946,
+    "median_abs_error": 0.02468105996178993,
+    "median_relative_error": 0.007646670161154474,
+    "median_relative_error_percent": 0.7646670161154474,
+    "median_signed_error": -0.02468105996178993,
+    "rmse": 0.028300322216682914
+  },
+  "marker": "SYNTHETIC_TEST",
+  "mode": "synthetic",
+  "report": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\pointcloud_synthetic.json",
+  "synthetic_test": {
+    "f1": 1.0,
+    "f1_threshold": 0.9,
+    "height_relative_error_median": 0.007646670161154474,
+    "height_relative_error_median_threshold": 0.1,
+    "marker": "SYNTHETIC_TEST",
+    "passed": true,
+    "status": "SYNTHETIC_TEST_PASS",
+    "warning": "该结果只验证可控合成样本与软件回归，不是真实果园精度。"
+  },
+  "tree_count": 16
+}

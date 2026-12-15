@@ -1,0 +1,23 @@
+源码根目录：/mnt/d/ExperimentTRAE/芒飞有序/源码
+Python：3.12.3  /usr/bin/python3
+运行全部离线单元测试……
+  退出码 0，耗时 11.096s；Ran 151 tests in 10.186s
+  冒烟 pointcloud_synthetic：PASS（exit=0）
+  冒烟 gallery_empty_gap：PASS（exit=1）
+
+====================================================================
+离线验收：PASS
+报告：/mnt/d/ExperimentTRAE/芒飞有序/源码/results/midterm_offline_status.json
+外部/运行时待办：11 项（未解除项不计为软件测试失败，也不得写成 PASS）
+  [BLOCKED_EXTERNAL] 真实样地 DEM、UTM 范围、原点与南北朝向
+  [BLOCKED_EXTERNAL] 真实实拍树皮/树冠贴图、台地阶坎与障碍物位置
+  [BLOCKED_EXTERNAL] 真实点云、单木真值与分割/冠层精度
+  [BLOCKED_EXTERNAL] 五类实拍图库、OOD 集、双标注与园主书面授权
+  [BLOCKED_EXTERNAL] 真实检测/OOD 模型与 Precision/Recall/FPR/AUROC
+  [PASS_SITL] ROS 2 Jazzy colcon、px4_msgs/QoS、/clock、odom 与注入器 time/pose
+  [PASS_SITL] 单机 PX4 SITL 起飞、四航点、悬停、主动 RTL、落地/disarm
+  [PENDING_UBUNTU] 双机/三机 SITL 命名空间、端口与话题隔离
+  [BLOCKED_EXTERNAL] Pixhawk/基础传感器 HITL 与资产登记
+  [MEASURED_S0_S2_STATIC] S0—S2 无头静止 SITL RTF；S3—S5、飞行/相机/风场/事件负载仍待测
+  [BLOCKED_EXTERNAL] 局部 ENU、UTM、起飞点与事件坐标配准
+====================================================================

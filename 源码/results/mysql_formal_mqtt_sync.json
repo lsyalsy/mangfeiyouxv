@@ -1,0 +1,22 @@
+{
+  "result": "PASS",
+  "host": "127.0.0.1",
+  "port": 3306,
+  "database": "mango_orchard",
+  "device_id": "MQTT-FORMAL-CHECK",
+  "message_id": "formal-mysql-check-1797139278",
+  "first_insert": true,
+  "duplicate_call_idempotent": true,
+  "rows_for_same_message": 1,
+  "telemetry_rows_for_device": 1,
+  "device_counter": 1,
+  "adapter_status": "MQTT_BRIDGE_CONNECTED",
+  "latest_temperature": 26.4,
+  "scope": "FORMAL_3306; DIRECT persist_mysql IDEMPOTENCY; NOT_BROKER_E2E",
+  "cleanup": {
+    "deleted_message_rows": 1,
+    "deleted_device_rows": 1,
+    "remaining_devices": 0,
+    "remaining_telemetry": 0
+  }
+}

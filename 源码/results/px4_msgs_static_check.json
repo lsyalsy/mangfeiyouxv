@@ -1,0 +1,28 @@
+{
+  "schema_version": "px4-msgs-static-check-v1",
+  "checked_on": "2026-12-10",
+  "status": "STATIC_ONLY_PENDING_COLCON",
+  "source": {
+    "repository": "https://github.com/PX4/px4_msgs",
+    "branch": "release/1.15",
+    "archive_url_via_mirror": "https://ghproxy.net/https://github.com/PX4/px4_msgs/archive/refs/heads/release/1.15.zip",
+    "local_archive": "D:/WSL/downloads/src/px4_msgs-release-1.15.zip",
+    "archive_sha256": "DB10CB6A05BC23E6867612167E979FB203B28E8B5BE1BCA51CB5355204A4CF53",
+    "msg_definition_count": 213,
+    "warning": "release/1.15 分支归档不等于已经与 PX4 v1.15.2 子模块逐提交一致；构建前仍需核对 PX4 源码子模块。"
+  },
+  "checks": [
+    {"message": "VehicleOdometry", "result": "fields_present", "fields": ["timestamp", "timestamp_sample", "pose_frame", "POSITION_FRAME_NED=1", "position[3]", "q[4]", "reset_counter", "quality"]},
+    {"message": "VehicleStatus", "result": "fields_present", "fields": ["arming_state", "ARMING_STATE_ARMED=2", "nav_state", "NAVIGATION_STATE_OFFBOARD=14", "NAVIGATION_STATE_AUTO_RTL=5", "failsafe"]},
+    {"message": "VehicleCommand", "result": "fields_present", "fields": ["param1..7", "command", "target_system", "target_component", "source_system", "source_component", "from_external"]},
+    {"message": "TrajectorySetpoint", "result": "requires_full_field_check_before_build"},
+    {"message": "OffboardControlMode", "result": "requires_full_field_check_before_build"}
+  ],
+  "not_verified": [
+    "colcon/rosidl 生成与 Python 导入",
+    "PX4 v1.15.2 精确消息提交匹配",
+    "DDS QoS 实际兼容性",
+    "uXRCE-DDS client/agent 话题收发",
+    "Offboard/Arm/RTL 与飞行"
+  ]
+}

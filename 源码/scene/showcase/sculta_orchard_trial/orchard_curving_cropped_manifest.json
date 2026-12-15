@@ -1,0 +1,75 @@
+{
+  "scene": "orchard_curving_cropped.blend",
+  "tree_count": 2716,
+  "tree_scale": 2.0,
+  "min_spacing_m": 8.5015,
+  "road_width_m": 5.0,
+  "roads": "随谷地弯曲的一条主路和三条S形横向路；按地形与有效区域截断",
+  "terrain_crop_rect_xy_m": [
+    -1050.0,
+    850.0,
+    -800.0,
+    650.0
+  ],
+  "terrain_crop_note": "以果园为中心保留约1900×1450m矩形；裁掉20km远场，非用户精确矩形坐标",
+  "mountain_mesh_count": 1,
+  "mountain_vertices": 11570,
+  "mountain_triangles": 3799,
+  "sites": [
+    {
+      "site_id": "SITE_01",
+      "drone_id": "UAV_001",
+      "x": -656.31884765625,
+      "y": 664.61865234375,
+      "terrain_z": 57.73193359375,
+      "root_object": "SITE_01",
+      "pad_object": "PAD_01_VISUAL",
+      "drone_object": "UAV_001_VISUAL"
+    },
+    {
+      "site_id": "SITE_02",
+      "drone_id": "UAV_002",
+      "x": -161.98768615722656,
+      "y": 164.0361785888672,
+      "terrain_z": 2.466796875,
+      "root_object": "SITE_02",
+      "pad_object": "PAD_02_VISUAL",
+      "drone_object": "UAV_002_VISUAL"
+    },
+    {
+      "site_id": "SITE_03",
+      "drone_id": "UAV_003",
+      "x": 14.960386276245117,
+      "y": -15.149575233459473,
+      "terrain_z": 0.3212890625,
+      "root_object": "SITE_03",
+      "pad_object": "PAD_03_VISUAL",
+      "drone_object": "UAV_003_VISUAL"
+    },
+    {
+      "site_id": "SITE_04",
+      "drone_id": "UAV_004",
+      "x": 191.90846252441406,
+      "y": -194.3353271484375,
+      "terrain_z": 15.9208984375,
+      "root_object": "SITE_04",
+      "pad_object": "PAD_04_VISUAL",
+      "drone_object": "UAV_004_VISUAL"
+    },
+    {
+      "site_id": "SITE_05",
+      "drone_id": "UAV_005",
+      "x": 368.8565368652344,
+      "y": -373.5210876464844,
+      "terrain_z": 52.232421875,
+      "root_object": "SITE_05",
+      "pad_object": "PAD_05_VISUAL",
+      "drone_object": "UAV_005_VISUAL"
+    }
+  ],
+  "flight_agl_m": 12.5,
+  "performance": "Layout默认实体显示；未做贴图降采样，保留原4K材质。未生成Gazebo碰撞。",
+  "default_camera": "00_ORCHARD_BLOCKS",
+  "textures": "全部打包",
+  "visual_only": "合成地形与示意果园，不是真实DEM或实测边界"
+}

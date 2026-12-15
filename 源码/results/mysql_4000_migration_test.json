@@ -1,0 +1,93 @@
+{
+  "started_at": "2026-12-12T06:34:40+00:00",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3307,
+    "database": "mango_test_4000_migration",
+    "user": "root",
+    "password_configured": false
+  },
+  "sources": {
+    "sqlite": {
+      "path": "results\\orchard_synthetic_4000\\orchard.db",
+      "sha256": "f220e66042dc85501d335b3e4781d59ee5ddbe9df37513dd9757bc879336e8f3"
+    },
+    "runtime": {
+      "path": "platform\\runtime",
+      "sha256": "83974b52654ac169149cbe983a9fe44f7a25a56d940d66bd5fbaaed58e369ad9",
+      "files": {
+        "devices.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "event_reviews.json": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "live_flight_session.json": "42758662d7e0584fd41eab1646c1b86d48919f8156575e7251506820f7d8eca6",
+        "missions.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+        "routes.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      }
+    }
+  },
+  "inserted": {
+    "runtime": {
+      "device": 0,
+      "telemetry": 0,
+      "event_review": 0,
+      "mission_draft": 0,
+      "route_draft": 0
+    }
+  },
+  "already_migrated": true,
+  "status": "ALREADY_MIGRATED",
+  "runtime_verification": {
+    "passed": true,
+    "tables": {
+      "device": {
+        "source": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "telemetry": {
+        "source": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "event_review": {
+        "source": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "mission_draft": {
+        "source": 0,
+        "missing": 0,
+        "changed": 0
+      },
+      "route_draft": {
+        "source": 0,
+        "missing": 0,
+        "changed": 0
+      }
+    },
+    "differences": []
+  },
+  "counts": {
+    "plot": 1,
+    "tree": 4000,
+    "obstacle": 0,
+    "event": 3676,
+    "node": 0,
+    "edge": 0,
+    "task": 0,
+    "assignment": 0,
+    "occupancy": 0,
+    "metric_result": 0,
+    "app_user": 1,
+    "user_session": 0,
+    "login_attempt": 0,
+    "audit_log": 1,
+    "device": 0,
+    "telemetry": 0,
+    "event_review": 0,
+    "mission_draft": 0,
+    "route_draft": 0,
+    "migration_run": 2
+  },
+  "passed": true,
+  "finished_at": "2026-12-12T06:34:40+00:00"
+}

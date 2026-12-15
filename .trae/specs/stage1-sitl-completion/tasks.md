@@ -1,0 +1,183 @@
+# 阶段一实跑与中期前闭环补全 — 实施计划
+
+## Task 1: 将疑似事件处置改为版本化策略并守住 v1 归档
+- **Status**: `completed`
+- **Completion Evidence**:
+  - 新增 `events/prescription.py`：`suspected_spray15` 下 SUSPECTED=1.15、CONFIRMED 普通=1.40、严重 REAL=STOP/0、UNKNOWN/RECHECK=None；非法输入抛 ValueError。旧 `v1_recheck` 仅对显式策略或 generator_version=1.0.0 缺省生效。
+  - 生成器 1.1.0 在 manifest 与每个事件组记录 `disposition_policy`、`dose_version`；校验器按声明策略核对并参与 config+seed 重放，策略/剂量篡改有负例。
+  - `tests.test_events` 19 项通过：旧 v1 30 组哈希/逐字节重建、修改旧动作可检出、新策略端到端与确定性、旧策略显式重放、策略篡改、剂量边界均覆盖。
+  - 主代理实跑旧 v1 CLI：30 文件/3676 事件，rc=0，仅 153 条既有 DECOY_CONFIRMED 警告；临时 2 组新库两次生成逐文件哈希一致，校验 rc=0，疑似 22 条均 SPRAY_UP，未知 4 条 RECHECK。
+  - 全量 `scripts/verify_offline.py`：Ran 128 tests OK，离线 PASS；`events/out/` 未改写。
+- **Priority**: high
+- **Depends On**: None
+- **Description**:
+  - 为事件生成器和校验器引入显式处置策略；v1 固定 `CONFIRMED→SPRAY_UP/STOP`、`SUSPECTED/UNKNOWN→RECHECK`，新策略使用 `SUSPECTED→SPRAY_UP`、`UNKNOWN→RECHECK`。
+  - manifest 记录策略标识、剂量版本和生成器版本；旧 v1 缺少策略字段时按 v1 兼容规则处理，不得把新默认强加给旧档。
+  - 增加独立处方剂量映射与测试：疑似 1.15、确证普通 1.40、停喷 0、未知复检不视为自动增量。
+  - 保留 `events/out/` 只读；新生成数据只能进入独立 `out_v2` 或临时目录。
+- **Acceptance Criteria Addressed**: AC-1, AC-6
+- **Test Requirements**:
+  - `rule` TR-1.1：v1 30 组 sha256、manifest 字节重建与校验结果保持通过；修改任一旧事件仍会被检出。
+  - `rule` TR-1.2：新策略下 SUSPECTED/UNKNOWN/CONFIRMED 的 action 符合决定，manifest 含策略字段，同参跨进程生成字节一致。
+  - `rule` TR-1.3：剂量映射已知输入与边界（severity=5、未知、非法处置）测试通过，非法输入被拒绝而不是默认喷量。
+  - `rule` TR-1.4：全量离线测试通过，统一验收器不因新增测试或新策略回归而失败。
+
+## Task 2: 获取并处理可追溯的公开 GLO-30 候选 DEM
+- **Status**: `completed`
+- **Completion Evidence**:
+  - 下载 `Copernicus_DSM_COG_10_N26_00_E101_00_DEM.tif` 42,788,886 bytes；SHA256 `1EE8C313…5D4864`，MD5/ETag `69d1292a27ec428c0117e20c9eae40d8` 一致。Rasterio 实测 EPSG:4326、3600×3600、float32、无 NoData、全域高程 926.23~3653.13 m；来源/DOI/许可入口写入 `data/dem/raw/download_manifest.json`。
+  - `dem/build_terrain.py` 新增 Rasterio/pyproj 后备、输入 SHA256 与清单核对、来源/范围/NoData 元数据；保留 GDAL 优先和旧 fake-GDAL 契约。`tests.test_dem` 4 项通过（2 旧 + 2 Rasterio），覆盖重投影、南首行、来源和空洞。
+  - 实际生成 `results/dem_candidate_26p5_101p7/`：235×280 m、257×257、高程 1245.77~1357.46 m、平均坡度 23.67°/最大 43.78°；`dem/check_scene.py` 19/19 PASS。NPZ 为 `PUBLIC_DEM_SITE_UNCONFIRMED`、`SITE_UNCONFIRMED`、`bounds_known=false`、0 个填充格点。
+  - 约略点 26.5N/101.7E 投影为 UTM47N 769115.95/2933888.27；旧 470000 东向占位与该点不一致，已登记。Gazebo 实载/南北朝向/真实样地边界仍待 Task 3 与用户数据。
+  - 额外生成 `results/orchard_dem_candidate_4000/`：未导入旧事件，4000 株/96 块/197 资产/194 SDF URI，`scene/check_orchard.py` PASS，树木 z 已按候选 DEM 采样；旧事件 z/xy 配准仍未完成，不能直接导入宣称一致。
+  - **2026-12-11 Gazebo 实测**：候选地形、4000 株与 1000 株果园 SDF 均实际加载并收到 `/clock`；PX4 插件底座合并后的 S0/S1/S2 世界也通过 `scripts/verify_gazebo_world.sh`。这只证明候选世界可加载，不证明真实样地/朝向或果园飞行安全。
+  - 新增 `scene/px4_world.py` 及 9 项测试：保留 PX4 default 的 9 个 world 插件、GUI/physics/光照，移除 ground_plane，仅移植 terrain/block/obstacle，保留原 pose 与相对 URI，写输入/输出 SHA256 和 `SITE_UNCONFIRMED` manifest。S2=`orchard_dem_candidate_4000/sitl_s2.sdf`，S0=`.../sitl_s0_terrain.sdf`，S1=`orchard_dem_candidate_1000/sitl_s1.sdf`。
+  - **后续集成注意**：旧 4000 株事件库与合成场景仍使用旧原点/匀坡；新候选 DEM 场景未导入事件。接入事件前必须做 xy 原点/范围和 z 重采样，不得直接混用。
+- **Priority**: high
+- **Depends On**: None
+- **Description**:
+  - 按公开 S3 路径获取覆盖约 26.5°N/101.7°E 的 Copernicus GLO-30 瓦片；记录原始 URL、获取时间、sha256、许可/来源和覆盖范围。
+  - 在 GDAL 可用环境中完成必要的合并、裁剪、NoData 处理和 EPSG:32647 重投影；保留原始瓦片，不覆盖原始数据。
+  - 运行现有 `dem/build_terrain.py` 导出 heightmap、SDF、元数据和 `elevation_grid.npz`；来源固定为公开 DEM、`SITE_UNCONFIRMED`，不得加 `--bounds-known`。
+  - 增加真实 DEM 替换说明和范围核实清单；若只有 Windows 而暂无 GDAL，先完成下载和可验证的原始文件检查，GDAL 步骤在 Task 3 后执行。
+- **Acceptance Criteria Addressed**: AC-2
+- **Test Requirements**:
+  - `rule` TR-2.1：原始 GeoTIFF 可被 GDAL 识别，sha256 与下载清单一致；目标 CRS、范围、像素尺寸和 NoData 有实际元数据证据。
+  - `rule` TR-2.2：地形输出通过现有结构校验，NPZ 行序、尺寸、范围与株点采样一致，无有效数据空洞被静默填成真实高程。
+  - `rule` TR-2.3：manifest/报告包含 `PUBLIC_DEM_SITE_UNCONFIRMED` 和 `bounds_known=false`；未确认范围时不出现“真实样地已确认”表述。
+  - `rule` TR-2.4：网络/下载失败时记录实际错误和可恢复命令，不生成虚假 DEM 或 PASS。
+
+## Task 3: 配置 D 盘优先的 WSL2/Ubuntu 24.04 与锁定仿真依赖
+- **Status**: `completed`
+- **Completion Evidence**:
+  - `wsl --import Ubuntu-24.04 D:\WSL\Ubuntu-24.04 <rootfs> --version 2` 成功，`wsl -l -v` 为 VERSION 2，ext4.vhdx 位于 D 盘；普通用户 `mango`、WSLg 可用。
+  - Ubuntu 24.04、ROS 2 Jazzy、Gazebo Harmonic `gz sim 8.16.0`、GDAL 3.8.4、rclpy、ros_gz、colcon 实测可用；PX4 v1.15.2 commit `4817c0618a1286846116e90c6eb8919efaa013cf` 的 `px4_sitl_default` 编译成功。
+  - PX4 SITL + Gazebo default world 实际运行，Preflight check OK、GPS 3D fix/10 星、`/clock` 与 vehicle odometry 正常。
+  - 未修改 Windows PowerShell 执行策略，未升级版本矩阵；Fast DDS 仅为 Agent 2.4.2 的同系列 2.12.2 兼容固定与 GCC 13 `-include cstdint` 修补。
+  - `verify_stage1.sh` 已按 ext4 ROS 工作区、候选 DEM、Agent 与实测证据修正；最终 `results/wsl_stage1_verify.log` 为 PASS=15 / FAIL=0 / WARN=0。注意 source ROS 后 `/opt/ros/jazzy/opt/gz_tools_vendor/bin/gz` 报告 8.15.0，未 source ROS 的系统 `/usr/bin/gz` 与 dpkg `gz-sim8` 为 8.16.0；性能实例在 source ROS 前启动，环境清单记录 8.16.0。
+- **Priority**: high
+- **Depends On**: None
+- **Description**:
+  - 检查 UAC、虚拟化、WSL 与磁盘状态；需要管理员时通过用户确认的提权流程安装 WSL2 和 Ubuntu 24.04，首次安装如需重启则明确暂停。
+  - 将发行版虚拟磁盘迁移或直接创建到 D 盘，按 16 GB 内存设置合理 WSL 内存/交换/处理器上限；备份已有 `.wslconfig`。
+  - 在 Ubuntu 内安装 ROS 2 Jazzy、Gazebo Harmonic、ros_gz、GDAL、编译工具及 Python 依赖；克隆/编译 PX4 v1.15.2，限制并行内存占用。
+  - 保存所有安装和版本查询日志；若网络或权限阻断，记录精确失败步骤、已完成部分和用户需要执行的一条命令。
+- **Acceptance Criteria Addressed**: AC-3
+- **Test Requirements**:
+  - `rule` TR-3.1：`wsl -l -v` 显示 Ubuntu-24.04 为 VERSION 2，发行版虚拟磁盘位于 D 盘或有用户批准的例外；可执行非交互 Linux 命令。
+  - `rule` TR-3.2：Ubuntu 24.04、ROS Jazzy/rclpy、Gazebo Harmonic、GDAL 和 PX4 v1.15.2 二进制/版本均有命令输出。
+  - `rule` TR-3.3：PX4 SITL 编译成功且 `verify_stage1.sh` 无环境/构建类 FAIL；WARN 单独列出。
+  - `rule` TR-3.4：未修改 Windows PowerShell 执行策略，未升级版本矩阵；安装日志不含密码、令牌等敏感信息。
+
+## Task 4: 对齐 px4_msgs/QoS 并完成 ROS 2 工作区与桥接联调
+- **Status**: `completed`
+- **Completion Evidence**:
+  - `/home/mango/mango_ros_ws` 中 px4_msgs v1.15.2、mango_bridge、mango_injector colcon 构建零错误；实际消息字段核对通过，QoS 采用 PX4 sensor BEST_EFFORT + command RELIABLE。
+  - Micro-XRCE-DDS Agent 2.4.2 构建成功并连接 PX4；ROS 2 实测 `/fmu/out/vehicle_odometry` pose_frame=1、position 持续更新，`/fmu/out/vehicle_status` 与 `/clock` 有真实消息。
+  - 只读桥接 `/inspection/uav_pose` 约 100 Hz，NED→ENU 与已知向量回归一致；`use_sim_time=true` 下 header.stamp 来自已桥接 `/clock`。
+  - 发现并修复 Jazzy 无 `create_wall_timer`、同一日志调用点切换 info/error 严重级别会抛异常两个运行时问题。
+  - PX4 v1.15.2 默认 DDS 主题表未发布 `vehicle_land_detected`；已在本地 `dds_topics.yaml` 增加该已有消息并增量重建，ROS 2 实测 1 Hz，未改消息版本。
+  - 注入器 time/pose 实测通过：`results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json`；重复位姿不重复发布，manual 仅保留演示步骤，不阻塞自动验收。
+- **Priority**: high
+- **Depends On**: Task 3
+- **Description**:
+  - 获取与 PX4 v1.15.2 匹配的 `px4_msgs` 和 uXRCE-DDS agent，核对实际消息字段、QoS、话题前缀与 ROS 2 Jazzy 兼容性。
+  - 修正 `mango_bridge`、`mango_injector` 的构建配置和运行时接口；保留已通过的纯逻辑测试，不用运行时补丁绕过安全状态机。
+  - colcon 构建两个项目包及依赖，source 后验证 launch、参数、`/clock`、VehicleOdometry→ENU、ros_gz 图像/位姿桥接和事件注入三种模式中的可用项。
+  - 先以 `enable_mission:=false` 监听，不请求 Offboard/解锁；记录实际话题与频率。
+- **Acceptance Criteria Addressed**: AC-4
+- **Test Requirements**:
+  - `rule` TR-4.1：工作区 colcon 构建零错误，包依赖声明与实际导入一致，所有 launch/YAML/JSON 可解析。
+  - `rule` TR-4.2：PX4 uXRCE-DDS 与 ROS 2 话题实际可见，odom/clock/图像至少有一项有真实消息证据；NED→ENU 与坐标异常处理通过回归。
+  - `rule` TR-4.3：注入器 time/pose/manual 的实际消息收发、去重和触发记录至少验证 time 与 pose；manual 可提供用户演示步骤但不阻塞自动验收。
+  - `rubric` TR-4.4：联调可交接性；scale 1-5；1=只有静态代码，3=构建和部分话题可用但版本/启动步骤零散，5=版本匹配、构建/launch/话题/故障排查/日志位置完整且边界明确；阈值 >=4。
+
+## Task 5: 完成单机 PX4 SITL 受控任务与安全保护验证
+- **Status**: `completed`（单机；双机/三机仍 BLOCKED，不计入本项单机结论）
+- **Completion Evidence**:
+  - 完整任务：`results/sitl_runs/flight_square_20261211_042211/`，含 10.9 MB `flight.ulg`、逐话题 ROS 文本、节点状态日志、本次 home/waypoints、参数与 `flight_summary.json`。
+  - ULog + 节点日志证实 Offboard/Arm、起飞至相对 home 约 5 m、4 个航点到位/悬停、主动任务完成 RTL、AUTO_RTL、landing detected、disarmed by landing；控制器在 `landed=true + armed=false` 后进入 COMPLETE 并停止设定点流。
+  - 任务巡航最大相对高度约 5.28 m；PX4 RTL 默认先爬升至约 9.75 m 再降落，两个高度口径分开记录；本次 local position reset 计数未变化。
+  - 空中控制器重启：`results/sitl_runs/air_restart_20261211_043807/test_result.json` 为 PASS。新节点记录 `armed_restart_without_home`，未重新记录 home/请求起飞，直接 RTL 并确认落地/disarm。
+  - 首次调试飞行还实际观察到 PX4 `offboard_control_signal_lost=1` 后原生 failsafe→RTL；该次由节点日志异常退出触发，已修复并与第三次主动 RTL 分开记录，不混作节点完整通过。
+  - 所有飞行均为 PX4 SITL + Gazebo，不是 HITL、真机或果园航线。多机起飞/协同未验证；后续已补双机/三机只读隔离 PASS（见 `results/multi_sitl/`），不改变本项单机飞行结论。
+- **Priority**: high
+- **Depends On**: Task 4
+- **Description**:
+  - 启动 PX4 SITL + Gazebo，先验证无解锁状态下的 `/clock`、里程计、参数和 uXRCE-DDS，再进行 Offboard/Arm。
+  - 使用小型正方形或单点航点任务验证起飞、到位、悬停、返航和落地确认；保存 PX4 ULog、ROS bag/话题日志和状态机记录。
+  - 在可重复的仿真条件下验证定位无效、超时或空中重启等安全分支中的至少一项；不得为了完成任务关闭保护。
+  - 多机仅在单机稳定后尝试双实例话题/端口隔离；若资源不足，保留模板检查和明确阻塞，不把双机写成已完成。
+- **Acceptance Criteria Addressed**: AC-4
+- **Test Requirements**:
+  - `rule` TR-5.1：存在真实 PX4 飞行日志/状态记录，能证明 Offboard、Arm、起飞、航点/悬停和 RTL/落地的实际状态转换；仅启动不算飞行通过。
+  - `rule` TR-5.2：安全测试中没有在无效定位或空中重启后误发起飞位置设定点；失败保护动作和结果有日志。
+  - `rule` TR-5.3：所有测试均为 SITL，未声称 HITL/真机；多机结果单独标记 PASS 或 BLOCKED，不与单机混用。
+  - `rubric` TR-5.4：飞行证据完整性；scale 1-5；1=只有截图，3=有起飞和部分航点记录但缺少完整安全/落地证据，5=ULog/bag/状态转换/参数版本/失败分支和复现命令齐全；阈值 >=4。
+
+## Task 6: 执行 S0/S1/S2 性能基线并产出诚实包络结果
+- **Status**: `completed`（S0—S2 无头静止口径；S3—S5 不在本任务完成范围）
+- **Completion Evidence**:
+  - 正式结果：S0 `S0_20261211_050529`、S1 `S1_20261211_051243`、S2 `S2_20261211_051806`，均为 300 s 完整采集、20 s 预热、280 个有效 RTF 样本、`valid=true`/PASS/exit 0；`clock_seen=true`、`completed=true`、无 simulation_interrupted。
+  - RTF 均值均 1.000；P10 分别 0.9998/0.9998/0.9997，最小 0.9992/0.9936/0.9989；CPU 均值 1.50/8.54/17.87%，内存峰值 576.0/854.1/877.7 MB。阈值 0.9，三级均 PASS，不触发 30—50 亩降级。
+  - 每级 `*_files/environment.txt`、`world.sha256`、GZ/PX4/recorder 日志、rootfs 与 summary/CSV 齐全；世界为公开候选 DEM，`PX4_GZ_MODEL_POSE=232,268,1246`（Gazebo ENU，不是 NED），独立 GZ_PARTITION。采集器未直接读取 arming 状态，但未启动 arm 节点/发送 Arm 命令，因此元数据记为 `vehicle_armed=null`、`arm_requests_sent_by_driver=false`，不冒称已核实 disarmed。
+  - 汇总 `results/sitl_benchmark/summary_table.csv`、`performance_envelope.png`；`plot_envelope.py --batch-exit-code 0` 返回 0。smoke/cleanup_check 只作调试，不进入统一报告。
+  - **口径限制**：无头 server、静止、驱动未发送解锁/飞行指令，无相机/风场/沉积/事件，不是 GUI、真实飞行、S3—S5 或全任务 RTF。S0 驱动在 recorder 完成后因运行中编辑脚本出现 EOF 并返回 2，但原始 300 s CSV/summary 完整且为 PASS；已用独立 finalizer 补充说明，S1/S2 使用修复后的脚本正常退出。
+  - `bench_recorder` 三态退出码与 INVALID 回归此前已完成；本轮新增 `scripts/run_sitl_bench_tier.sh` 和 `scripts/finalize_bench_summary.py`，所有正式结果由实际 `/clock` 计算。
+- **Priority**: high
+- **Depends On**: Task 3；S2 完整场景加载可依赖 Task 2 的地形输出
+- **Description**:
+  - 将现有场景生成、PX4/Gazebo 启停、`/clock` 检查和 `bench_recorder.py` 串成可重复的 tier 运行入口，固定时长、无头模式、分辨率和重复次数。
+  - 依次执行 S0 空地形、S1 1000 株、S2 4000 株；记录每次退出码、仿真时间、wall time、RTF、CPU、内存和冷启动/加载错误。
+  - 对无效运行、崩溃、`/clock` 缺失和人为提前终止标记 INVALID，不得计入均值或判定达标。
+  - 已预查：`bench_recorder.main()` 当前在有采样行时即使无 `/clock`、`rtf_mean=0` 也返回 0；Task 6 必须先增加 `valid/status` 与明确退出码（建议无效=2、实测未达标=1、通过=0）及回归测试，`plot_envelope` 也应区分 INVALID 与 FAIL。
+  - 运行现有包络绘图与阈值判定；若 S2 未达到 RTF≥0.9，保留原始结果并输出 30—50 亩降级决策所需数据，不自行改阈值。
+- **Acceptance Criteria Addressed**: AC-5
+- **Test Requirements**:
+  - `rule` TR-6.1：S0/S1/S2 各有机器可读 summary 与原始 CSV/日志，包含命令、开始/结束时间、场景哈希、版本和有效/无效状态。
+  - `rule` TR-6.2：至少两个 tier 获得有效 RTF；所有有效 RTF 可由仿真时间/wall time 重算，缺少 `/clock` 的运行不会生成达标结论。
+  - `rule` TR-6.3：未达标时绘图/判定脚本返回非零并保留失败 tier；无结果时返回既有“缺结果”退出码，而不是 PASS。
+  - `rule` TR-6.4：报告明确区分实测 RTF、结构校验和合成场景；若 S2 因资源崩溃未完成，记录阻塞而不是估算数值。
+
+## Task 7: 汇总真实状态、更新使用文档与项目决策记录
+- **Status**: `completed`
+- **Completion Evidence**:
+  - `README.md` 已更新公开 DEM 实载、ROS/PX4 实际版本路径、单机飞行复跑注意、DDS 落地话题修补、S0—S2 正式结果与无头静止口径。
+  - `verify_offline.py` 新增 `runtime_evidence` 读取与负向测试：只有 summary、ULog 和 COMPLETE 日志一致才标记飞行证据；benchmark 只读正式目录顶层，不把 smoke 混入；真实样地/多机/HITL/点云/图库/坐标配准仍保持阻塞。
+  - 当次 Windows 与 WSL 均为 151 tests OK；报告分别保存为 `midterm_offline_status_windows.json`、`midterm_offline_status_wsl.json`。后续新增证据驱动校验后，最终为两端 155 tests OK，见本任务末尾补记。
+  - `wsl_runtime_handoff.json` 升至 v2，记录 ext4 路径、版本、已修问题、证据和未验证项；项目记忆已更新。临时免密 sudo 已删除，mango 无密码，管理入口为 `wsl -u root`。
+  - 哈希清单登记了 13 个相关 Word/旧版存档副本的路径/大小/修改时间/SHA256；未覆盖任何 docx，权威报送版仍待用户确认。2026-12-11 收尾逐项重算，13 个哈希全部未变。
+  - 新增 `results/validate_v1_final.json`，v1 校验通过；既有 153 条 DECOY_CONFIRMED 警告保留。
+- **Priority**: medium
+- **Depends On**: Task 1, Task 2, Task 3, Task 4, Task 5, Task 6
+- **Description**:
+  - 更新 README 的 Windows 离线、WSL 实跑、DEM 替换、新事件策略、PX4 任务、性能复现和故障恢复步骤。
+  - 扩展统一状态报告：引用 DEM、环境、colcon、SITL、RTF 的实际证据；保留真实点云、图库、HITL、多机/坐标配准等未解除项。
+  - 在现有项目记忆中记录用户已确认的“疑似轻度 +15%”和本轮环境/DEM 状态；不覆盖正式 Word，列出同名副本差异供后续确认。
+  - 清理临时脚本和无用中间文件；大型原始 DEM、构建目录和日志按目录约定保留，不在项目根目录堆积。
+- **Acceptance Criteria Addressed**: AC-1, AC-2, AC-3, AC-4, AC-5, AC-6
+- **Test Requirements**:
+  - `rule` TR-7.1：统一验收命令仍可在 Windows 离线运行，新报告不会把 Ubuntu 缺失证据写成 PASS；报告中的每个外部阻塞有原因和解除条件。
+  - `rule` TR-7.2：README 的命令与实际执行路径一致，至少包含一条离线复现、一条 DEM 处理、一条 colcon/SITL 和一条性能复现命令。
+  - `rubric` TR-7.3：交接可读性与证据可追溯；scale 1-5；1=状态零散，3=步骤齐全但失败边界不清，5=新成员可复跑并能区分候选/真实样地、离线/实跑、单机/多机、SITL/HITL；阈值 >=4。
+
+## Task 8: 独立复核、问题修复与最终验收
+- **Status**: `completed`（阶段一既定范围；外部项另列，不冒充全项目验收）
+- **Completion Evidence**:
+  - 独立只读复核结论：**无 P0/P1，可在“软件离线 + 单机 SITL + 静态性能基线”边界内交接**；AC-1/2/3/4/5/6 均给 PASS/PARTIAL/BLOCKED 的限定判定，多机/HITL/真实数据不解除。
+  - 复核提出的 3 个 P2 已关闭：注明 ULog `z/xy_reset_counts=[2]` 是计数器当前值而非两次 reset；新增 `MissionStateError` 与 REQUEST_ARM+armed 但 home=None 的直接 RTL 防御及回归；空中重启 `test_result.json` 增加 COMPLETE、missing-home、无新 Arm/起飞的结构化布尔证据。
+  - missing-home 回归通过；修复后的 bridge 已同步 ext4 工作区并 `colcon build` 成功，未据此声称再次实飞。多机补充验证后新增隔离证据读取/负向测试，最终 Windows/WSL 均 **153 tests OK**。
+  - 最终报告 `midterm_offline_status.json`、Windows/WSL 快照与 `wsl_runtime_handoff.json` 一致：AC-3=TARGET_ENV_PASS、AC-4=单机飞行+多机隔离 PASS、AC-5=S0—S2 静态实测；真实样地、多机飞行/协同、HITL、点云/图库、坐标配准仍 BLOCKED 或 PENDING。
+  - 性能元数据经自查纠正：`PX4_GZ_MODEL_POSE` 为 Gazebo ENU；未直接观测 arming，故 `vehicle_armed=null`、`arm_requests_sent_by_driver=false`，RTF 原始值未改动。
+  - **2026-12-11 最终一致性补记**：新增/收紧 2 个 DEM 证据测试及缺失证据、损坏字段、benchmark 完成状态、三机 sysid 负例；Windows/WSL 均 **155 tests OK**，Windows 冒烟 PASS。验收器不再在空结果目录继承“DEM 已处理/NED→ENU 已验证”等本机结论；AC-2 由 DEM 元数据+结构检查驱动，benchmark 只有 clock/completed/未中断/有效 RTF 与样本齐全才计入实测。README、ROS 包描述、多机 checklist、项目记忆和 handoff 的陈旧状态已同步；历史飞行日志与早期安装状态原样保留。未改任何原始飞行/性能/DEM 数据或正式 Word。
+- **Priority**: high
+- **Depends On**: Task 7
+- **Description**:
+  - 队列完成后由未参与实现的独立上下文按 spec、tasks 和实际日志复核，不仅信任 Completion Evidence。
+  - 对可复现性、v1 哈希、DEM 来源、版本/ QoS、飞行日志、RTF 计算和阻塞状态进行抽查；所有 actionable finding 物化为修复任务并回归。
+  - 若环境、权限或硬件导致必需检查无法运行，按 blocked 记录并请求用户解决；不得用代码审查替代实际运行证据。
+- **Acceptance Criteria Addressed**: AC-1~AC-6
+- **Test Requirements**:
+  - `rule` TR-8.1：每项 AC 有独立复核证据；每个 rule 的通过条件可由命令、文件或日志重查。
+  - `rule` TR-8.2：复核发现的 actionable 问题全部关闭并留痕；无法执行的检查明确为 blocked，不伪造 pass。
+  - `rubric` TR-8.3：最终交接质量；scale 1-5；1=证据不足或状态混淆，3=主要功能可复现但有少量文档/边界缺口，5=代码、数据、日志、版本和外部待办一致且可独立接手；阈值 >=4。

@@ -1,0 +1,23 @@
+{
+  "origin": "pad center bottom = (0,0,0)",
+  "tree_heights_after_double_m": {
+    "tree_01": 1.2401599138975143,
+    "tree_02": 1.401919648051262,
+    "tree_03": 1.550201691687107,
+    "tree_04": 1.159283198416233,
+    "tree_05": 1.4558413363993168
+  },
+  "mountain_scale_m": [
+    1000,
+    1000
+  ],
+  "mountain_registration_translation": [
+    -862.0,
+    -799.0,
+    -45.061832427978516
+  ],
+  "detail_terrain": "20x16m near-ground material layer over same source terrain +4mm",
+  "pad_diameter_m": 1.0,
+  "drone_size_m": 0.223,
+  "collision": "未生成；全部为视觉模型"
+}

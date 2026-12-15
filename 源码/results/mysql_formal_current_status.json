@@ -1,0 +1,41 @@
+{
+  "checked_at": "2026-12-13T09:35:43+00:00",
+  "host": "127.0.0.1",
+  "port": 3306,
+  "database": "mango_orchard",
+  "user": "mango_app",
+  "version": "8.0.44",
+  "schema_ok": true,
+  "active_admins": 1,
+  "counts": {
+    "plot": 1,
+    "tree": 4000,
+    "obstacle": 0,
+    "event": 3676,
+    "node": 0,
+    "edge": 0,
+    "task": 0,
+    "assignment": 0,
+    "occupancy": 0,
+    "metric_result": 0,
+    "app_user": 1,
+    "user_session": 2,
+    "login_attempt": 2,
+    "audit_log": 4,
+    "device": 0,
+    "telemetry": 0,
+    "event_review": 0,
+    "mission_draft": 0,
+    "route_draft": 0,
+    "migration_item": 0,
+    "migration_run": 1
+  },
+  "platform_health": {
+    "ok": true,
+    "service": "mango-platform",
+    "time": "2026-12-13T17:35:43+08:00",
+    "database": "MYSQL"
+  },
+  "migration_report": "results/mysql_formal_migration_report.json",
+  "source_sha256_verified_unchanged": "f220e66042dc85501d335b3e4781d59ee5ddbe9df37513dd9757bc879336e8f3"
+}

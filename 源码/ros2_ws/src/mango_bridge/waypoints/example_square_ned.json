@@ -1,0 +1,12 @@
+{
+  "frame": "ned",
+  "version": 1,
+  "data_origin": "SYNTHETIC_TEST_LOCAL_TAKEOFF",
+  "comment": "仅用于软件逻辑与首次空载 SITL 检查的 10 m 正方形模板；不是真实果园航线，未做地块/UTM 配准。z 是 PX4 本地 NED 绝对坐标，不自动减 home.z；实际起飞前必须按首次 home.z 换算，例如 home.z=-2.5 时，相对高 5 m 的航点应为 z=-7.5。",
+  "waypoints": [
+    {"name": "home_above", "x": 0.0, "y": 0.0, "z": -5.0, "yaw": 0.0, "hold_s": 2.0, "timeout_s": 45.0},
+    {"name": "north_10", "x": 10.0, "y": 0.0, "z": -5.0, "yaw": 1.5707963267948966, "hold_s": 2.0, "timeout_s": 45.0},
+    {"name": "north_east_10", "x": 10.0, "y": 10.0, "z": -5.0, "yaw": 3.141592653589793, "hold_s": 2.0, "timeout_s": 45.0},
+    {"name": "east_10", "x": 0.0, "y": 10.0, "z": -5.0, "yaw": -1.5707963267948966, "hold_s": 2.0, "timeout_s": 45.0}
+  ]
+}

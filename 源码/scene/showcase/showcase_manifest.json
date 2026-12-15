@@ -1,0 +1,119 @@
+{
+  "generated_by": "Blender Python / bpy",
+  "blender_version": "4.5.15 LTS",
+  "seed": 20261211,
+  "site_size_m": [
+    34.0,
+    28.0
+  ],
+  "display_tree_count": 12,
+  "mesh_object_count": 35,
+  "polygon_count_before_export_modifiers": 23579,
+  "coordinate_note": "局部展示坐标，不是 UTM/EPSG:32647，也未与真实起飞点配准。",
+  "simulation_connected": false,
+  "true_dem_used": false,
+  "outputs": {
+    "blend": "mango_orchard_showcase.blend",
+    "glb": "mango_orchard_showcase.glb",
+    "render": "mango_orchard_showcase.png"
+  },
+  "trees": [
+    {
+      "display_id": "SHOW-T01",
+      "x_m": -10.003,
+      "y_m": -3.095,
+      "z_m": -0.153,
+      "variant": 1,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T02",
+      "x_m": -4.058,
+      "y_m": -2.975,
+      "z_m": -0.056,
+      "variant": 2,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T03",
+      "x_m": 4.088,
+      "y_m": -3.001,
+      "z_m": 0.357,
+      "variant": 3,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T04",
+      "x_m": 9.953,
+      "y_m": -2.931,
+      "z_m": 0.459,
+      "variant": 1,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T05",
+      "x_m": -9.954,
+      "y_m": 3.106,
+      "z_m": -0.233,
+      "variant": 2,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T06",
+      "x_m": -4.005,
+      "y_m": 3.058,
+      "z_m": 0.015,
+      "variant": 3,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T07",
+      "x_m": 4.026,
+      "y_m": 3.007,
+      "z_m": 0.422,
+      "variant": 1,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T08",
+      "x_m": 9.996,
+      "y_m": 3.077,
+      "z_m": 0.376,
+      "variant": 2,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T09",
+      "x_m": -9.976,
+      "y_m": 9.07,
+      "z_m": -0.347,
+      "variant": 3,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T10",
+      "x_m": -4.01,
+      "y_m": 9.062,
+      "z_m": -0.049,
+      "variant": 1,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T11",
+      "x_m": 4.044,
+      "y_m": 8.901,
+      "z_m": 0.162,
+      "variant": 2,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    },
+    {
+      "display_id": "SHOW-T12",
+      "x_m": 10.086,
+      "y_m": 8.941,
+      "z_m": 0.254,
+      "variant": 3,
+      "note": "仅展示位置，不是项目株级属性表或真实地块坐标"
+    }
+  ],
+  "texture_source_manifest": "../assets/materials/polyhaven_sources.json"
+}

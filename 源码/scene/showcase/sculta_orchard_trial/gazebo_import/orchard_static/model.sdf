@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<sdf version="1.9"><model name="orchard_static"><static>true</static>
+<link name="terrain_link">
+<collision name="terrain_collision"><geometry><mesh><uri>model://orchard_static/meshes/terrain.obj</uri></mesh></geometry></collision>
+<visual name="terrain_visual"><geometry><mesh><uri>model://orchard_static/meshes/terrain.obj</uri></mesh></geometry></visual>
+<visual name="roads_visual"><geometry><mesh><uri>model://orchard_static/meshes/roads.obj</uri></mesh></geometry></visual>
+<visual name="canopy_visual"><geometry><mesh><uri>model://orchard_static/meshes/tree_canopies.obj</uri></mesh></geometry></visual>
+<collision name="trunk_collision"><geometry><mesh><uri>model://orchard_static/meshes/tree_trunks.obj</uri></mesh></geometry></collision>
+<visual name="trunk_visual"><geometry><mesh><uri>model://orchard_static/meshes/tree_trunks.obj</uri></mesh></geometry></visual>
+<visual name="pads_visual"><geometry><mesh><uri>model://orchard_static/meshes/pads.obj</uri></mesh></geometry></visual>
+</link></model></sdf>

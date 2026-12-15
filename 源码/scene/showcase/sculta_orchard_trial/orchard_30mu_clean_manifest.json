@@ -1,0 +1,52 @@
+{
+  "area_mu": 30,
+  "area_note": "约30亩候选种植区，非实测精确边界",
+  "tree_count": 1175,
+  "tree_id_unique": true,
+  "layout": "自然抖动网格、5套共享芒果变体、随机朝向和冠幅；仍为人工示意，非实测株行距",
+  "tree_height_m": [
+    2.8808,
+    4.3992
+  ],
+  "evaluated_tree_height_m": [
+    2.8808,
+    4.3992
+  ],
+  "height_basis": "PROJECT_MEMORY成年芒果树：默认3.4m、范围2.5~4.5m；不是此前试验用的1.16~1.55m幼苗尺度",
+  "variant_template_heights_m": [
+    3.0,
+    3.4,
+    3.8,
+    4.1,
+    4.4
+  ],
+  "template_policy": "5个变体均为世界变换已烘焙的单网格，根部Z=0；实例直接绑定本次新建集合，无旧LOD引用",
+  "mountain_dimensions_m": [
+    20000.0,
+    20000.0,
+    3481.392
+  ],
+  "mountain_scale": "从orchard_30mu.blend的约1000m版再放大20倍；约20000×20000m",
+  "mountain_note": "程序化山体，不是攀西真实DEM；放大后不应视为真实海拔/坡度",
+  "worker_height_m": 1.78,
+  "pad_location": [
+    0.0,
+    0.0,
+    0.66291
+  ],
+  "pad_xy_note": "停机坪中心保持X=0、Y=0；Z随地形贴地",
+  "pad_diameter_m": 1.0,
+  "grounding": "每株根部位于地形射线高度+0.008m；校验误差<=0.00001m",
+  "viewport": {
+    "clip_start": 0.02,
+    "clip_end_m": 100000.0,
+    "default_camera": "02_MOUNTAIN_OVERVIEW",
+    "close_camera": "01_ORCHARD_CLOSE",
+    "top_camera": "03_ORCHARD_TOP",
+    "switch": "小键盘0切换相机/轨道视图；场景相机列表选择近景或全貌"
+  },
+  "lighting": "固定太阳2.2 + 均匀世界环境0.55",
+  "collision": "未生成",
+  "textures": "全部打包",
+  "visual_only": "合成山地示意果园；不代表真实果园、真实DEM、Gazebo/PX4/ROS场景或仿真精度结论"
+}

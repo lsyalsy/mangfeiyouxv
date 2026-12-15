@@ -1,0 +1,46 @@
+{
+  "schema_version": "wsl-preinstall-status-v1",
+  "checked_at_local": "2026-12-11T00:49:11+08:00",
+  "status": "PENDING_USER_REBOOT",
+  "user_decision": "2026-12-10 选择暂不重启；不得强制重启。",
+  "windows": {
+    "caption": "Microsoft Windows 11 专业版",
+    "build": "26300",
+    "ram_gb": 15.74,
+    "logical_processors": 16,
+    "last_boot": "2026-12-09T14:53:29",
+    "reboot_pending": true,
+    "hypervisor_present": true,
+    "virtualization_firmware_enabled_wmi": true
+  },
+  "wsl": {
+    "default_version": 2,
+    "installed_distributions": [],
+    "status_before_reboot": "WSL2 无法启动，报告虚拟化未启用；需要先重启使 VirtualMachinePlatform 生效，再判定是否还有固件/BIOS 问题。",
+    "platform_install_log": "results/wsl_platform_install.log",
+    "powershell_execution_policy_changed": false,
+    "wslconfig": "C:/Users/lsy/.wslconfig",
+    "wslconfig_values": {"memory": "12GB", "processors": 14, "swap": "8GB", "guiApplications": true}
+  },
+  "ubuntu_image": {
+    "source": "https://cloud-images.ubuntu.com/wsl/releases/24.04/current/ubuntu-noble-wsl-amd64-wsl.rootfs.tar.gz",
+    "downloaded_to": "D:/WSL/downloads/ubuntu-noble-wsl-amd64-wsl.rootfs.tar.gz",
+    "bytes": 356739129,
+    "sha256": "8251E27FFFF381A4AF5F41DCB94D867DE3E0D9774A9241908AB34555D99315EA",
+    "official_sha256sums": "D:/WSL/downloads/SHA256SUMS",
+    "checksum_verified": true,
+    "import_directory_planned": "D:/WSL/Ubuntu-24.04",
+    "installed": false
+  },
+  "resume_after_reboot": [
+    "wsl.exe --status 与 wsl.exe --list --verbose；若仍提示虚拟化，进入 BIOS 开启 AMD SVM/VT 并检查 Windows 虚拟机平台。",
+    "wsl.exe --import Ubuntu-24.04 D:\\WSL\\Ubuntu-24.04 D:\\WSL\\downloads\\ubuntu-noble-wsl-amd64-wsl.rootfs.tar.gz --version 2",
+    "创建/确认普通用户和 sudo，再运行源码/scripts/install_ros2_jazzy.sh 与 PX4/px4_msgs/uXRCE-DDS 安装步骤。"
+  ],
+  "not_completed": [
+    "Ubuntu 实际安装与启动",
+    "ROS 2 Jazzy/Gazebo Harmonic 安装",
+    "PX4 v1.15.2 编译",
+    "colcon 构建、uXRCE-DDS、SITL、多机、RTF、HITL"
+  ]
+}

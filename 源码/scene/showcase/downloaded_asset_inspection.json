@@ -1,0 +1,1486 @@
+[
+  {
+    "file": "casual_confidence.glb",
+    "bytes": 23043780,
+    "bounds": {
+      "low": [
+        -0.30521801114082336,
+        -0.2520180344581604,
+        -0.9501553773880005
+      ],
+      "high": [
+        0.3032333254814148,
+        0.2541171908378601,
+        0.9481993913650513
+      ],
+      "dimensions": [
+        0.6084513366222382,
+        0.5061352252960205,
+        1.8983547687530518
+      ]
+    },
+    "object_count": 7,
+    "mesh_count": 2,
+    "children": [
+      {
+        "name": "Object_5",
+        "parent": "mesh_0_0",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.608,
+          0.442,
+          1.898
+        ],
+        "materials": [
+          "material_0"
+        ]
+      },
+      {
+        "name": "Object_6",
+        "parent": "mesh_0_0",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.596,
+          0.376,
+          1.894
+        ],
+        "materials": [
+          "material_0"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "construction_worker_in_orange_safety_vest.glb",
+    "bytes": 27395720,
+    "bounds": {
+      "low": [
+        -0.31040799617767334,
+        -0.21447624266147614,
+        -0.9503483772277832
+      ],
+      "high": [
+        0.308318167924881,
+        0.2154330611228943,
+        0.9486013054847717
+      ],
+      "dimensions": [
+        0.6187261641025543,
+        0.4299093037843704,
+        1.898949682712555
+      ]
+    },
+    "object_count": 8,
+    "mesh_count": 3,
+    "children": [
+      {
+        "name": "Object_5",
+        "parent": "mesh_0_0",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.618,
+          0.325,
+          1.899
+        ],
+        "materials": [
+          "material_0.001"
+        ]
+      },
+      {
+        "name": "Object_6",
+        "parent": "mesh_0_0",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.612,
+          0.341,
+          1.899
+        ],
+        "materials": [
+          "material_0.001"
+        ]
+      },
+      {
+        "name": "Object_7",
+        "parent": "mesh_0_0",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.61,
+          0.189,
+          1.892
+        ],
+        "materials": [
+          "material_0.001"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "dji_m350_with_zenmuse_l2_lidar_scanner.glb",
+    "bytes": 33102220,
+    "bounds": {
+      "low": [
+        -1.244969129562378,
+        -1.4632718563079834,
+        -1.5683916807174683
+      ],
+      "high": [
+        1.1201889514923096,
+        1.5076533555984497,
+        0.968315064907074
+      ],
+      "dimensions": [
+        2.3651580810546875,
+        2.970925211906433,
+        2.5367067456245422
+      ]
+    },
+    "object_count": 13,
+    "mesh_count": 9,
+    "children": [
+      {
+        "name": "Model_material0_0",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          2.325,
+          2.934,
+          2.509
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.001",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          2.197,
+          2.912,
+          2.386
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.002",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          0.801,
+          1.146,
+          1.107
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.003",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          1.77,
+          1.692,
+          1.407
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.004",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          1.994,
+          1.17,
+          0.982
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.005",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          1.515,
+          1.805,
+          1.426
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.006",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          2.196,
+          2.001,
+          1.639
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.007",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          2.258,
+          2.393,
+          2.104
+        ],
+        "materials": [
+          "material0"
+        ]
+      },
+      {
+        "name": "Model_material0_0.008",
+        "parent": "Model",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          1.366,
+          1.49,
+          1.368
+        ],
+        "materials": [
+          "material0"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "full_photoscanned_rock_01.glb",
+    "bytes": 1401764,
+    "bounds": {
+      "low": [
+        -9.241580963134766,
+        -13.10436725616455,
+        -0.13010890781879425
+      ],
+      "high": [
+        7.283352851867676,
+        13.673357009887695,
+        11.569337844848633
+      ],
+      "dimensions": [
+        16.52493381500244,
+        26.777724266052246,
+        11.699446752667427
+      ]
+    },
+    "object_count": 5,
+    "mesh_count": 1,
+    "children": [
+      {
+        "name": "Rock_005_Rock_005_u1_v1_0",
+        "parent": "Rock_005",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          16.525,
+          26.778,
+          11.699
+        ],
+        "materials": [
+          "Rock_005_u1_v1"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "moss_rock_07_rock_pack_vol.1.glb",
+    "bytes": 2598484,
+    "bounds": {
+      "low": [
+        -1.3987481594085693,
+        -1.9647417068481445,
+        -0.06050087884068489
+      ],
+      "high": [
+        0.7272340059280396,
+        0.7925617694854736,
+        1.2013522386550903
+      ],
+      "dimensions": [
+        2.125982165336609,
+        2.757303476333618,
+        1.2618531174957752
+      ]
+    },
+    "object_count": 4,
+    "mesh_count": 1,
+    "children": [
+      {
+        "name": "moss_rock_07-material",
+        "parent": "moss",
+        "location": [
+          -0.198,
+          -0.688,
+          0.468
+        ],
+        "dimensions": [
+          2.126,
+          2.757,
+          1.262
+        ],
+        "materials": [
+          "moss"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "quadcopter_dji_matrice_300_rtk.glb",
+    "bytes": 41862784,
+    "bounds": {
+      "low": [
+        -5.126540660858154,
+        -5.9048614501953125,
+        0.0
+      ],
+      "high": [
+        5.185753345489502,
+        5.131229877471924,
+        8.980090141296387
+      ],
+      "dimensions": [
+        10.312294006347656,
+        11.036091327667236,
+        8.980090141296387
+      ]
+    },
+    "object_count": 51,
+    "mesh_count": 46,
+    "children": [
+      {
+        "name": "polySurface4181_lambert32_0",
+        "parent": "polySurface4181",
+        "location": [
+          0.0,
+          0.0,
+          -0.161
+        ],
+        "dimensions": [
+          8.913,
+          6.43,
+          4.098
+        ],
+        "materials": [
+          "lambert32"
+        ]
+      },
+      {
+        "name": "polySurface4181_lambert33_0",
+        "parent": "polySurface4181",
+        "location": [
+          0.0,
+          0.0,
+          -0.161
+        ],
+        "dimensions": [
+          9.086,
+          6.327,
+          3.869
+        ],
+        "materials": [
+          "lambert33"
+        ]
+      },
+      {
+        "name": "polySurface4181_lambert34_0",
+        "parent": "polySurface4181",
+        "location": [
+          0.0,
+          0.0,
+          -0.161
+        ],
+        "dimensions": [
+          9.367,
+          5.697,
+          2.929
+        ],
+        "materials": [
+          "lambert34"
+        ]
+      },
+      {
+        "name": "polySurface4181_lambert35_0",
+        "parent": "polySurface4181",
+        "location": [
+          0.0,
+          0.0,
+          -0.161
+        ],
+        "dimensions": [
+          8.639,
+          5.188,
+          2.622
+        ],
+        "materials": [
+          "lambert35"
+        ]
+      },
+      {
+        "name": "polySurface4387_Copper_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.216,
+          6.909,
+          0.219
+        ],
+        "materials": [
+          "Copper"
+        ]
+      },
+      {
+        "name": "polySurface4387_Copper_0.001",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.158,
+          6.989,
+          0.219
+        ],
+        "materials": [
+          "Copper"
+        ]
+      },
+      {
+        "name": "polySurface4387_Copper_0.002",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.405,
+          0.648,
+          0.219
+        ],
+        "materials": [
+          "Copper"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_2_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.218,
+          0.954,
+          2.146
+        ],
+        "materials": [
+          "Glass_2"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_Camera_1_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.29,
+          0.338,
+          0.432
+        ],
+        "materials": [
+          "Glass_Camera_1"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_Camera_2_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.329,
+          0.384,
+          0.491
+        ],
+        "materials": [
+          "Glass_Camera_2"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_Camera_3_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.362,
+          0.421,
+          0.539
+        ],
+        "materials": [
+          "Glass_Camera_3"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_camera_4_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.126,
+          0.147,
+          0.188
+        ],
+        "materials": [
+          "Glass_camera_4"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_camera_5_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.045,
+          0.052,
+          0.067
+        ],
+        "materials": [
+          "Glass_camera_5"
+        ]
+      },
+      {
+        "name": "polySurface4387_Glass_sensor_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.575,
+          3.557,
+          3.267
+        ],
+        "materials": [
+          "Glass_sensor"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert11_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.822,
+          1.18,
+          1.952
+        ],
+        "materials": [
+          "lambert11"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert12_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.949,
+          0.9,
+          3.684
+        ],
+        "materials": [
+          "lambert12"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert18_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.302,
+          7.107,
+          3.984
+        ],
+        "materials": [
+          "lambert18"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.015,
+          6.849,
+          3.842
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.001",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.588,
+          7.029,
+          0.083
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.002",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.181,
+          0.693,
+          0.462
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.003",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.348,
+          0.691,
+          0.382
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.004",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.029,
+          0.693,
+          0.439
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.005",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.586,
+          6.681,
+          0.002
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.006",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.721,
+          0.695,
+          0.439
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.007",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.245,
+          5.265,
+          3.661
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.008",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.29,
+          7.017,
+          3.705
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.009",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.232,
+          2.321,
+          2.094
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert19_0.010",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          3.599,
+          2.7,
+          1.991
+        ],
+        "materials": [
+          "lambert19"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert1_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.066,
+          3.034,
+          3.43
+        ],
+        "materials": [
+          "lambert1"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert20_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          10.312,
+          11.036,
+          1.112
+        ],
+        "materials": [
+          "lambert20"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert21_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.384,
+          1.426,
+          0.138
+        ],
+        "materials": [
+          "lambert21"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert23_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.653,
+          1.977,
+          1.205
+        ],
+        "materials": [
+          "lambert23"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert24_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.653,
+          1.79,
+          1.007
+        ],
+        "materials": [
+          "lambert24"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert25_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          3.763,
+          3.822,
+          4.113
+        ],
+        "materials": [
+          "lambert25"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert26_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.092,
+          0.047,
+          0.32
+        ],
+        "materials": [
+          "lambert26"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert27_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.755,
+          6.59,
+          3.202
+        ],
+        "materials": [
+          "lambert27"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert28_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.285,
+          0.141,
+          0.393
+        ],
+        "materials": [
+          "lambert28"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert29_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.458,
+          3.789,
+          1.877
+        ],
+        "materials": [
+          "lambert29"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert30_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.44,
+          0.512,
+          0.326
+        ],
+        "materials": [
+          "lambert30"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert31_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.408,
+          0.416,
+          0.158
+        ],
+        "materials": [
+          "lambert31"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert3_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          8.251,
+          6.972,
+          3.865
+        ],
+        "materials": [
+          "lambert3"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert4_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          2.299,
+          2.946,
+          0.406
+        ],
+        "materials": [
+          "lambert4"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert5_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          7.634,
+          6.405,
+          1.855
+        ],
+        "materials": [
+          "lambert5"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert7_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.572,
+          3.571,
+          3.287
+        ],
+        "materials": [
+          "lambert7"
+        ]
+      },
+      {
+        "name": "polySurface4387_lambert8_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          1.601,
+          3.614,
+          3.341
+        ],
+        "materials": [
+          "lambert8"
+        ]
+      },
+      {
+        "name": "polySurface4387_Yellow_lamp_0",
+        "parent": "polySurface4387",
+        "location": [
+          0.03,
+          -0.527,
+          0.0
+        ],
+        "dimensions": [
+          0.128,
+          0.865,
+          2.053
+        ],
+        "materials": [
+          "Yellow_lamp"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "realistic_trees_collection.glb",
+    "bytes": 42333844,
+    "bounds": {
+      "low": [
+        -245.0609130859375,
+        -58.60699462890625,
+        -1.4947093725204468
+      ],
+      "high": [
+        227.61636352539062,
+        53.83562469482422,
+        108.86211395263672
+      ],
+      "dimensions": [
+        472.6772766113281,
+        112.44261932373047,
+        110.35682332515717
+      ]
+    },
+    "object_count": 30,
+    "mesh_count": 15,
+    "children": [
+      {
+        "name": "Tree EZTree0.Large_branches_0",
+        "parent": "Tree EZTree0.Large",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          66.511,
+          76.852,
+          90.458
+        ],
+        "materials": [
+          "branches"
+        ]
+      },
+      {
+        "name": "Tree EZTree0.Large_leaves_0",
+        "parent": "Tree EZTree0.Large",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          98.261,
+          102.001,
+          93.396
+        ],
+        "materials": [
+          "leaves"
+        ]
+      },
+      {
+        "name": "Tree EZTree0.Medium010_branches.010_0",
+        "parent": "Tree EZTree0.Medium010",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          46.231,
+          49.908,
+          62.735
+        ],
+        "materials": [
+          "branches.010"
+        ]
+      },
+      {
+        "name": "Tree EZTree0.Medium010_leaves.010_0",
+        "parent": "Tree EZTree0.Medium010",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          56.932,
+          59.918,
+          62.167
+        ],
+        "materials": [
+          "leaves.010"
+        ]
+      },
+      {
+        "name": "Tree EZTree0.Medium011_branches.011_0",
+        "parent": "Tree EZTree0.Medium011",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          33.811,
+          34.642,
+          45.361
+        ],
+        "materials": [
+          "branches.011"
+        ]
+      },
+      {
+        "name": "Tree EZTree0.Medium011_leaves.011_0",
+        "parent": "Tree EZTree0.Medium011",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          42.254,
+          44.208,
+          42.181
+        ],
+        "materials": [
+          "leaves.011"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Bush006_branches.006_0",
+        "parent": "Tree EZTree1.Bush006",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          25.231,
+          25.311,
+          18.467
+        ],
+        "materials": [
+          "material_0.002"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Bush006_leaves.006_0",
+        "parent": "Tree EZTree1.Bush006",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          33.173,
+          32.162,
+          21.981
+        ],
+        "materials": [
+          "leaves.006"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Large001_branches.001_0",
+        "parent": "Tree EZTree1.Large001",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          57.33,
+          57.483,
+          78.163
+        ],
+        "materials": [
+          "branches.001"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Large001_leaves.001_0",
+        "parent": "Tree EZTree1.Large001",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          69.622,
+          59.704,
+          77.462
+        ],
+        "materials": [
+          "leaves.001"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Large001_leaves.001_0.001",
+        "parent": "Tree EZTree1.Large001",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          66.764,
+          54.147,
+          49.157
+        ],
+        "materials": [
+          "leaves.001"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Large009_branches.009_0",
+        "parent": "Tree EZTree1.Large009",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          87.033,
+          90.276,
+          99.848
+        ],
+        "materials": [
+          "branches.009"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Large009_leaves.009_0",
+        "parent": "Tree EZTree1.Large009",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          107.745,
+          112.443,
+          106.024
+        ],
+        "materials": [
+          "leaves.009"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Medium002_branches.002_0",
+        "parent": "Tree EZTree1.Medium002",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          37.493,
+          33.655,
+          47.063
+        ],
+        "materials": [
+          "branches.002"
+        ]
+      },
+      {
+        "name": "Tree EZTree1.Medium002_leaves.002_0",
+        "parent": "Tree EZTree1.Medium002",
+        "location": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "dimensions": [
+          43.64,
+          39.276,
+          37.057
+        ],
+        "materials": [
+          "leaves.002"
+        ]
+      }
+    ]
+  }
+]

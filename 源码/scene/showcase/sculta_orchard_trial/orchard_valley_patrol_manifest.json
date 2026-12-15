@@ -1,0 +1,195 @@
+{
+  "area_mu": 30,
+  "area_note": "红圈谷地内约30亩候选经营尺度；实际覆盖由绿色植被、坡度和站点净空决定，非实测精确边界",
+  "tree_count": 1042,
+  "tree_count_note": "泊松盘自然填充后为1042株；没有为凑足1200株扩散到灰色岩壁或取消净空",
+  "tree_id_unique": true,
+  "layout": "Bridson泊松盘采样+绿色植被/坡度/站点净空/噪声林窗过滤；5套共享芒果变体、随机朝向和冠幅",
+  "poisson": {
+    "algorithm": "Bridson fast Poisson-disc sampling",
+    "min_distance_m": 3.5,
+    "candidate_attempts_per_active_point": 36,
+    "slope_normal_z_min": 0.86,
+    "vegetation": "主Base Color贴图逐面绿色判断；不是遥感植被指数或真实土地利用分类",
+    "seed": 20261214
+  },
+  "tree_height_m": [
+    2.8814,
+    4.3999
+  ],
+  "height_basis": "PROJECT_MEMORY成年芒果树范围2.5~4.5m；不是此前1.16~1.55m幼苗试验值",
+  "mountain_dimensions_m": [
+    20000.0,
+    20000.0,
+    3481.392
+  ],
+  "mountain_note": "程序化山体，不是攀西真实DEM；放大后不应视为真实海拔/坡度",
+  "worker_height_m": 1.78,
+  "patrol_sites": [
+    {
+      "site_id": "SITE_01",
+      "drone_id": "UAV_001",
+      "x": 0.0,
+      "y": 0.0,
+      "terrain_z": -0.00049,
+      "root_object": "SITE_01",
+      "pad_object": "PAD_01_VISUAL",
+      "drone_object": "UAV_001_VISUAL",
+      "drone_relative_xyz": [
+        1e-05,
+        -0.01817,
+        0.08382
+      ],
+      "yaw_deg": 0.0,
+      "drone_world_xyz": [
+        1e-05,
+        -0.01817,
+        0.08333
+      ],
+      "pad_world_xyz": [
+        0.0,
+        0.0,
+        0.008
+      ]
+    },
+    {
+      "site_id": "SITE_02",
+      "drone_id": "UAV_002",
+      "x": -88.0,
+      "y": 0.0,
+      "terrain_z": 5.51221,
+      "root_object": "SITE_02",
+      "pad_object": "PAD_02_VISUAL",
+      "drone_object": "UAV_002_VISUAL",
+      "drone_relative_xyz": [
+        0.0,
+        -0.01817,
+        0.08382
+      ],
+      "yaw_deg": 0.0,
+      "drone_world_xyz": [
+        -88.0,
+        -0.01817,
+        5.59603
+      ],
+      "pad_world_xyz": [
+        -88.0,
+        0.0,
+        5.5207
+      ]
+    },
+    {
+      "site_id": "SITE_03",
+      "drone_id": "UAV_003",
+      "x": 88.0,
+      "y": 0.0,
+      "terrain_z": -0.04053,
+      "root_object": "SITE_03",
+      "pad_object": "PAD_03_VISUAL",
+      "drone_object": "UAV_003_VISUAL",
+      "drone_relative_xyz": [
+        0.0,
+        -0.01817,
+        0.08382
+      ],
+      "yaw_deg": 0.0,
+      "drone_world_xyz": [
+        88.0,
+        -0.01817,
+        0.04329
+      ],
+      "pad_world_xyz": [
+        88.0,
+        0.0,
+        -0.03204
+      ]
+    },
+    {
+      "site_id": "SITE_04",
+      "drone_id": "UAV_004",
+      "x": 0.0,
+      "y": -54.0,
+      "terrain_z": 3.17725,
+      "root_object": "SITE_04",
+      "pad_object": "PAD_04_VISUAL",
+      "drone_object": "UAV_004_VISUAL",
+      "drone_relative_xyz": [
+        1e-05,
+        -0.01817,
+        0.08382
+      ],
+      "yaw_deg": 0.0,
+      "drone_world_xyz": [
+        1e-05,
+        -54.01817,
+        3.26107
+      ],
+      "pad_world_xyz": [
+        0.0,
+        -54.0,
+        3.18573
+      ]
+    },
+    {
+      "site_id": "SITE_05",
+      "drone_id": "UAV_005",
+      "x": 0.0,
+      "y": 54.0,
+      "terrain_z": -3.29102,
+      "root_object": "SITE_05",
+      "pad_object": "PAD_05_VISUAL",
+      "drone_object": "UAV_005_VISUAL",
+      "drone_relative_xyz": [
+        1e-05,
+        -0.01817,
+        0.08382
+      ],
+      "yaw_deg": 0.0,
+      "drone_world_xyz": [
+        1e-05,
+        53.98183,
+        -3.2072
+      ],
+      "pad_world_xyz": [
+        0.0,
+        54.0,
+        -3.28253
+      ]
+    }
+  ],
+  "drone_count": 5,
+  "pad_count": 5,
+  "pad_diameter_m": 1.0,
+  "inspection": {
+    "route_pattern": "沿主传播方向蛇形、每8m地形采样；项目口径为沿等高线蛇形，当前为主轴近似",
+    "lane_spacing_m": 12.0,
+    "flight_height_agl_m": 7.5,
+    "route_file": "inspection_routes.json",
+    "sites_csv": "patrol_sites.csv",
+    "trees_csv": "orchard_trees.csv",
+    "route_status": "视觉覆盖预览，未做PX4验证或真实覆盖评估"
+  },
+  "gazebo_export": {
+    "ready": false,
+    "reason": "静态视觉网格，无飞控插件、旋翼关节、碰撞模型或GZ/PX4接口",
+    "coordinate_note": "Blender Z-up米制局部坐标；SITE_01为XY原点；未做WGS84/UTM或ENU转换",
+    "next_steps": [
+      "绑定可飞PX4机型",
+      "添加简化碰撞",
+      "Z-up转ENU",
+      "校准站点与起飞航点并验证任务"
+    ]
+  },
+  "grounding": "每株根部位于地形射线高度+0.008m；生成时误差为0",
+  "viewport": {
+    "clip_start": 0.02,
+    "clip_end_m": 100000,
+    "default_camera": "00_ORCHARD_VALLEY",
+    "close_camera": "01_ORCHARD_CLOSE",
+    "mountain_camera": "02_MOUNTAIN_OVERVIEW",
+    "orchard_top_camera": "03_ORCHARD_TOP",
+    "mountain_top_camera": "04_MOUNTAIN_TOP"
+  },
+  "textures": "全部打包",
+  "visual_only": "合成山地示意果园；不代表真实果园、真实DEM或已验证的Gazebo/PX4/ROS仿真场景"
+}

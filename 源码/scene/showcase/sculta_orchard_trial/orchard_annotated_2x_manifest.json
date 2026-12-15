@@ -1,0 +1,79 @@
+{
+  "scene": "orchard_annotated_2x.blend",
+  "source_boundary": "最初注记层全部732点，精确蒙版planting_region_mask_exact.png；未使用147点抽样轮廓",
+  "tree_count": 4921,
+  "previous_tree_count": 9705,
+  "density_ratio": 0.5071,
+  "tree_scale_multiplier": 2.0,
+  "tree_height_m": [
+    5.7602,
+    8.7999
+  ],
+  "spacing_min_target_m": 8.5,
+  "nearest_neighbor_min_measured_m": 8.5011,
+  "roads": "复用上一版1条主路+3条横向路；宽度5m；未改变道路形状",
+  "sites": [
+    {
+      "site_id": "SITE_01",
+      "drone_id": "UAV_001",
+      "x": -656.31884765625,
+      "y": 664.61865234375,
+      "terrain_z": 57.73193359375,
+      "root_object": "SITE_01",
+      "pad_object": "PAD_01_VISUAL",
+      "drone_object": "UAV_001_VISUAL"
+    },
+    {
+      "site_id": "SITE_02",
+      "drone_id": "UAV_002",
+      "x": -161.98768615722656,
+      "y": 164.0361785888672,
+      "terrain_z": 2.466796875,
+      "root_object": "SITE_02",
+      "pad_object": "PAD_02_VISUAL",
+      "drone_object": "UAV_002_VISUAL"
+    },
+    {
+      "site_id": "SITE_03",
+      "drone_id": "UAV_003",
+      "x": 14.960386276245117,
+      "y": -15.149575233459473,
+      "terrain_z": 0.3212890625,
+      "root_object": "SITE_03",
+      "pad_object": "PAD_03_VISUAL",
+      "drone_object": "UAV_003_VISUAL"
+    },
+    {
+      "site_id": "SITE_04",
+      "drone_id": "UAV_004",
+      "x": 191.90846252441406,
+      "y": -194.3353271484375,
+      "terrain_z": 15.9208984375,
+      "root_object": "SITE_04",
+      "pad_object": "PAD_04_VISUAL",
+      "drone_object": "UAV_004_VISUAL"
+    },
+    {
+      "site_id": "SITE_05",
+      "drone_id": "UAV_005",
+      "x": 368.8565368652344,
+      "y": -373.5210876464844,
+      "terrain_z": 52.232421875,
+      "root_object": "SITE_05",
+      "pad_object": "PAD_05_VISUAL",
+      "drone_object": "UAV_005_VISUAL"
+    }
+  ],
+  "flight_height_agl_m": 12.5,
+  "default_camera": "00_ORCHARD_BLOCKS",
+  "textures": "全部打包",
+  "gazebo_ready": false,
+  "visual_only": "树高按用户要求加倍，超出此前项目成年树参数；不代表真实树高或实测地块",
+  "boundary_audit": {
+    "root_positions_inside": 4921,
+    "root_positions_outside": 0,
+    "method": "all 732 original annotation points, exact screen mask; root projection at terrain z+1.5m",
+    "crown_note": "校验对象为树根位置；边界和道路边缘的放大树冠可能自然外伸，如需整冠不越界应另加冠幅缓冲"
+  },
+  "road_note": "道路中心线与上一版相同；树干退出路面和1m路肩，放大树冠可能越过道路边缘"
+}

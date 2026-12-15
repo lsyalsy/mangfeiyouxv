@@ -1,0 +1,9 @@
+$ D:\SoftWare\Anaconda\anaconda\envs\trae_env\python.exe -m unittest tests.test_events.EventReproducibilityTests.test_new_manifest_config_records_tree_count -v
+ cwd=D:\ExperimentTRAE\芒飞有序\源码
+
+test_new_manifest_config_records_tree_count (tests.test_events.EventReproducibilityTests.test_new_manifest_config_records_tree_count) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.006s
+
+OK

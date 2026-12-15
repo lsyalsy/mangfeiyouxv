@@ -1,0 +1,18 @@
+{
+  "command": [
+    "D:\\SoftWare\\Anaconda\\anaconda\\envs\\trae_env\\python.exe",
+    "-m",
+    "unittest",
+    "tests.test_mysql_platform",
+    "-v"
+  ],
+  "cwd": "D:\\ExperimentTRAE\\芒飞有序\\源码",
+  "exit_code": 0,
+  "passed": true,
+  "duration_s": 11.375,
+  "summary": "Ran 8 tests in 10.887s; OK",
+  "log": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\mysql_integration_unittest.log",
+  "status": "PASS",
+  "executed": true,
+  "report": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\mysql_integration_status.json"
+}

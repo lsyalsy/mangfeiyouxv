@@ -1,0 +1,86 @@
+# 性能基线场景矩阵（由 gen_scenarios.py 生成，勿手改结构）
+# 生成时间：2026-12-04T23:48:12
+# 判定：每个 tier 达到 target_rtf 即为通过；S2 不达标则启用 30~50 亩降级预案
+schema_version: '1.0'
+seed: 20261204
+target_rtf: 0.9
+duration_s: 300
+warmup_s: 20
+tiers:
+  - id: S0
+    name: "空地形"
+    purpose: "纯物理+渲染下限，测最高 RTF"
+    trees: 0
+    camera: false
+    wind: false
+    deposition: false
+    events: false
+    rerun: false
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9
+
+  - id: S1
+    name: "1000 株"
+    purpose: "分块合并在小规模下的开销"
+    trees: 1000
+    camera: false
+    wind: false
+    deposition: false
+    events: false
+    rerun: false
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9
+
+  - id: S2
+    name: "4000 株"
+    purpose: "目标规模，决定是否需要降级到 30~50 亩"
+    trees: 4000
+    camera: false
+    wind: false
+    deposition: false
+    events: false
+    rerun: false
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9
+
+  - id: S3
+    name: "+ 相机 720p@10fps"
+    purpose: "相机是最大单项开销，验证限帧收益"
+    trees: 4000
+    camera: true
+    wind: false
+    deposition: false
+    events: false
+    rerun: false
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9
+
+  - id: S4
+    name: "+ 风场 + 沉积"
+    purpose: "物理插件叠加后的余量"
+    trees: 4000
+    camera: true
+    wind: true
+    deposition: true
+    events: false
+    rerun: false
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9
+
+  - id: S5
+    name: "+ 事件注入 + Rerun"
+    purpose: "全链路满配，确认仍满足 RTF ≥0.9"
+    trees: 4000
+    camera: true
+    wind: true
+    deposition: true
+    events: true
+    rerun: true
+    duration_s: 300
+    warmup_s: 20
+    target_rtf: 0.9

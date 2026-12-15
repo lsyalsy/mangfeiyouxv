@@ -1,0 +1,333 @@
+{
+  "schema_version": "midterm-offline-status-v1",
+  "generated_at": "2026-12-11T04:13:56+00:00",
+  "project": "芒飞有序",
+  "scope": "申报书 2026.11—2027.04 中期前软件准备；不含 2027.05 后航路网/调度算法验收",
+  "partial": false,
+  "environment": {
+    "python": "3.12.3",
+    "executable": "/usr/bin/python3",
+    "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "cwd": "/mnt/d/ExperimentTRAE/芒飞有序/源码"
+  },
+  "overall_offline": "PASS",
+  "unit_tests": {
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-t",
+      ".",
+      "-v"
+    ],
+    "cwd": "/mnt/d/ExperimentTRAE/芒飞有序/源码",
+    "exit_code": 0,
+    "passed": true,
+    "duration_s": 10.334,
+    "summary": "Ran 155 tests in 9.340s",
+    "log": "/mnt/d/ExperimentTRAE/芒飞有序/源码/results/offline_unittest.log"
+  },
+  "smoke_tests": [],
+  "runtime_evidence": {
+    "stage1": {
+      "status": "PASS",
+      "pass": 15,
+      "fail": 0,
+      "warn": 0,
+      "log": "results/wsl_stage1_verify.log"
+    },
+    "dem": {
+      "status": "PUBLIC_DEM_PIPELINE_PASS_SITE_BLOCKED",
+      "summary": "results/dem_candidate_26p5_101p7/mango_terrain_meta.json",
+      "structure_check": "results/dem_candidate_26p5_101p7/check.json",
+      "structure_pass": true,
+      "site_unconfirmed": true
+    },
+    "multi": {
+      "status": "PASS_ISOLATION_ONLY",
+      "summary": "results/multi_sitl/check_3_20261211_112020/isolation_summary.json",
+      "instances": 3,
+      "flight": "NOT_VERIFIED",
+      "coordination": "NOT_VERIFIED"
+    },
+    "flight": {
+      "status": "PASS_SITL",
+      "summary": "results/sitl_runs/flight_square_20261211_042211/flight_summary.json",
+      "run_directory": "flight_square_20261211_042211",
+      "ulog_bytes": 10911374,
+      "controller_complete_log": true,
+      "evidence_scope": "REAL_PX4_SITL_GAZEBO; NOT_HITL; NOT_REAL_AIRCRAFT; NOT_ORCHARD_ROUTE",
+      "result": "PASS_SITL_SQUARE_TAKEOFF_WAYPOINTS_RTL_LANDED_DISARMED_CONTROLLER_COMPLETE"
+    },
+    "air_restart": {
+      "status": "PASS_SITL",
+      "summary": "results/sitl_runs/air_restart_20261211_043807/test_result.json",
+      "run_directory": "air_restart_20261211_043807"
+    },
+    "injector": {
+      "status": "PASS_ROS2",
+      "summary": "results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json",
+      "time_pass": true,
+      "pose_pass": true
+    },
+    "benchmark": {
+      "S0": {
+        "status": "PASS",
+        "valid": true,
+        "rtf_mean": 1.0,
+        "rtf_p10": 0.9998,
+        "duration_s": 300.0,
+        "elapsed_s": 300.0,
+        "measured_samples": 280,
+        "summary": "results/sitl_benchmark/S0_20261211_050529_summary.json",
+        "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+        "arm_requests_sent_by_driver": false,
+        "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+      },
+      "S1": {
+        "status": "PASS",
+        "valid": true,
+        "rtf_mean": 1.0,
+        "rtf_p10": 0.9998,
+        "duration_s": 300.0,
+        "elapsed_s": 300.0,
+        "measured_samples": 280,
+        "summary": "results/sitl_benchmark/S1_20261211_051243_summary.json",
+        "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+        "arm_requests_sent_by_driver": false,
+        "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+      },
+      "S2": {
+        "status": "PASS",
+        "valid": true,
+        "rtf_mean": 1.0,
+        "rtf_p10": 0.9997,
+        "duration_s": 300.0,
+        "elapsed_s": 300.0,
+        "measured_samples": 280,
+        "summary": "results/sitl_benchmark/S2_20261211_051806_summary.json",
+        "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+        "arm_requests_sent_by_driver": false,
+        "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+      }
+    },
+    "scope": "仅读取现有结果，不代表本次离线命令重新执行了 SITL"
+  },
+  "acceptance_evidence": [
+    {
+      "ac": "AC-1",
+      "status": "OFFLINE_PASS_IF_SUITE_PASS",
+      "evidence": [
+        "tests/test_events.py",
+        "events/out/manifest_v1.json"
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "status": "PUBLIC_DEM_PIPELINE_PASS_REAL_SITE_BLOCKED",
+      "evidence": [
+        "tests/test_scene.py",
+        "tests/test_dem.py",
+        "results/dem_candidate_26p5_101p7/mango_terrain_meta.json",
+        "results/dem_candidate_26p5_101p7/check.json"
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "status": "TARGET_ENV_PASS",
+      "evidence": [
+        "tests/test_scene.py",
+        "tests/test_dem.py",
+        "scene/terrain_grid.py",
+        "results/wsl_stage1_verify.log"
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "status": "SITL_SINGLE_FLIGHT_AND_MULTI_ISOLATION_PASS_HITL_BLOCKED",
+      "evidence": [
+        "tests/test_pointcloud.py",
+        "results/pointcloud_synthetic.json",
+        "results/sitl_runs/flight_square_20261211_042211/flight_summary.json",
+        "results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json",
+        "results/multi_sitl/check_3_20261211_112020/isolation_summary.json"
+      ]
+    },
+    {
+      "ac": "AC-5",
+      "status": "S0_S2_STATIC_RTF_MEASURED",
+      "evidence": [
+        "tests/test_perception.py",
+        "results/gallery_gap.json",
+        "results/sitl_benchmark/"
+      ]
+    },
+    {
+      "ac": "AC-6",
+      "status": "OFFLINE_LOGIC_PASS_RUNTIME_EVIDENCE_LINKED",
+      "evidence": [
+        "tests/test_ros2_logic.py",
+        "ros2_ws/src/mango_bridge/"
+      ]
+    },
+    {
+      "ac": "AC-7",
+      "status": "THIS_REPORT",
+      "evidence": [
+        "results/midterm_offline_status.json",
+        "results/offline_unittest.log"
+      ]
+    }
+  ],
+  "external_blockers": [
+    {
+      "id": "EXT-DEM",
+      "status": "PUBLIC_DEM_PIPELINE_PASS_SITE_BLOCKED",
+      "item": "真实样地 DEM、UTM 范围、原点与南北朝向",
+      "reason": "公开 GLO-30 候选 DEM 的元数据与结构检查证据一致；但真实合作果园的权威边界、原点、行向、南北朝向和实测地面仍未确认。Gazebo 实际加载另见 wsl_gazebo_run_status.json 与各级 SITL 日志，本项不把结构检查写成视觉朝向或真实地面精度验收。",
+      "unblock": "下载 ALOS PALSAR 12.5 m 或 GLO-30/SRTM，提供 UTM bounds，在 Ubuntu 运行 dem/build_terrain.py 并加载 Gazebo 核对朝向。",
+      "milestone": "2026.12—2027.01",
+      "evidence": "results/dem_candidate_26p5_101p7/mango_terrain_meta.json",
+      "structure_check": "results/dem_candidate_26p5_101p7/check.json"
+    },
+    {
+      "id": "EXT-SCENE-ASSETS",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实实拍树皮/树冠贴图、台地阶坎与障碍物位置",
+      "reason": "当前 GLB 为参数化低模几何，不含真实实拍材质，也不是逐棵复刻。",
+      "unblock": "取得授权后采集/整理贴图，用影像判读电杆、拉线、索道、水管；在 Gazebo 检查视觉、碰撞和冷启动。",
+      "milestone": "2027.01—2027.03"
+    },
+    {
+      "id": "EXT-POINTCLOUD",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实点云、单木真值与分割/冠层精度",
+      "reason": "只有合成林分回归；真实 F1、树高误差、冠幅/体积误差尚未评测。",
+      "unblock": "提供带坐标单位和地面基准的 LAS/LAZ/XYZ/PLY，以及每株位置、树高、冠幅实测真值；运行 pointcloud.cli real --truth。",
+      "milestone": "2027.02"
+    },
+    {
+      "id": "EXT-GALLERY",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "五类实拍图库、OOD 集、双标注与园主书面授权",
+      "reason": "未提供真实图片和授权；空库报告显示各类缺口，不能训练或报告识别精度。",
+      "unblock": "按 PEST≥500、DISEASE≥500、GROWTH≥300、FOREIGN≥200、FIRE≥100、OOD≥300 图片下限采集并标注，放入 train/val/test 后运行 gallery_audit。",
+      "milestone": "2027.02—2027.04"
+    },
+    {
+      "id": "EXT-DETECTION",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实检测/OOD 模型与 Precision/Recall/FPR/AUROC",
+      "reason": "当前只有指标计算工具和手算/随机向量测试，没有训练好的模型或独立预测集。",
+      "unblock": "完成训练、INT8 量化与独立实拍集预测，导出 y_true,y_score,ood_true,ood_score CSV 后运行 evaluate_predictions。",
+      "milestone": "2027.03—2027.04"
+    },
+    {
+      "id": "EXT-ROS-BUILD",
+      "status": "PASS_SITL",
+      "item": "ROS 2 Jazzy colcon、px4_msgs/QoS、/clock、odom 与注入器 time/pose",
+      "reason": "构建、真实话题、ENU 位姿和 time/pose 注入已有本机实测证据；相机/图像桥不包含在本项结论。",
+      "unblock": "在 Ubuntu 24.04 安装锁定版本，匹配 px4_msgs，colcon build 两个包，按桥接 YAML 验证 /clock、里程计、图像和设定值。",
+      "milestone": "2027.03—2027.04",
+      "evidence": "results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json"
+    },
+    {
+      "id": "EXT-SITL",
+      "status": "PASS_SITL",
+      "item": "单机 PX4 SITL 起飞、四航点、悬停、主动 RTL、落地/disarm",
+      "reason": "完整飞行与空中控制器重启分支均有 ULog/ROS/状态机证据；不是 HITL、真机、果园航线或多机验证。",
+      "unblock": "从 auto_start=false 监听模式开始，依次单机悬停、正方形航点、超时/RTL、定位丢失；保存 bag 与日志。",
+      "milestone": "2027.03—2027.04",
+      "evidence": "results/sitl_runs/flight_square_20261211_042211/flight_summary.json",
+      "restart_evidence": "results/sitl_runs/air_restart_20261211_043807/test_result.json"
+    },
+    {
+      "id": "EXT-MULTI",
+      "status": "PASS_ISOLATION_ONLY",
+      "item": "双机/三机 SITL 命名空间、DDS 与 MAVLink 端口、只读桥接隔离",
+      "reason": "三机 /px4_0、/px4_1、/px4_2 的 odometry/status/global position 和 inspection/uav_pose 均有实测，sysid=1/2/3，端口 14580—14582、18570—18572 独立；未验证多机起飞、航线冲突消解、编队或协同任务。",
+      "unblock": "先双机同时起飞且话题不串，再三机；记录实例端口、ROS 命名空间和资源占用。本项不等于 5 月后的航路网冲突消解算法验收。",
+      "milestone": "2027.04",
+      "evidence": "results/multi_sitl/check_3_20261211_112020/isolation_summary.json"
+    },
+    {
+      "id": "EXT-HITL",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "Pixhawk/基础传感器 HITL 与资产登记",
+      "reason": "硬件未到货/未核验，固件和 SYS_HITL 未实际切换。",
+      "unblock": "2027.03 前到货并按学校资产规定登记；刷写与 SITL 一致固件，验证 SYS_HITL=1、传感器 MQTT 与时序日志。",
+      "milestone": "2027.03"
+    },
+    {
+      "id": "EXT-RTF",
+      "status": "MEASURED_S0_S2_STATIC",
+      "item": "S0—S2 无头静态 SITL RTF；S3—S5、飞行/相机/风场/事件负载仍待测",
+      "reason": "已有 S0/S1/S2 的 summary；有效等级：S0/S1/S2。属于无头 server、无相机/风场/事件的静态采集；驱动未发送 Arm 请求且未安排飞行，但未直接读取 arming 状态，不能写成已核实 disarmed；不能外推全任务或 GUI 性能。",
+      "unblock": "先跑 S0/S1/S2；S2 不达标则按预案缩至 30—50 亩并提前声明，S3 以后按需租 GPU。",
+      "milestone": "阶段一遗留/2027.03",
+      "results": {
+        "S0": {
+          "status": "PASS",
+          "valid": true,
+          "rtf_mean": 1.0,
+          "rtf_p10": 0.9998,
+          "duration_s": 300.0,
+          "elapsed_s": 300.0,
+          "measured_samples": 280,
+          "summary": "results/sitl_benchmark/S0_20261211_050529_summary.json",
+          "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+          "arm_requests_sent_by_driver": false,
+          "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+        },
+        "S1": {
+          "status": "PASS",
+          "valid": true,
+          "rtf_mean": 1.0,
+          "rtf_p10": 0.9998,
+          "duration_s": 300.0,
+          "elapsed_s": 300.0,
+          "measured_samples": 280,
+          "summary": "results/sitl_benchmark/S1_20261211_051243_summary.json",
+          "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+          "arm_requests_sent_by_driver": false,
+          "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+        },
+        "S2": {
+          "status": "PASS",
+          "valid": true,
+          "rtf_mean": 1.0,
+          "rtf_p10": 0.9997,
+          "duration_s": 300.0,
+          "elapsed_s": 300.0,
+          "measured_samples": 280,
+          "summary": "results/sitl_benchmark/S2_20261211_051806_summary.json",
+          "scope": "STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE",
+          "arm_requests_sent_by_driver": false,
+          "arming_state_evidence": "NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+        }
+      }
+    },
+    {
+      "id": "EXT-GEO-REG",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "局部 ENU、UTM、起飞点与事件坐标配准",
+      "reason": "局部 NED→ENU 已有单机 SITL 证据；真实样地 UTM、home、行向和事件 z/xy 配准仍未完成，旧事件占位原点不能直接与公开候选 DEM 混用，禁止直接用于作业航线。",
+      "unblock": "用真实 DEM 原点、home 点和一次已知位置飞行完成配准；在配准前不要直接用事件 x/y 触发真实航线。",
+      "milestone": "2027.03—2027.04"
+    }
+  ],
+  "external_blocker_count": 11,
+  "completion_rate": {
+    "value": null,
+    "reason": "计划完成率须由项目负责人按申报书实际进度和中期认定填写；本工具不自动估算。"
+  },
+  "integrity_rules": [
+    "OFFLINE_PASS 只表示软件离线测试通过，不代表真实数据或仿真飞行通过。",
+    "SYNTHETIC_TEST 不得写成真实 DEM、真实点云或实拍识别精度。",
+    "PENDING_UBUNTU 必须在 Ubuntu/Gazebo/PX4 实际执行后才能更新。",
+    "BLOCKED_EXTERNAL 在输入、硬件或授权到位并完成实测前不得解除。"
+  ]
+}

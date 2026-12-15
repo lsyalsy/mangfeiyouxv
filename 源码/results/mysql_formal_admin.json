@@ -1,0 +1,13 @@
+{
+  "state": "SUCCESS",
+  "user": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "is_active": 1
+  },
+  "active_admin_count": 1,
+  "database": "mango_orchard",
+  "host": "127.0.0.1",
+  "port": 3306
+}

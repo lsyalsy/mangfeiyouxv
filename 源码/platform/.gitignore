@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.mango-test-*
+mysql.env.local
+mysql.env.local.cmd
+*.local.ps1
+backups/
+../.tools/
+../.pydeps/
+__pycache__/
+*.pyc

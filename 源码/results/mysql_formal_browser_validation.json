@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-13",
+  "base_url": "http://127.0.0.1:8787",
+  "database": "mango_orchard",
+  "port": 3306,
+  "login": "用户在本机浏览器手动输入 admin 密码；自动化未接触或保存密码",
+  "result": "PASS",
+  "pages_checked": [
+    {"path": "/", "h1": "果园运行总览", "errors": []},
+    {"path": "/orchard", "h1": "数字果园", "errors": []},
+    {"path": "/events", "h1": "事件与处方", "errors": []},
+    {"path": "/devices", "h1": "设备管理", "errors": []},
+    {"path": "/integrations", "h1": "接入中心", "errors": []},
+    {"path": "/users", "h1": "用户与审计", "errors": []},
+    {"path": "/missions", "h1": "任务中心", "errors": []},
+    {"path": "/routes", "h1": "航路网与航线", "errors": []},
+    {"path": "/cockpit", "h1": "飞行驾驶舱", "errors": [], "expected_external_state": "控制网关未连接；历史缓存仅可查看"},
+    {"path": "/evidence", "h1": "证据与复现", "errors": []}
+  ],
+  "viewport_width_px": 599,
+  "horizontal_overflow": false,
+  "browser_console_error_lines": [],
+  "notes": [
+    "仅进行真实登录后的浏览/只读检查；未发送飞行命令、未删除业务数据、未重置密码。",
+    "事件页读取只读 v1 归档证据，平台复核记录保存在 MySQL；二者不混写。",
+    "迁移后重新打开 /orchard 与 /events，页面无错误；果园株级语义真实属性表与坐标配准仍未完成。",
+    "本报告不代表 1920/1440/390 px 全尺寸视觉回归，也不代表所有写操作已逐一测试。"
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "scene": "orchard_final_clean.blend",
+  "tree_count": 4921,
+  "tree_scale": 2.0,
+  "trees_moved_for_curved_roads": 82,
+  "road_conflicts_unresolved": 0,
+  "road_width_m": 5.0,
+  "terrain_crop_rect_xy_m": [
+    -1050.0,
+    950.0,
+    -800.0,
+    900.0
+  ],
+  "terrain_policy": "仅删除裁剪框外的源三角形；未减面、未重建法线",
+  "terrain_faces": 4284,
+  "mountain_textures": "使用中的4K山体贴图缩至2K并重新打包",
+  "black_model_fix": "删除旧LOD原型，统一树皮/叶/果视口颜色、背面和透明重叠设置；五变体独立光照渲染正常",
+  "sites": [
+    {
+      "site_id": "SITE_01",
+      "x": -656.31884765625,
+      "y": 664.61865234375,
+      "terrain_z": 57.73193359375
+    },
+    {
+      "site_id": "SITE_02",
+      "x": -161.98768615722656,
+      "y": 164.0361785888672,
+      "terrain_z": 2.466796875
+    },
+    {
+      "site_id": "SITE_03",
+      "x": 14.960386276245117,
+      "y": -15.149575233459473,
+      "terrain_z": 0.3212890625
+    },
+    {
+      "site_id": "SITE_04",
+      "x": 191.90846252441406,
+      "y": -194.3353271484375,
+      "terrain_z": 15.9208984375
+    },
+    {
+      "site_id": "SITE_05",
+      "x": 368.8565368652344,
+      "y": -373.5210876464844,
+      "terrain_z": 52.232421875
+    }
+  ],
+  "default_camera": "00_ORCHARD_BLOCKS",
+  "gazebo": "后续单独导出静态代理世界",
+  "additional_conflicts_resolved_in_gazebo_export": 21,
+  "total_trees_relocated_for_roads": 103,
+  "gazebo_validation": {
+    "status": "PASS_HEADLESS_STATIC_LOAD",
+    "version": "Gazebo Sim 8.16.0 / WSL2 Ubuntu 24.04",
+    "clock_topic": true,
+    "resource_errors": false,
+    "world": "gazebo_import/orchard_preview.sdf",
+    "note": "地形有碰撞；树木为低面视觉代理，树干碰撞暂禁；无人机为静态代理，不是PX4可飞模型"
+  },
+  "performance": "山地4K贴图缩至2K，Layout默认实体显示；地形保留源三角形，未进一步减面"
+}

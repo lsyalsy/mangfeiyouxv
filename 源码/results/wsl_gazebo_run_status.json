@@ -1,0 +1,60 @@
+{
+  "schema_version": "wsl-gazebo-run-status-v1",
+  "updated_at_local": "2026-12-11T01:59:00+08:00",
+  "snapshot_scope": "EARLY_GAZEBO_INSTALL_SNAPSHOT: 仅保留当时的 DEM/4000 株首次加载证据；下面的 next 与 boundaries 是当时状态，不是当前结论。",
+  "superseded_by": "results/wsl_runtime_handoff.json",
+  "current_status_pointer": "后续已完成 ROS/PX4 单机飞行、S0—S2 静态性能和双/三机只读隔离；以 midterm_offline_status.json 与 handoff 为准。",
+  "wsl": {
+    "distro": "Ubuntu-24.04",
+    "version": 2,
+    "install_dir": "D:/WSL/Ubuntu-24.04",
+    "vhdx": "D:/WSL/Ubuntu-24.04/ext4.vhdx",
+    "os": "Ubuntu 24.04 LTS",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "memory_visible": "11Gi",
+    "wslg": true,
+    "default_user": "mango",
+    "temporary_install_sudoers": "/etc/sudoers.d/90-mango-install",
+    "restore_sudo_password_after_install": true
+  },
+  "gazebo_install": {
+    "package": "gz-harmonic",
+    "candidate": "1.0.0-1~noble",
+    "repository": "http://packages.osrfoundation.org/gazebo/ubuntu-stable",
+    "status": "PASS",
+    "version": "8.16.0",
+    "log_in_wsl": "/tmp/mango_apt_gz_retry.log",
+    "purpose": "先满足用户另一项目急需的 Gazebo Harmonic，再进行本项目 SITL"
+  },
+  "world_load_validation": {
+    "dem_candidate": {
+      "world": "results/dem_candidate_26p5_101p7/mango_terrain.sdf",
+      "status": "PASS_HEADLESS_CLOCK",
+      "evidence": "gz_validation/gz_load_20261211_015820.log and clock file",
+      "note": "实际收到 /clock；日志无 Err/Failed/Unable/Could not open；不是 RTF 或视觉朝向验收"
+    },
+    "orchard_4000": {
+      "world": "results/orchard_dem_candidate_4000/orchard.sdf",
+      "status": "PASS_HEADLESS_CLOCK",
+      "evidence": "gz_validation/gz_load_20261211_015840.log and clock file",
+      "note": "4000 trees/96 blocks/192 GLB loaded enough for clock with no resource errors；未测 RTF"
+    }
+  },
+  "verified_before_gazebo": [
+    "Ubuntu rootfs SHA256 matches official SHA256SUMS",
+    "WSL2 non-interactive root and mango user commands",
+    "apt-get update successful",
+    "WSLg /mnt/wslg and /tmp/.X11-unix present"
+  ],
+  "next": [
+    "inspect heightmap orientation with a controlled visual checkpoint if possible",
+    "ROS 2 Jazzy and ros_gz installation in progress",
+    "then PX4 v1.15.2 / px4_msgs release-1.15 / uXRCE-DDS"
+  ],
+  "boundaries": [
+    "No PX4 SITL or RTF result yet",
+    "Gazebo structural SDF check does not prove actual rendering/physics load",
+    "Candidate DEM is not confirmed orchard boundary",
+    "Do not kill other Gazebo processes; verification uses independent GZ_PARTITION and process group"
+  ]
+}

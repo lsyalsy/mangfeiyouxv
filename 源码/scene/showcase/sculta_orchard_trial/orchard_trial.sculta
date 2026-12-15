@@ -1,0 +1,38 @@
+# 比例试验：Z-up，单位 m。低模树木仅用于尺度/布局，不是写实芒果树。
+# 辅助件以 _ 开头，不单独进入场景导出。
+_trunk = cone(0.16, 0.09, 1.45, segs=10, z0=0)
+  | mat("Mango_Bark", color=(0.20, 0.13, 0.075), roughness=0.9)
+_branch = cone(0.10, 0.035, 1.25, segs=10, z0=1.10)
+  | mat("Mango_Bark", color=(0.20, 0.13, 0.075), roughness=0.9)
+_crown = icosphere(1.0, subdiv=2)
+  | scale(1.0, 1.0, 0.82)
+  | move(0, 0, 2.55)
+  | mat("Mango_Canopy", color=(0.12, 0.30, 0.075), roughness=0.85)
+_tree_template = _trunk | add(_branch) | add(_crown)
+
+tree_01 = _tree_template | scale(0.92, 0.92, 0.92) | move(-12, -8, 0) | group("orchard/trees")
+tree_02 = _tree_template | scale(1.04, 1.04, 1.04) | move(-4, -10, 0) | group("orchard/trees")
+tree_03 = _tree_template | scale(1.15, 1.15, 1.15) | move(5, -7, 0) | group("orchard/trees")
+tree_04 = _tree_template | scale(0.86, 0.86, 0.86) | move(-9, 3, 0) | group("orchard/trees")
+tree_05 = _tree_template | scale(1.08, 1.08, 1.08) | move(2, 4, 0) | group("orchard/trees")
+
+_pad_base = cyl(1.50, 0.12, segs=64, z0=0)
+  | mat("Landing_Pad_Dark", color=(0.075, 0.085, 0.09), roughness=0.72)
+_pad_top = cyl(1.22, 0.018, segs=64, z0=0.12)
+  | mat("Landing_Pad_Top", color=(0.72, 0.68, 0.30), roughness=0.65)
+pad = _pad_base | add(_pad_top)
+  | move(12, -1, 0)
+  | group("orchard/landing_pad")
+
+_drone_body = box(0.20, 0.15, 0.075, z0=0.10)
+  | mat("Drone_Body", color=(0.12, 0.14, 0.16), metallic=0.25, roughness=0.42)
+_drone_arm = box(0.50, 0.035, 0.035, z0=0.13)
+  | add(box(0.035, 0.50, 0.035, z0=0.13))
+  | mat("Drone_Arms", color=(0.08, 0.09, 0.10), roughness=0.5)
+_drone_skids = box(0.025, 0.38, 0.025, at=(-0.13, 0, 0.035))
+  | add(box(0.025, 0.38, 0.025, at=(0.13, 0, 0.035)))
+  | mat("Drone_Skids", color=(0.055, 0.06, 0.065), roughness=0.6)
+_drone_rotors = [cyl(0.115, 0.012, segs=20, z0=0.18) | move(x, y, 0) for (x, y) in [(-0.22, -0.22), (-0.22, 0.22), (0.22, -0.22), (0.22, 0.22)]]
+drone = _drone_body | add(_drone_arm) | add(_drone_skids) | add(_drone_rotors)
+  | move(12, -1, 0)
+  | group("orchard/drone")

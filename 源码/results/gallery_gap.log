@@ -1,0 +1,8 @@
+状态：DATA_NOT_READY
+图片 0，标签 0，实例 0；无标签图片 0，孤立标签 0，重复组 0，跨集合泄漏组 0
+各类缺口（图片数）：PEST=500, DISEASE=500, GROWTH=300, FOREIGN=200, FIRE=100, OOD=300, DECOY=0
+授权文件：缺失或无效
+- 图库没有发现 jpg/jpeg/png 图片
+- 一个或多个类别未达到最低图片数量
+- 授权文件缺失或无效：MISSING
+JSON 报告：D:\ExperimentTRAE\芒飞有序\源码\results\gallery_gap.json

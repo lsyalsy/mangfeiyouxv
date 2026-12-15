@@ -1,0 +1,392 @@
+{
+  "schema_version": "1.0",
+  "audit_type": "GALLERY_AND_YOLO_LABELS",
+  "root": "C:\\Users\\lsy\\AppData\\Local\\Temp\\mango_gallery_empty_rtvsnybf",
+  "status": "DATA_NOT_READY",
+  "ready": false,
+  "ready_for_training": false,
+  "target_basis": "images_per_class",
+  "summary": {
+    "image_count": 0,
+    "label_file_count": 0,
+    "images_with_label_files": 0,
+    "annotated_images": 0,
+    "background_images": 0,
+    "images_without_labels": 0,
+    "orphan_label_count": 0,
+    "invalid_label_file_count": 0,
+    "unknown_class_row_count": 0,
+    "instance_count": 0,
+    "duplicate_group_count": 0,
+    "cross_split_leak_group_count": 0,
+    "hash_error_count": 0,
+    "split_counts": {}
+  },
+  "classes": {
+    "PEST": {
+      "class_id": 0,
+      "instances": 0,
+      "images": 0,
+      "target": 500,
+      "required_images": 500,
+      "missing": 500,
+      "instance_gap": 500,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "DISEASE": {
+      "class_id": 1,
+      "instances": 0,
+      "images": 0,
+      "target": 500,
+      "required_images": 500,
+      "missing": 500,
+      "instance_gap": 500,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "GROWTH": {
+      "class_id": 2,
+      "instances": 0,
+      "images": 0,
+      "target": 300,
+      "required_images": 300,
+      "missing": 300,
+      "instance_gap": 300,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "FOREIGN": {
+      "class_id": 3,
+      "instances": 0,
+      "images": 0,
+      "target": 200,
+      "required_images": 200,
+      "missing": 200,
+      "instance_gap": 200,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "FIRE": {
+      "class_id": 4,
+      "instances": 0,
+      "images": 0,
+      "target": 100,
+      "required_images": 100,
+      "missing": 100,
+      "instance_gap": 100,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "OOD": {
+      "class_id": 5,
+      "instances": 0,
+      "images": 0,
+      "target": 300,
+      "required_images": 300,
+      "missing": 300,
+      "instance_gap": 300,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "DECOY": {
+      "class_id": 6,
+      "instances": 0,
+      "images": 0,
+      "target": 0,
+      "required_images": 0,
+      "missing": 0,
+      "instance_gap": 0,
+      "satisfied": true,
+      "target_unit": "images"
+    }
+  },
+  "per_class": {
+    "PEST": {
+      "class_id": 0,
+      "instances": 0,
+      "images": 0,
+      "target": 500,
+      "required_images": 500,
+      "missing": 500,
+      "instance_gap": 500,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "DISEASE": {
+      "class_id": 1,
+      "instances": 0,
+      "images": 0,
+      "target": 500,
+      "required_images": 500,
+      "missing": 500,
+      "instance_gap": 500,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "GROWTH": {
+      "class_id": 2,
+      "instances": 0,
+      "images": 0,
+      "target": 300,
+      "required_images": 300,
+      "missing": 300,
+      "instance_gap": 300,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "FOREIGN": {
+      "class_id": 3,
+      "instances": 0,
+      "images": 0,
+      "target": 200,
+      "required_images": 200,
+      "missing": 200,
+      "instance_gap": 200,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "FIRE": {
+      "class_id": 4,
+      "instances": 0,
+      "images": 0,
+      "target": 100,
+      "required_images": 100,
+      "missing": 100,
+      "instance_gap": 100,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "OOD": {
+      "class_id": 5,
+      "instances": 0,
+      "images": 0,
+      "target": 300,
+      "required_images": 300,
+      "missing": 300,
+      "instance_gap": 300,
+      "satisfied": false,
+      "target_unit": "images"
+    },
+    "DECOY": {
+      "class_id": 6,
+      "instances": 0,
+      "images": 0,
+      "target": 0,
+      "required_images": 0,
+      "missing": 0,
+      "instance_gap": 0,
+      "satisfied": true,
+      "target_unit": "images"
+    }
+  },
+  "gaps": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "target_gaps": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "image_gaps": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "instance_gaps": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "gap_details": [
+    {
+      "category": "PEST",
+      "current_images": 0,
+      "target_images": 500,
+      "missing_images": 500,
+      "current_instances": 0
+    },
+    {
+      "category": "DISEASE",
+      "current_images": 0,
+      "target_images": 500,
+      "missing_images": 500,
+      "current_instances": 0
+    },
+    {
+      "category": "GROWTH",
+      "current_images": 0,
+      "target_images": 300,
+      "missing_images": 300,
+      "current_instances": 0
+    },
+    {
+      "category": "FOREIGN",
+      "current_images": 0,
+      "target_images": 200,
+      "missing_images": 200,
+      "current_instances": 0
+    },
+    {
+      "category": "FIRE",
+      "current_images": 0,
+      "target_images": 100,
+      "missing_images": 100,
+      "current_instances": 0
+    },
+    {
+      "category": "OOD",
+      "current_images": 0,
+      "target_images": 300,
+      "missing_images": 300,
+      "current_instances": 0
+    }
+  ],
+  "instances_by_class": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "images_by_class": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "instance_counts": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "image_counts": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "current_image_counts": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "targets": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "required_counts": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "category_counts": {
+    "PEST": 0,
+    "DISEASE": 0,
+    "GROWTH": 0,
+    "FOREIGN": 0,
+    "FIRE": 0,
+    "OOD": 0,
+    "DECOY": 0
+  },
+  "required_images_by_class": {
+    "PEST": 500,
+    "DISEASE": 500,
+    "GROWTH": 300,
+    "FOREIGN": 200,
+    "FIRE": 100,
+    "OOD": 300,
+    "DECOY": 0
+  },
+  "authorization": {
+    "required": true,
+    "present": false,
+    "missing": true,
+    "valid": false,
+    "checked_scope": "presence_and_json_syntax_only",
+    "content_verified": false,
+    "manual_verification_required": true,
+    "path": null,
+    "searched": [
+      "C:/Users/lsy/AppData/Local/Temp/mango_gallery_empty_rtvsnybf/AUTHORIZATION.txt",
+      "C:/Users/lsy/AppData/Local/Temp/mango_gallery_empty_rtvsnybf/license.json"
+    ],
+    "issue": "MISSING"
+  },
+  "checks": {
+    "gallery_nonempty": false,
+    "class_targets_met": false,
+    "authorization_present": false,
+    "all_images_have_label_files": true,
+    "no_orphan_labels": true,
+    "labels_valid": true,
+    "no_duplicate_images": true,
+    "no_cross_split_leaks": true,
+    "all_images_hashed": true
+  },
+  "issues": [
+    "GALLERY_EMPTY",
+    "CLASS_GAP",
+    "AUTHORIZATION_MISSING"
+  ],
+  "messages": [
+    "图库没有发现 jpg/jpeg/png 图片",
+    "一个或多个类别未达到最低图片数量",
+    "授权文件缺失或无效：MISSING"
+  ],
+  "images_without_labels": [],
+  "unpaired_images": [],
+  "orphan_labels": [],
+  "orphan_label_files": [],
+  "invalid_labels": [],
+  "unknown_class_rows": [],
+  "duplicates": [],
+  "duplicate_groups": [],
+  "cross_split_leaks": [],
+  "hash_errors": [],
+  "image_files": [],
+  "note": "READY 仅表示文件数量、配对、授权与哈希检查通过，不代表模型指标达标。"
+}

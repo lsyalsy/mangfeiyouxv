@@ -1,0 +1,1059 @@
+{
+  "targets": [
+    "events\\out\\manifest_v1.json"
+  ],
+  "files": [
+    {
+      "file": "events_v1_g01_s20261204.json",
+      "lib_version": "v1",
+      "seed": 20261204,
+      "event_count": 139,
+      "category_counts": {
+        "FIRE": 16,
+        "DISEASE": 27,
+        "PEST": 56,
+        "GROWTH": 17,
+        "FOREIGN": 23
+      },
+      "truth_counts": {
+        "DECOY": 41,
+        "REAL": 98
+      },
+      "disposal_counts": {
+        "CONFIRMED": 44,
+        "SUSPECTED": 85,
+        "UNKNOWN": 10
+      },
+      "action_counts": {
+        "SPRAY_UP": 40,
+        "RECHECK": 95,
+        "STOP": 4
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.6
+    },
+    {
+      "file": "events_v1_g02_s20269123.json",
+      "lib_version": "v1",
+      "seed": 20269123,
+      "event_count": 102,
+      "category_counts": {
+        "DISEASE": 26,
+        "PEST": 37,
+        "FOREIGN": 8,
+        "FIRE": 17,
+        "GROWTH": 14
+      },
+      "truth_counts": {
+        "REAL": 66,
+        "DECOY": 36
+      },
+      "disposal_counts": {
+        "UNKNOWN": 14,
+        "SUSPECTED": 59,
+        "CONFIRMED": 29
+      },
+      "action_counts": {
+        "RECHECK": 73,
+        "SPRAY_UP": 27,
+        "STOP": 2
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.7
+    },
+    {
+      "file": "events_v1_g03_s20277042.json",
+      "lib_version": "v1",
+      "seed": 20277042,
+      "event_count": 98,
+      "category_counts": {
+        "GROWTH": 22,
+        "PEST": 29,
+        "FIRE": 7,
+        "DISEASE": 23,
+        "FOREIGN": 17
+      },
+      "truth_counts": {
+        "DECOY": 41,
+        "REAL": 57
+      },
+      "disposal_counts": {
+        "SUSPECTED": 58,
+        "UNKNOWN": 19,
+        "CONFIRMED": 21
+      },
+      "action_counts": {
+        "RECHECK": 77,
+        "STOP": 4,
+        "SPRAY_UP": 17
+      },
+      "radius_min": 15.1,
+      "radius_max": 39.7
+    },
+    {
+      "file": "events_v1_g04_s20284961.json",
+      "lib_version": "v1",
+      "seed": 20284961,
+      "event_count": 132,
+      "category_counts": {
+        "PEST": 27,
+        "DISEASE": 37,
+        "FOREIGN": 28,
+        "FIRE": 16,
+        "GROWTH": 24
+      },
+      "truth_counts": {
+        "DECOY": 51,
+        "REAL": 81
+      },
+      "disposal_counts": {
+        "SUSPECTED": 75,
+        "CONFIRMED": 36,
+        "UNKNOWN": 21
+      },
+      "action_counts": {
+        "RECHECK": 96,
+        "SPRAY_UP": 34,
+        "STOP": 2
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.1
+    },
+    {
+      "file": "events_v1_g05_s20292880.json",
+      "lib_version": "v1",
+      "seed": 20292880,
+      "event_count": 112,
+      "category_counts": {
+        "DISEASE": 28,
+        "FOREIGN": 18,
+        "GROWTH": 19,
+        "FIRE": 15,
+        "PEST": 32
+      },
+      "truth_counts": {
+        "REAL": 63,
+        "DECOY": 49
+      },
+      "disposal_counts": {
+        "SUSPECTED": 68,
+        "CONFIRMED": 31,
+        "UNKNOWN": 13
+      },
+      "action_counts": {
+        "RECHECK": 81,
+        "SPRAY_UP": 27,
+        "STOP": 4
+      },
+      "radius_min": 15.0,
+      "radius_max": 40.0
+    },
+    {
+      "file": "events_v1_g06_s20300799.json",
+      "lib_version": "v1",
+      "seed": 20300799,
+      "event_count": 136,
+      "category_counts": {
+        "PEST": 37,
+        "DISEASE": 41,
+        "FOREIGN": 19,
+        "FIRE": 13,
+        "GROWTH": 26
+      },
+      "truth_counts": {
+        "DECOY": 60,
+        "REAL": 76
+      },
+      "disposal_counts": {
+        "SUSPECTED": 80,
+        "CONFIRMED": 28,
+        "UNKNOWN": 28
+      },
+      "action_counts": {
+        "RECHECK": 108,
+        "SPRAY_UP": 26,
+        "STOP": 2
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.8
+    },
+    {
+      "file": "events_v1_g07_s20308718.json",
+      "lib_version": "v1",
+      "seed": 20308718,
+      "event_count": 133,
+      "category_counts": {
+        "PEST": 38,
+        "FOREIGN": 26,
+        "GROWTH": 18,
+        "DISEASE": 37,
+        "FIRE": 14
+      },
+      "truth_counts": {
+        "REAL": 80,
+        "DECOY": 53
+      },
+      "disposal_counts": {
+        "SUSPECTED": 76,
+        "CONFIRMED": 38,
+        "UNKNOWN": 19
+      },
+      "action_counts": {
+        "RECHECK": 95,
+        "SPRAY_UP": 35,
+        "STOP": 3
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.7
+    },
+    {
+      "file": "events_v1_g08_s20316637.json",
+      "lib_version": "v1",
+      "seed": 20316637,
+      "event_count": 143,
+      "category_counts": {
+        "PEST": 36,
+        "FIRE": 13,
+        "GROWTH": 35,
+        "FOREIGN": 26,
+        "DISEASE": 33
+      },
+      "truth_counts": {
+        "REAL": 91,
+        "DECOY": 52
+      },
+      "disposal_counts": {
+        "SUSPECTED": 71,
+        "UNKNOWN": 25,
+        "CONFIRMED": 47
+      },
+      "action_counts": {
+        "RECHECK": 96,
+        "SPRAY_UP": 41,
+        "STOP": 6
+      },
+      "radius_min": 15.1,
+      "radius_max": 39.7
+    },
+    {
+      "file": "events_v1_g09_s20324556.json",
+      "lib_version": "v1",
+      "seed": 20324556,
+      "event_count": 126,
+      "category_counts": {
+        "PEST": 44,
+        "FOREIGN": 16,
+        "FIRE": 11,
+        "DISEASE": 34,
+        "GROWTH": 21
+      },
+      "truth_counts": {
+        "DECOY": 47,
+        "REAL": 79
+      },
+      "disposal_counts": {
+        "UNKNOWN": 17,
+        "SUSPECTED": 64,
+        "CONFIRMED": 45
+      },
+      "action_counts": {
+        "RECHECK": 81,
+        "SPRAY_UP": 39,
+        "STOP": 6
+      },
+      "radius_min": 15.7,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g10_s20332475.json",
+      "lib_version": "v1",
+      "seed": 20332475,
+      "event_count": 126,
+      "category_counts": {
+        "GROWTH": 27,
+        "PEST": 42,
+        "DISEASE": 35,
+        "FOREIGN": 16,
+        "FIRE": 6
+      },
+      "truth_counts": {
+        "DECOY": 55,
+        "REAL": 71
+      },
+      "disposal_counts": {
+        "SUSPECTED": 71,
+        "CONFIRMED": 37,
+        "UNKNOWN": 18
+      },
+      "action_counts": {
+        "RECHECK": 89,
+        "SPRAY_UP": 31,
+        "STOP": 6
+      },
+      "radius_min": 15.1,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g11_s20340394.json",
+      "lib_version": "v1",
+      "seed": 20340394,
+      "event_count": 103,
+      "category_counts": {
+        "DISEASE": 26,
+        "GROWTH": 19,
+        "PEST": 33,
+        "FOREIGN": 13,
+        "FIRE": 12
+      },
+      "truth_counts": {
+        "REAL": 53,
+        "DECOY": 50
+      },
+      "disposal_counts": {
+        "SUSPECTED": 56,
+        "UNKNOWN": 18,
+        "CONFIRMED": 29
+      },
+      "action_counts": {
+        "RECHECK": 74,
+        "SPRAY_UP": 28,
+        "STOP": 1
+      },
+      "radius_min": 15.5,
+      "radius_max": 39.4
+    },
+    {
+      "file": "events_v1_g12_s20348313.json",
+      "lib_version": "v1",
+      "seed": 20348313,
+      "event_count": 140,
+      "category_counts": {
+        "PEST": 33,
+        "GROWTH": 32,
+        "DISEASE": 43,
+        "FOREIGN": 24,
+        "FIRE": 8
+      },
+      "truth_counts": {
+        "REAL": 81,
+        "DECOY": 59
+      },
+      "disposal_counts": {
+        "CONFIRMED": 32,
+        "SUSPECTED": 82,
+        "UNKNOWN": 26
+      },
+      "action_counts": {
+        "SPRAY_UP": 26,
+        "RECHECK": 108,
+        "STOP": 6
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.7
+    },
+    {
+      "file": "events_v1_g13_s20356232.json",
+      "lib_version": "v1",
+      "seed": 20356232,
+      "event_count": 139,
+      "category_counts": {
+        "GROWTH": 26,
+        "PEST": 36,
+        "FIRE": 13,
+        "DISEASE": 36,
+        "FOREIGN": 28
+      },
+      "truth_counts": {
+        "REAL": 75,
+        "DECOY": 64
+      },
+      "disposal_counts": {
+        "SUSPECTED": 82,
+        "CONFIRMED": 32,
+        "UNKNOWN": 25
+      },
+      "action_counts": {
+        "RECHECK": 107,
+        "SPRAY_UP": 31,
+        "STOP": 1
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.3
+    },
+    {
+      "file": "events_v1_g14_s20364151.json",
+      "lib_version": "v1",
+      "seed": 20364151,
+      "event_count": 134,
+      "category_counts": {
+        "FOREIGN": 16,
+        "FIRE": 18,
+        "DISEASE": 42,
+        "PEST": 37,
+        "GROWTH": 21
+      },
+      "truth_counts": {
+        "REAL": 80,
+        "DECOY": 54
+      },
+      "disposal_counts": {
+        "SUSPECTED": 82,
+        "UNKNOWN": 18,
+        "CONFIRMED": 34
+      },
+      "action_counts": {
+        "RECHECK": 100,
+        "SPRAY_UP": 28,
+        "STOP": 6
+      },
+      "radius_min": 15.5,
+      "radius_max": 39.5
+    },
+    {
+      "file": "events_v1_g15_s20372070.json",
+      "lib_version": "v1",
+      "seed": 20372070,
+      "event_count": 102,
+      "category_counts": {
+        "DISEASE": 23,
+        "PEST": 36,
+        "GROWTH": 14,
+        "FIRE": 14,
+        "FOREIGN": 15
+      },
+      "truth_counts": {
+        "DECOY": 37,
+        "REAL": 65
+      },
+      "disposal_counts": {
+        "UNKNOWN": 13,
+        "CONFIRMED": 32,
+        "SUSPECTED": 57
+      },
+      "action_counts": {
+        "RECHECK": 70,
+        "SPRAY_UP": 27,
+        "STOP": 5
+      },
+      "radius_min": 15.7,
+      "radius_max": 38.5
+    },
+    {
+      "file": "events_v1_g16_s20379989.json",
+      "lib_version": "v1",
+      "seed": 20379989,
+      "event_count": 133,
+      "category_counts": {
+        "FOREIGN": 24,
+        "DISEASE": 35,
+        "PEST": 37,
+        "GROWTH": 18,
+        "FIRE": 19
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 62
+      },
+      "disposal_counts": {
+        "SUSPECTED": 85,
+        "UNKNOWN": 22,
+        "CONFIRMED": 26
+      },
+      "action_counts": {
+        "RECHECK": 107,
+        "SPRAY_UP": 19,
+        "STOP": 7
+      },
+      "radius_min": 15.0,
+      "radius_max": 40.0
+    },
+    {
+      "file": "events_v1_g17_s20387908.json",
+      "lib_version": "v1",
+      "seed": 20387908,
+      "event_count": 103,
+      "category_counts": {
+        "GROWTH": 16,
+        "PEST": 31,
+        "DISEASE": 30,
+        "FIRE": 13,
+        "FOREIGN": 13
+      },
+      "truth_counts": {
+        "DECOY": 36,
+        "REAL": 67
+      },
+      "disposal_counts": {
+        "CONFIRMED": 22,
+        "UNKNOWN": 11,
+        "SUSPECTED": 70
+      },
+      "action_counts": {
+        "SPRAY_UP": 19,
+        "RECHECK": 81,
+        "STOP": 3
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g18_s20395827.json",
+      "lib_version": "v1",
+      "seed": 20395827,
+      "event_count": 105,
+      "category_counts": {
+        "FOREIGN": 15,
+        "DISEASE": 34,
+        "GROWTH": 22,
+        "PEST": 23,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 34
+      },
+      "disposal_counts": {
+        "CONFIRMED": 31,
+        "SUSPECTED": 67,
+        "UNKNOWN": 7
+      },
+      "action_counts": {
+        "SPRAY_UP": 29,
+        "RECHECK": 74,
+        "STOP": 2
+      },
+      "radius_min": 15.5,
+      "radius_max": 40.0
+    },
+    {
+      "file": "events_v1_g19_s20403746.json",
+      "lib_version": "v1",
+      "seed": 20403746,
+      "event_count": 110,
+      "category_counts": {
+        "FIRE": 11,
+        "PEST": 29,
+        "DISEASE": 35,
+        "GROWTH": 19,
+        "FOREIGN": 16
+      },
+      "truth_counts": {
+        "REAL": 58,
+        "DECOY": 52
+      },
+      "disposal_counts": {
+        "CONFIRMED": 28,
+        "SUSPECTED": 66,
+        "UNKNOWN": 16
+      },
+      "action_counts": {
+        "SPRAY_UP": 26,
+        "RECHECK": 82,
+        "STOP": 2
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.6
+    },
+    {
+      "file": "events_v1_g20_s20411665.json",
+      "lib_version": "v1",
+      "seed": 20411665,
+      "event_count": 140,
+      "category_counts": {
+        "PEST": 39,
+        "GROWTH": 24,
+        "FOREIGN": 23,
+        "DISEASE": 39,
+        "FIRE": 15
+      },
+      "truth_counts": {
+        "REAL": 84,
+        "DECOY": 56
+      },
+      "disposal_counts": {
+        "CONFIRMED": 37,
+        "SUSPECTED": 82,
+        "UNKNOWN": 21
+      },
+      "action_counts": {
+        "SPRAY_UP": 32,
+        "RECHECK": 103,
+        "STOP": 5
+      },
+      "radius_min": 15.1,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g21_s20419584.json",
+      "lib_version": "v1",
+      "seed": 20419584,
+      "event_count": 138,
+      "category_counts": {
+        "PEST": 45,
+        "GROWTH": 28,
+        "FOREIGN": 18,
+        "DISEASE": 36,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 85,
+        "DECOY": 53
+      },
+      "disposal_counts": {
+        "SUSPECTED": 89,
+        "CONFIRMED": 36,
+        "UNKNOWN": 13
+      },
+      "action_counts": {
+        "RECHECK": 102,
+        "SPRAY_UP": 34,
+        "STOP": 2
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g22_s20427503.json",
+      "lib_version": "v1",
+      "seed": 20427503,
+      "event_count": 111,
+      "category_counts": {
+        "DISEASE": 31,
+        "PEST": 29,
+        "FIRE": 13,
+        "FOREIGN": 21,
+        "GROWTH": 17
+      },
+      "truth_counts": {
+        "REAL": 61,
+        "DECOY": 50
+      },
+      "disposal_counts": {
+        "SUSPECTED": 64,
+        "UNKNOWN": 20,
+        "CONFIRMED": 27
+      },
+      "action_counts": {
+        "RECHECK": 84,
+        "SPRAY_UP": 25,
+        "STOP": 2
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.9
+    },
+    {
+      "file": "events_v1_g23_s20435422.json",
+      "lib_version": "v1",
+      "seed": 20435422,
+      "event_count": 115,
+      "category_counts": {
+        "PEST": 31,
+        "DISEASE": 36,
+        "FOREIGN": 19,
+        "FIRE": 12,
+        "GROWTH": 17
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 44
+      },
+      "disposal_counts": {
+        "CONFIRMED": 38,
+        "SUSPECTED": 64,
+        "UNKNOWN": 13
+      },
+      "action_counts": {
+        "SPRAY_UP": 35,
+        "STOP": 3,
+        "RECHECK": 77
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.6
+    },
+    {
+      "file": "events_v1_g24_s20443341.json",
+      "lib_version": "v1",
+      "seed": 20443341,
+      "event_count": 140,
+      "category_counts": {
+        "GROWTH": 29,
+        "FOREIGN": 28,
+        "FIRE": 19,
+        "DISEASE": 28,
+        "PEST": 36
+      },
+      "truth_counts": {
+        "DECOY": 48,
+        "REAL": 92
+      },
+      "disposal_counts": {
+        "UNKNOWN": 15,
+        "SUSPECTED": 81,
+        "CONFIRMED": 44
+      },
+      "action_counts": {
+        "RECHECK": 96,
+        "SPRAY_UP": 38,
+        "STOP": 6
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.8
+    },
+    {
+      "file": "events_v1_g25_s20451260.json",
+      "lib_version": "v1",
+      "seed": 20451260,
+      "event_count": 139,
+      "category_counts": {
+        "FOREIGN": 20,
+        "GROWTH": 30,
+        "DISEASE": 38,
+        "PEST": 41,
+        "FIRE": 10
+      },
+      "truth_counts": {
+        "REAL": 81,
+        "DECOY": 58
+      },
+      "disposal_counts": {
+        "SUSPECTED": 81,
+        "UNKNOWN": 22,
+        "CONFIRMED": 36
+      },
+      "action_counts": {
+        "RECHECK": 103,
+        "SPRAY_UP": 35,
+        "STOP": 1
+      },
+      "radius_min": 15.0,
+      "radius_max": 40.0
+    },
+    {
+      "file": "events_v1_g26_s20459179.json",
+      "lib_version": "v1",
+      "seed": 20459179,
+      "event_count": 134,
+      "category_counts": {
+        "GROWTH": 24,
+        "DISEASE": 29,
+        "PEST": 43,
+        "FOREIGN": 20,
+        "FIRE": 18
+      },
+      "truth_counts": {
+        "DECOY": 56,
+        "REAL": 78
+      },
+      "disposal_counts": {
+        "SUSPECTED": 83,
+        "CONFIRMED": 28,
+        "UNKNOWN": 23
+      },
+      "action_counts": {
+        "RECHECK": 106,
+        "SPRAY_UP": 27,
+        "STOP": 1
+      },
+      "radius_min": 15.6,
+      "radius_max": 40.0
+    },
+    {
+      "file": "events_v1_g27_s20467098.json",
+      "lib_version": "v1",
+      "seed": 20467098,
+      "event_count": 126,
+      "category_counts": {
+        "DISEASE": 34,
+        "FOREIGN": 19,
+        "PEST": 32,
+        "FIRE": 8,
+        "GROWTH": 33
+      },
+      "truth_counts": {
+        "REAL": 68,
+        "DECOY": 58
+      },
+      "disposal_counts": {
+        "UNKNOWN": 20,
+        "CONFIRMED": 34,
+        "SUSPECTED": 72
+      },
+      "action_counts": {
+        "RECHECK": 92,
+        "SPRAY_UP": 30,
+        "STOP": 4
+      },
+      "radius_min": 15.0,
+      "radius_max": 39.8
+    },
+    {
+      "file": "events_v1_g28_s20475017.json",
+      "lib_version": "v1",
+      "seed": 20475017,
+      "event_count": 116,
+      "category_counts": {
+        "FOREIGN": 16,
+        "DISEASE": 36,
+        "PEST": 31,
+        "GROWTH": 23,
+        "FIRE": 10
+      },
+      "truth_counts": {
+        "REAL": 75,
+        "DECOY": 41
+      },
+      "disposal_counts": {
+        "CONFIRMED": 37,
+        "UNKNOWN": 19,
+        "SUSPECTED": 60
+      },
+      "action_counts": {
+        "SPRAY_UP": 35,
+        "RECHECK": 79,
+        "STOP": 2
+      },
+      "radius_min": 15.2,
+      "radius_max": 39.8
+    },
+    {
+      "file": "events_v1_g29_s20482936.json",
+      "lib_version": "v1",
+      "seed": 20482936,
+      "event_count": 97,
+      "category_counts": {
+        "GROWTH": 16,
+        "DISEASE": 23,
+        "PEST": 28,
+        "FOREIGN": 22,
+        "FIRE": 8
+      },
+      "truth_counts": {
+        "DECOY": 41,
+        "REAL": 56
+      },
+      "disposal_counts": {
+        "SUSPECTED": 58,
+        "UNKNOWN": 15,
+        "CONFIRMED": 24
+      },
+      "action_counts": {
+        "RECHECK": 73,
+        "SPRAY_UP": 20,
+        "STOP": 4
+      },
+      "radius_min": 15.1,
+      "radius_max": 39.8
+    },
+    {
+      "file": "events_v1_g30_s20490855.json",
+      "lib_version": "v1",
+      "seed": 20490855,
+      "event_count": 104,
+      "category_counts": {
+        "GROWTH": 14,
+        "PEST": 38,
+        "FIRE": 10,
+        "DISEASE": 34,
+        "FOREIGN": 8
+      },
+      "truth_counts": {
+        "DECOY": 46,
+        "REAL": 58
+      },
+      "disposal_counts": {
+        "UNKNOWN": 23,
+        "SUSPECTED": 63,
+        "CONFIRMED": 18
+      },
+      "action_counts": {
+        "RECHECK": 86,
+        "SPRAY_UP": 16,
+        "STOP": 2
+      },
+      "radius_min": 15.3,
+      "radius_max": 39.9
+    }
+  ],
+  "totals": {
+    "files": 30,
+    "events": 3676,
+    "category_counts": {
+      "FIRE": 381,
+      "DISEASE": 989,
+      "PEST": 1066,
+      "GROWTH": 665,
+      "FOREIGN": 575
+    },
+    "truth_counts": {
+      "DECOY": 1484,
+      "REAL": 2192
+    },
+    "disposal_counts": {
+      "CONFIRMED": 981,
+      "SUSPECTED": 2151,
+      "UNKNOWN": 544
+    },
+    "action_counts": {
+      "SPRAY_UP": 877,
+      "RECHECK": 2695,
+      "STOP": 104
+    }
+  },
+  "errors": [],
+  "warnings": [
+    "events_v1_g01_s20261204.json[0]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g01_s20261204.json[6]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g01_s20261204.json[57]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g02_s20269123.json[47]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g02_s20269123.json[64]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g02_s20269123.json[87]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g03_s20277042.json[20]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g03_s20277042.json[83]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g04_s20284961.json[53]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g04_s20284961.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g04_s20284961.json[68]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g04_s20284961.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[9]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[31]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[35]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[45]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[85]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g05_s20292880.json[98]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g06_s20300799.json[4]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g06_s20300799.json[56]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g06_s20300799.json[109]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g06_s20300799.json[113]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g06_s20300799.json[125]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[2]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[3]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[72]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[77]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g07_s20308718.json[106]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[7]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[90]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[105]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[111]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[119]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[126]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g08_s20316637.json[138]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[17]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[23]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[30]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[45]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[56]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[73]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[94]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[115]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g09_s20324556.json[125]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g10_s20332475.json[46]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g10_s20332475.json[61]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g10_s20332475.json[81]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g10_s20332475.json[112]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[20]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[24]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[53]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[59]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[82]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[93]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g11_s20340394.json[100]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[58]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[85]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[104]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[133]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[134]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g12_s20348313.json[138]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g13_s20356232.json[2]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g13_s20356232.json[5]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g13_s20356232.json[38]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g13_s20356232.json[47]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g13_s20356232.json[58]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g14_s20364151.json[24]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g14_s20364151.json[61]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g14_s20364151.json[70]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g15_s20372070.json[20]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g15_s20372070.json[50]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g15_s20372070.json[88]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g16_s20379989.json[101]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g16_s20379989.json[121]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g17_s20387908.json[0]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g17_s20387908.json[87]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g18_s20395827.json[18]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g18_s20395827.json[58]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g18_s20395827.json[92]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g18_s20395827.json[100]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g19_s20403746.json[15]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g19_s20403746.json[21]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g19_s20403746.json[37]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g19_s20403746.json[51]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g19_s20403746.json[83]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g20_s20411665.json[7]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g20_s20411665.json[19]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g20_s20411665.json[26]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g20_s20411665.json[98]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g20_s20411665.json[100]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[6]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[19]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[47]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[51]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[116]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[131]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g21_s20419584.json[137]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g22_s20427503.json[3]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g22_s20427503.json[11]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g22_s20427503.json[26]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g22_s20427503.json[50]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g22_s20427503.json[98]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[3]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[7]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[33]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[71]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[76]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[107]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g23_s20435422.json[114]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[10]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[56]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[61]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[71]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[73]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[82]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[83]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g24_s20443341.json[133]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[69]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[87]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[96]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[100]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[111]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[112]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[124]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g25_s20451260.json[136]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g26_s20459179.json[2]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g26_s20459179.json[45]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g26_s20459179.json[75]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g26_s20459179.json[77]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g26_s20459179.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[1]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[21]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[27]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[62]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[99]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g27_s20467098.json[105]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[9]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[49]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[58]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[102]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[107]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g28_s20475017.json[110]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[11]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[28]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[60]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[78]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[88]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g29_s20482936.json[95]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）",
+    "events_v1_g30_s20490855.json[58]: DECOY 被判 CONFIRMED（误喷缺陷样本，计入虚警专项）"
+  ],
+  "duplicate_event_ids": {}
+}

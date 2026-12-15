@@ -1,0 +1,20 @@
+﻿[
+    {
+        "Moved":  "芒飞有序_项目申报书.docx",
+        "ArchivedTo":  "项目设计文档\\旧版存档\\芒飞有序_项目申报书_20261214_旧主线.docx",
+        "SHA256":  "791c5ea8dbf4f7c5c2df6c062c41c5452ae68feaa75532520c72e0c1561ec589",
+        "HashMatch":  true
+    },
+    {
+        "Moved":  "芒飞有序_项目规划书.docx",
+        "ArchivedTo":  "项目设计文档\\旧版存档\\芒飞有序_项目规划书_20261214_旧主线.docx",
+        "SHA256":  "ed13b60c3ef19bbff3aa85eaf6a28739a1728af26b374edee138818fc29e03c4",
+        "HashMatch":  true
+    },
+    {
+        "Moved":  "芒飞有序_技术方案V1.docx",
+        "ArchivedTo":  "项目设计文档\\旧版存档\\芒飞有序_技术方案V1_20261214_旧主线.docx",
+        "SHA256":  "05989f454fefda3b7c70763cbfa102507ff31adb4310e578f128b59dc81cc038",
+        "HashMatch":  true
+    }
+]

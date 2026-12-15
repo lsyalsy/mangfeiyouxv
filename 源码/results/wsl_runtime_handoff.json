@@ -1,0 +1,81 @@
+{
+  "schema_version": "mango-wsl-runtime-handoff-v2",
+  "updated_at": "2026-12-11T12:17:00+08:00",
+  "handoff_note": "阶段一既定范围已收口；本版只更新状态与复跑入口，不代表多机飞行、真实样地、HITL 或全任务性能验收。",
+  "wsl": {
+    "distro": "Ubuntu-24.04",
+    "default_user": "mango",
+    "install_vhdx": "D:/WSL/Ubuntu-24.04/ext4.vhdx",
+    "ros_workspace_ext4": "/home/mango/mango_ros_ws",
+    "px4_source_ext4": "/home/mango/PX4-Autopilot",
+    "px4_commit": "4817c0618a1286846116e90c6eb8919efaa013cf",
+    "px4_tag": "v1.15.2",
+    "px4_source_d_drive_original": "/mnt/d/WSL/PX4-Autopilot",
+    "px4_venv": "/mnt/d/WSL/venvs/px4",
+    "uxrce_agent_source": "/home/mango/Micro-XRCE-DDS-Agent",
+    "uxrce_agent_binary": "/home/mango/Micro-XRCE-DDS-Agent/build/MicroXRCEAgent",
+    "ros_domain_id": 0
+  },
+  "verified": {
+    "ubuntu_24_04_wsl2": true,
+    "system_gz_sim": "8.16.0; /usr/bin/gz before sourcing ROS",
+    "ros_gz_vendor_cli": "8.15.0; /opt/ros/jazzy/opt/gz_tools_vendor/bin/gz after sourcing ROS, same Harmonic major",
+    "gdal": "3.8.4",
+    "ros2": "Jazzy; rclpy and ros_gz_bridge available",
+    "colcon": true,
+    "px4_msgs": "v1.15.2 built in /home/mango/mango_ros_ws",
+    "mango_injector": "colcon build passed; time/pose runtime verified",
+    "mango_bridge": "colcon build and single-vehicle SITL flight verified",
+    "px4_sitl": "v1.15.2 build and flight verified",
+    "uxrce_agent": "2.4.2 built and connected",
+    "stage1_verify": "15 PASS / 0 FAIL / 0 WARN; results/wsl_stage1_verify.log",
+    "offline_windows_and_wsl": "155 tests OK on both after evidence-gating fixes; results/midterm_offline_status_windows.json and _wsl.json; Windows smoke pointcloud PASS and gallery DATA_NOT_READY expected",
+    "final_verification_logs": [
+      "results/final_close_windows_verify.log",
+      "results/final_close_wsl_verify.log"
+    ],
+    "ros_package_metadata_sync": "package.xml/setup.py/odom_bridge.yaml/start_multi_sitl.sh copied to ext4 and mango_bridge colcon build passed after metadata-only changes; no new flight claimed",
+    "dem_and_orchard_gazebo": "candidate terrain, 1000/4000 orchard and merged PX4 worlds loaded with /clock",
+    "single_sitl_flight": "results/sitl_runs/flight_square_20261211_042211/",
+    "airborne_controller_restart": "results/sitl_runs/air_restart_20261211_043807/test_result.json",
+    "injector_time_pose": "results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json",
+    "bench_s0_s1_s2": "300s each, valid PASS, RTF mean 1.000; results/sitl_benchmark/summary_table.csv",
+    "multi_vehicle_isolation": "2 and 3 vehicles passed namespace/DDS/MAVLink/readonly pose isolation; results/multi_sitl/check_3_20261211_112020/isolation_summary.json; no multi-vehicle flight or coordination",
+    "benchmark_arming_scope": "S0-S2 driver sent no Arm request and started no mission/offboard node; arming state was not directly observed (vehicle_armed=null). Do not rewrite this as verified disarmed.",
+    "evidence_gating": "verify_offline.py requires DEM metadata+all structure checks for AC-2 candidate status; flight summary+ULog+COMPLETE; three-vehicle sysid and pose samples; benchmark clock/completed/no interruption/valid RTF and samples. Negative tests included.",
+    "event_registration_warning": "Matching tree IDs between old events and synthetic layout does NOT register event x/y/z with the new DEM or UTM/home/ENU. Do not import events into a new terrain for route generation until registration is verified."
+  },
+  "important_fixes": [
+    "Do not colcon build px4_msgs under /mnt/d with Chinese path; use ext4 /home/mango/mango_ros_ws.",
+    "Windows Expand-Archive produced CR-suffixed px4_msgs filenames; re-extract inside WSL with unzip. Only one px4_msgs copy may remain in src.",
+    "PX4 build on /mnt/d stalled in p9_client_rpc; use ext4 /home/mango/PX4-Autopilot and remove stale CMakeCache after copying.",
+    "PX4 Python requirements matplotlib>=3.0.* was normalized to >=3.0 in /mnt/d/WSL/venvs/px4. Unset PYTHONPATH before ROS CLI so PX4 venv does not shadow ros2cli metadata.",
+    "Source ROS with set +u around setup.bash: AMENT_TRACE_SETUP_FILES may be unbound.",
+    "Jazzy has no Node.create_wall_timer; use create_timer(..., clock=Clock(clock_type=ClockType.STEADY_TIME)). Do not switch logger severity at the same rclpy call site between calls.",
+    "PX4 v1.15.2 default dds_topics.yaml does not publish vehicle_land_detected. Local table now includes it and PX4 was rebuilt; setup_px4_gz.sh applies this idempotently. Patch saved as results/px4_v1.15.2_land_detected_topic.patch; preserve it after reclone/version changes.",
+    "Takeoff target is home.z - takeoff_altitude_m; waypoint z remains absolute PX4 local NED and must be generated/transformed separately. COMPLETE requires landed=true plus armed=false after RTL.",
+    "uXRCE-DDS Agent Fast DDS fixed to v2.12.2; SuperBuild CXX flag must be quoted as -DCMAKE_CXX_FLAGS:STRING=-include cstdint.",
+    "Custom PX4 worlds: start gz sim with an absolute world path and PX4_GZ_STANDALONE=1. Setting only PX4_GZ_WORLD to a custom basename makes rcS search the built-in worlds directory.",
+    "Benchmark cleanup must not invoke interactive px4-commander without timeout; kill only the spawned process groups. Do not edit a bash script while it is running.",
+    "Temporary /etc/sudoers.d/90-mango-install was removed. mango has no password (passwd -S shows L); administer via wsl -u root or set a password with user approval."
+  ],
+  "running_processes_at_handoff": "Final process scan on 2026-12-11 after offline verification found no px4/gz-sim/MicroXRCEAgent/bench_recorder/ros2 runtime processes. No global pkill used. WSL was once terminated/restarted externally around 04:33.",
+  "not_verified": [
+    "multi-vehicle flight, formation, conflict resolution and coordination (namespace/port isolation itself passed)",
+    "HITL and real aircraft",
+    "flight inside candidate orchard, real obstacle clearance",
+    "visual heightmap north/south confirmation and real site bounds",
+    "event xy/z registration, UTM/home/ENU calibration",
+    "S3-S5, camera, wind, deposition, event+Rerun and flight RTF",
+    "real point clouds/truth, gallery authorization and model metrics"
+  ],
+  "next_commands": [
+    "wsl -d Ubuntu-24.04 -u mango",
+    "unset PYTHONPATH; source /opt/ros/jazzy/setup.bash; source /home/mango/mango_ros_ws/install/setup.bash",
+    "cd /mnt/d/ExperimentTRAE/芒飞有序/源码 && unset PYTHONPATH && python3 scripts/verify_offline.py --skip-smoke",
+    "bash scripts/run_multi_sitl_check.sh 3 0  # read-only isolation; no Arm/takeoff",
+    "bash scripts/run_sitl_bench_tier.sh S2 60 10  # short benchmark repeat; uses independent process group",
+    "bash scripts/run_sitl_square.sh  # only after default empty-world PX4, Agent and /clock bridge are running; script performs its own disarmed preflight and will Arm for the square if allowed",
+    "Do not use orchard waypoints or import legacy event x/y into new terrain until real site and event coordinate registration are completed."
+  ]
+}

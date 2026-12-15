@@ -1,0 +1,11 @@
+injector_node:
+  ros__parameters:
+    # 事件库绝对路径（必填），例如 /home/<user>/mangfei/events/out/events_v1_g01_s20261204.json
+    library: ""
+    topic: /inspection/event
+    # time：按间隔顺序发布；pose：进入触发半径才发布；manual：终端交互
+    mode: time
+    interval_s: 3.0
+    pose_topic: /inspection/uav_pose
+    log_path: triggered_events.jsonl
+    loop: false

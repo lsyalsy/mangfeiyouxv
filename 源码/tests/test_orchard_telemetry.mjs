@@ -1,0 +1,223 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
+import { appendTrackPoint, readScenePose, readFreshScenePose, isLiveStatusStale } from '../platform/src/liveTelemetry.js'
+import { buildCommandBody, buildStartPayload } from '../platform/src/liveCommand.js'
+import {
+  blenderToThree, dronesFromLegacySites, normalizeDroneLayout, rotorSpeedFor,
+} from '../platform/src/droneLayout.js'
+
+const pose = (runId, seq, x = 1, y = 2, z = 3) => ({
+  run_id: runId,
+  odom_seq: seq,
+  scene_pose: {
+    frame: 'relative_home_enu_three_yup',
+    scene_x: x, scene_y: y, scene_z: z,
+    up_m: y,
+  },
+})
+
+test('accepts only explicitly framed Three home-relative poses', () => {
+  assert.equal(readScenePose(pose('r1', 1)).scene_x, 1)
+  assert.equal(readScenePose({ scene_pose: { ...pose('r1', 1).scene_pose, frame: 'raw_ned' } }), null)
+  assert.equal(readScenePose({ scene_pose: { ...pose('r1', 1).scene_pose, scene_x: null } }), null)
+  assert.equal(readScenePose(null), null)
+})
+
+test('stale cached pose cannot drive live drone model but remains available to track', () => {
+  const status = pose('r1', 9, 14.2, -0.37, -8.1)
+  assert.equal(readScenePose(status).scene_y, -0.37)
+  assert.equal(readFreshScenePose(status, false).scene_y, -0.37)
+  assert.equal(readFreshScenePose(status, true), null)
+  const track = appendTrackPoint(undefined, status)
+  assert.equal(track.points.length, 1)
+  assert.equal(track.points[0].y, -0.37)
+})
+
+test('track appends unique increasing odom sequence without rebuilding run identity', () => {
+  let track = appendTrackPoint(undefined, pose('r1', 1))
+  track = appendTrackPoint(track, pose('r1', 2, 4, 5, 6))
+  const previous = track
+  track = appendTrackPoint(track, pose('r1', 2, 99, 99, 99))
+  assert.equal(track, previous)
+  track = appendTrackPoint(track, pose('r1', 1))
+  assert.equal(track.points.length, 2)
+  assert.deepEqual(track.points[1], { x: 4, y: 5, z: 6, seq: 2 })
+  assert.equal(track.lastSeq, 2)
+})
+
+test('new run clears old track and starts a new sequence baseline', () => {
+  let track = appendTrackPoint(undefined, pose('r1', 100))
+  track = appendTrackPoint(track, pose('r1', 101))
+  track = appendTrackPoint(track, pose('r2', 3))
+  assert.equal(track.runId, 'r2')
+  assert.equal(track.points.length, 1)
+  assert.equal(track.points[0].seq, 3)
+  track = appendTrackPoint(track, pose('r1', 102))
+  assert.equal(track.runId, 'r1')
+  assert.equal(track.points.length, 1)
+})
+
+test('orchard start sends only whitelisted mission identity and ack', () => {
+  const payload = buildStartPayload({ orchard: true, missionId: 'ORCHARD_SITE03_ROAD_LOOP_V1' })
+  assert.deepEqual(payload, {
+    mission_id: 'ORCHARD_SITE03_ROAD_LOOP_V1',
+    safety_ack: 'ORCHARD_SYNTHETIC_SITL',
+  })
+  const body = buildCommandBody({
+    action: 'start', requestId: 'req-1', confirmation: 'CONFIRM_SITL_TAKEOFF', startPayload: payload,
+  })
+  assert.equal(body.mission_id, 'ORCHARD_SITE03_ROAD_LOOP_V1')
+  assert.equal(body.safety_ack, 'ORCHARD_SYNTHETIC_SITL')
+  assert.equal(body.waypoints, undefined)
+  assert.equal(body.geofence_radius_m, undefined)
+  assert.equal(body.altitude_m, undefined)
+})
+
+test('empty-world start retains its original explicit mission', () => {
+  const initialStart = { waypoints: [{ x: 10 }], altitude_m: 5 }
+  const payload = buildStartPayload({ orchard: false, initialStart })
+  assert.equal(payload.safety_ack, 'EMPTY_WORLD_SITL')
+  assert.equal(payload.altitude_m, 5)
+  assert.equal(payload.waypoints.length, 1)
+  const pause = buildCommandBody({ action: 'pause', requestId: 'r2', confirmation: 'CONFIRM_PAUSE', startPayload: payload })
+  assert.deepEqual(pause, { action: 'pause', request_id: 'r2', confirmation: 'CONFIRM_PAUSE' })
+})
+
+test('heartbeat cannot make frozen telemetry fresh', () => {
+  const live = { connected: true, odom_fresh: true, server_time: 100 }
+  assert.equal(isLiveStatusStale(live, 1000), false)
+  assert.equal(isLiveStatusStale(live, 6500), true)
+  assert.equal(isLiveStatusStale({ ...live, cache_stale: true }, 500), true)
+  assert.equal(isLiveStatusStale({ ...live, status_stale: true }, 500), true)
+  assert.equal(isLiveStatusStale({ ...live, status_fresh: false }, 500), true)
+  assert.equal(isLiveStatusStale({ ...live, telemetry_fresh: false }, 500), true)
+  assert.equal(isLiveStatusStale({ ...live, status_age_s: 9 }, 500), true)
+  assert.equal(isLiveStatusStale({ ...live, status_age_s: 0.4 }, 500), false)
+  const current = { ...live, schema: 'mango-live-flight-v1', status_fresh: true, telemetry_fresh: true }
+  assert.equal(isLiveStatusStale(current, 500), false)
+  assert.equal(isLiveStatusStale({ ...current, telemetry_fresh: undefined }, 500), true)
+  assert.equal(isLiveStatusStale({ connected: false, cached_status: {} }, 500), true)
+})
+
+test('track window is bounded and keeps newest points', () => {
+  let track = appendTrackPoint(undefined, pose('r1', 0), 4)
+  for (let seq = 1; seq <= 8; seq += 1) {
+    track = appendTrackPoint(track, pose('r1', seq, seq, 2, 3), 4)
+  }
+  assert.equal(track.points.length, 4)
+  assert.deepEqual(track.points.map(p => p.seq), [5, 6, 7, 8])
+})
+
+test('drone layout converts Blender/Gazebo coordinates relative to committed home', () => {
+  const home = { x: 10, y: -20, z: 3 }
+  assert.deepEqual(blenderToThree({ x: 12, y: -18, z: 5 }, home), {
+    x: 2, y: 2, z: -2,
+  })
+  const raw = {
+    home,
+    drones: [
+      { id: 'live', dynamic: true, x: 10, y: -20, z: 3.5, yaw_gazebo: 0.25, scale: 1 },
+      { id: 'display', dynamic: false, x: 13, y: -24, z: 4, yaw_gazebo: -0.5, scale: 0.88 },
+    ],
+  }
+  const layout = normalizeDroneLayout(raw, home)
+  assert.equal(layout.dynamic.position.y, 0.5)
+  assert.equal(layout.displays[0].position.x, 3)
+  assert.equal(layout.displays[0].position.y, 1)
+  assert.equal(layout.displays[0].position.z, 4)
+  assert.equal(layout.displays[0].yaw, -0.5)
+  assert.equal(layout.displays[0].scale, 0.88)
+  assert.equal(normalizeDroneLayout(raw, { ...home, x: 9 }).displays[0].position.x, 4)
+  assert.throws(() => blenderToThree({ x: 0, y: 0, z: null }, home), /有限/)
+})
+
+test('committed 8-drone layout has unique IDs and exactly one dynamic drone', () => {
+  const url = new URL('../scene/showcase/sculta_orchard_trial/drone_layout.json', import.meta.url)
+  const raw = JSON.parse(readFileSync(url, 'utf8'))
+  const layout = normalizeDroneLayout(raw)
+  assert.equal(layout.drones.length, 8)
+  assert.equal(new Set(layout.drones.map(d => d.id)).size, 8)
+  assert.equal(layout.dynamic.id, 'uav_live_01')
+  assert.equal(layout.displays.length, 7)
+  assert.equal(layout.displays.filter(d => d.dynamic).length, 0)
+  assert.equal(layout.dynamic.position.x, 0)
+  assert.equal(layout.dynamic.position.z, 0)
+  const webUrl = new URL('../scene/showcase/sculta_orchard_trial/live_web/drone_layout.json', import.meta.url)
+  const webRaw = JSON.parse(readFileSync(webUrl, 'utf8'))
+  assert.deepEqual(webRaw.drones.map(d => [d.id, d.x, d.y, d.z, d.dynamic]),
+    raw.drones.map(d => [d.id, d.x, d.y, d.z, d.dynamic]))
+  layout.displays.forEach(drone => {
+    assert.ok(Number.isFinite(drone.position.x))
+    assert.ok(Number.isFinite(drone.position.y))
+    assert.ok(Number.isFinite(drone.position.z))
+  })
+  const duplicate = structuredClone(raw)
+  duplicate.drones[1].id = duplicate.drones[0].id
+  assert.throws(() => normalizeDroneLayout(duplicate), /重复/)
+  const twoDynamic = structuredClone(raw)
+  twoDynamic.drones[1].dynamic = true
+  twoDynamic.dynamic_count = 2
+  assert.throws(() => normalizeDroneLayout(twoDynamic), /恰好/)
+})
+
+test('legacy sites remain a four-display fallback without duplicating dynamic home', () => {
+  const home = { x: 14.960386, y: -15.149575, z: 0.321289 }
+  const sites = [
+    { site_id: 'SITE_01', x: 1, y: 2, z: 3, dynamic: false },
+    { site_id: 'SITE_02', x: 4, y: 5, z: 6, dynamic: false },
+    { site_id: 'SITE_03', ...home, dynamic: true },
+    { site_id: 'SITE_04', x: 7, y: 8, z: 9 },
+    { site_id: 'SITE_05', x: 10, y: 11, z: 12 },
+  ]
+  const displays = dronesFromLegacySites(sites, home)
+  assert.equal(displays.length, 4)
+  assert.equal(new Set(displays.map(d => d.id)).size, 4)
+  assert.ok(displays.every(d => !d.dynamic && d.legacy))
+  assert.equal(displays[0].position.y, 3 - home.z + 0.25)
+})
+
+test('current orchard copy and manifest describe simplified collisions and road overlay', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  const tab = readFileSync(`${root}/platform/src/components/OrchardLiveTab.jsx`, 'utf8')
+  const panel = readFileSync(`${root}/platform/src/components/LiveFlightPanel.jsx`, 'utf8')
+  const manifest = JSON.parse(readFileSync(`${root}/scene/showcase/sculta_orchard_trial/live_web/manifest.json`, 'utf8'))
+  assert.match(tab, /简化树干\/树冠碰撞包络/)
+  assert.doesNotMatch(tab, /树木无碰撞/)
+  assert.doesNotMatch(panel, /树木无碰撞/)
+  assert.match(manifest.grass.coverage, /roads sit above the grass surface/)
+  assert.equal(manifest.grass.road_mask, 'none; measured road surface is above the grass overlay')
+  assert.equal(manifest.flight_validation.run_id, '20261215_081218')
+  assert.match(manifest.flight_validation.scope, /not a new flight after final display\/grass changes/)
+  const scene = readFileSync(`${root}/platform/src/components/LiveOrchardScene.jsx`, 'utf8')
+  assert.match(scene, /scene-drone-label/)
+  assert.match(scene, /visibleDroneLabels/)
+})
+
+test('final rotor evidence separates motion from model metadata without duplicate-key overwrite', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  const evidence = JSON.parse(readFileSync(
+    `${root}/results/orchard_live/evidence/display_rotor_samples_final_r3_bound.json`, 'utf8'))
+  const summary = evidence.summary
+  const motion = summary.rotor_motion_by_entity
+  const models = summary.rotor_model_by_entity
+  const entities = Object.keys(motion)
+  assert.equal(entities.length, 32)
+  assert.equal(new Set(entities).size, 32)
+  assert.ok(entities.every(entity => Number.isFinite(motion[entity].moving_samples)))
+  const displays = entities.filter(entity => models[entity] === 'uav_display')
+  const x500 = entities.filter(entity => models[entity] === 'x500_live')
+  assert.equal(displays.length, 28)
+  assert.equal(x500.length, 4)
+  assert.ok(displays.every(entity => motion[entity].moving_samples >= 2))
+})
+
+test('rotor animation keeps displays turning and speeds up armed/live drones', () => {
+  assert.equal(rotorSpeedFor(null, false), 18)
+  assert.ok(rotorSpeedFor(null, true) > 0)
+  assert.ok(rotorSpeedFor({ armed: true, landed: true }, true)
+    > rotorSpeedFor({ armed: false }, true))
+  assert.ok(rotorSpeedFor({ armed: true, landed: false }, true)
+    > rotorSpeedFor({ armed: true, landed: true }, true))
+})

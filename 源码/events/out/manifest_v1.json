@@ -1,0 +1,571 @@
+{
+  "schema_version": "1.0",
+  "lib_version": "v1",
+  "generator_version": "1.0.0",
+  "created_at": "2026-12-04T23:51:11",
+  "config": {
+    "plot_id": "P01",
+    "groups": 30,
+    "events_per_group": 120,
+    "count_jitter": 0.2,
+    "decoy_ratio": 0.4,
+    "clusters": 6,
+    "cluster_prob": 0.7,
+    "cluster_sigma_m": 18.0,
+    "slope_bias": "none",
+    "radius_min_m": 15.0,
+    "radius_max_m": 40.0,
+    "width_m": 235.0,
+    "height_m": 280.0,
+    "row_spacing_m": 3.0,
+    "tree_spacing_m": 4.0,
+    "base_elev_m": 1420.0,
+    "slope_deg": 12.0,
+    "origin_e": 470000.0,
+    "origin_n": 2930000.0,
+    "trigger_window": "0-3600",
+    "seed": 20261204,
+    "date": "20261204",
+    "category_weights": {
+      "PEST": 0.28,
+      "DISEASE": 0.28,
+      "GROWTH": 0.18,
+      "FOREIGN": 0.16,
+      "FIRE": 0.1
+    },
+    "decoy_types": [
+      "REFLECTIVE_FILM",
+      "FRUIT_BAG",
+      "LEAF_PILE",
+      "WATER_STAIN",
+      "MULCH_FILM"
+    ]
+  },
+  "totals": {
+    "groups": 30,
+    "events": 3676,
+    "category_counts": {
+      "PEST": 1066,
+      "DISEASE": 989,
+      "GROWTH": 665,
+      "FOREIGN": 575,
+      "FIRE": 381
+    },
+    "truth_counts": {
+      "REAL": 2192,
+      "DECOY": 1484
+    }
+  },
+  "groups": [
+    {
+      "file": "events_v1_g01_s20261204.json",
+      "seed": 20261204,
+      "event_count": 139,
+      "category_counts": {
+        "PEST": 56,
+        "DISEASE": 27,
+        "GROWTH": 17,
+        "FOREIGN": 23,
+        "FIRE": 16
+      },
+      "truth_counts": {
+        "REAL": 98,
+        "DECOY": 41
+      },
+      "sha256": "2a11873a6a75a4bf532940482516febacdc391ffc3bcc39c5942768f554176c3"
+    },
+    {
+      "file": "events_v1_g02_s20269123.json",
+      "seed": 20269123,
+      "event_count": 102,
+      "category_counts": {
+        "PEST": 37,
+        "DISEASE": 26,
+        "GROWTH": 14,
+        "FOREIGN": 8,
+        "FIRE": 17
+      },
+      "truth_counts": {
+        "REAL": 66,
+        "DECOY": 36
+      },
+      "sha256": "ad5fb28ef7b8fc39244251f6c9921efe1286e055b00d82c6aac2098090f6547a"
+    },
+    {
+      "file": "events_v1_g03_s20277042.json",
+      "seed": 20277042,
+      "event_count": 98,
+      "category_counts": {
+        "PEST": 29,
+        "DISEASE": 23,
+        "GROWTH": 22,
+        "FOREIGN": 17,
+        "FIRE": 7
+      },
+      "truth_counts": {
+        "REAL": 57,
+        "DECOY": 41
+      },
+      "sha256": "4c20b35dd59ac363e618e2b724d3697d1e61caa60deeaab814cb80280a1b3495"
+    },
+    {
+      "file": "events_v1_g04_s20284961.json",
+      "seed": 20284961,
+      "event_count": 132,
+      "category_counts": {
+        "PEST": 27,
+        "DISEASE": 37,
+        "GROWTH": 24,
+        "FOREIGN": 28,
+        "FIRE": 16
+      },
+      "truth_counts": {
+        "REAL": 81,
+        "DECOY": 51
+      },
+      "sha256": "9263f88e5dca628840d0118374eae233957c818add05e53aaf1141be0f5abae7"
+    },
+    {
+      "file": "events_v1_g05_s20292880.json",
+      "seed": 20292880,
+      "event_count": 112,
+      "category_counts": {
+        "PEST": 32,
+        "DISEASE": 28,
+        "GROWTH": 19,
+        "FOREIGN": 18,
+        "FIRE": 15
+      },
+      "truth_counts": {
+        "REAL": 63,
+        "DECOY": 49
+      },
+      "sha256": "a87a2019cd584b3258826225515d9d83787a8767a3dfd90eb287c535d0c8297a"
+    },
+    {
+      "file": "events_v1_g06_s20300799.json",
+      "seed": 20300799,
+      "event_count": 136,
+      "category_counts": {
+        "PEST": 37,
+        "DISEASE": 41,
+        "GROWTH": 26,
+        "FOREIGN": 19,
+        "FIRE": 13
+      },
+      "truth_counts": {
+        "REAL": 76,
+        "DECOY": 60
+      },
+      "sha256": "406f659525222dc0fa8c336b585c92c0ee22c390b893c1845a5bb7fc37c34b7b"
+    },
+    {
+      "file": "events_v1_g07_s20308718.json",
+      "seed": 20308718,
+      "event_count": 133,
+      "category_counts": {
+        "PEST": 38,
+        "DISEASE": 37,
+        "GROWTH": 18,
+        "FOREIGN": 26,
+        "FIRE": 14
+      },
+      "truth_counts": {
+        "REAL": 80,
+        "DECOY": 53
+      },
+      "sha256": "0a68d9a21581732e76768ca27b8e6f1d067e39bdfeb424ac3af82d0db1e6b387"
+    },
+    {
+      "file": "events_v1_g08_s20316637.json",
+      "seed": 20316637,
+      "event_count": 143,
+      "category_counts": {
+        "PEST": 36,
+        "DISEASE": 33,
+        "GROWTH": 35,
+        "FOREIGN": 26,
+        "FIRE": 13
+      },
+      "truth_counts": {
+        "REAL": 91,
+        "DECOY": 52
+      },
+      "sha256": "c91d7ba4bb8cc2b0a08f5ba53d49f5bc91a5e2ec4e2c8b4e0f47896b87f7f8b9"
+    },
+    {
+      "file": "events_v1_g09_s20324556.json",
+      "seed": 20324556,
+      "event_count": 126,
+      "category_counts": {
+        "PEST": 44,
+        "DISEASE": 34,
+        "GROWTH": 21,
+        "FOREIGN": 16,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 79,
+        "DECOY": 47
+      },
+      "sha256": "76fefec3470d293881bf631d8c4c6f550779b65c6496a4f04a9320b5997cae80"
+    },
+    {
+      "file": "events_v1_g10_s20332475.json",
+      "seed": 20332475,
+      "event_count": 126,
+      "category_counts": {
+        "PEST": 42,
+        "DISEASE": 35,
+        "GROWTH": 27,
+        "FOREIGN": 16,
+        "FIRE": 6
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 55
+      },
+      "sha256": "9aea2bb5fa11e8df8a35f96bf987eedcbe4c749183c9db8590bc2d2cb0706edf"
+    },
+    {
+      "file": "events_v1_g11_s20340394.json",
+      "seed": 20340394,
+      "event_count": 103,
+      "category_counts": {
+        "PEST": 33,
+        "DISEASE": 26,
+        "GROWTH": 19,
+        "FOREIGN": 13,
+        "FIRE": 12
+      },
+      "truth_counts": {
+        "REAL": 53,
+        "DECOY": 50
+      },
+      "sha256": "031a32bef3a17558b91891b9012eff5d1b36528766e70f8162b881d3f5941df7"
+    },
+    {
+      "file": "events_v1_g12_s20348313.json",
+      "seed": 20348313,
+      "event_count": 140,
+      "category_counts": {
+        "PEST": 33,
+        "DISEASE": 43,
+        "GROWTH": 32,
+        "FOREIGN": 24,
+        "FIRE": 8
+      },
+      "truth_counts": {
+        "REAL": 81,
+        "DECOY": 59
+      },
+      "sha256": "f34236c4d0916af09aa068a81e97bef03950d9696a373f8badaf579f02a7fde0"
+    },
+    {
+      "file": "events_v1_g13_s20356232.json",
+      "seed": 20356232,
+      "event_count": 139,
+      "category_counts": {
+        "PEST": 36,
+        "DISEASE": 36,
+        "GROWTH": 26,
+        "FOREIGN": 28,
+        "FIRE": 13
+      },
+      "truth_counts": {
+        "REAL": 75,
+        "DECOY": 64
+      },
+      "sha256": "e1ff6833fc6954ab79172a7831d677fd7267f0233c28af0f42e1dcf8e1f8da85"
+    },
+    {
+      "file": "events_v1_g14_s20364151.json",
+      "seed": 20364151,
+      "event_count": 134,
+      "category_counts": {
+        "PEST": 37,
+        "DISEASE": 42,
+        "GROWTH": 21,
+        "FOREIGN": 16,
+        "FIRE": 18
+      },
+      "truth_counts": {
+        "REAL": 80,
+        "DECOY": 54
+      },
+      "sha256": "00062f50ffa241cd1bbe14b9c4388385f22422028dba54d889243a3d515cdbb9"
+    },
+    {
+      "file": "events_v1_g15_s20372070.json",
+      "seed": 20372070,
+      "event_count": 102,
+      "category_counts": {
+        "PEST": 36,
+        "DISEASE": 23,
+        "GROWTH": 14,
+        "FOREIGN": 15,
+        "FIRE": 14
+      },
+      "truth_counts": {
+        "REAL": 65,
+        "DECOY": 37
+      },
+      "sha256": "0d3ff01fba723832b56ffae3065c8ce9da11505b680827d726aee0366b14cb98"
+    },
+    {
+      "file": "events_v1_g16_s20379989.json",
+      "seed": 20379989,
+      "event_count": 133,
+      "category_counts": {
+        "PEST": 37,
+        "DISEASE": 35,
+        "GROWTH": 18,
+        "FOREIGN": 24,
+        "FIRE": 19
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 62
+      },
+      "sha256": "ae73f9115e268d00487813698bab67a7f687da9c4aaabfe634ddea46bce03160"
+    },
+    {
+      "file": "events_v1_g17_s20387908.json",
+      "seed": 20387908,
+      "event_count": 103,
+      "category_counts": {
+        "PEST": 31,
+        "DISEASE": 30,
+        "GROWTH": 16,
+        "FOREIGN": 13,
+        "FIRE": 13
+      },
+      "truth_counts": {
+        "REAL": 67,
+        "DECOY": 36
+      },
+      "sha256": "8247577ab1be8aafb31f92a1f1237edb77b039f059033fb245e8edb7782ed762"
+    },
+    {
+      "file": "events_v1_g18_s20395827.json",
+      "seed": 20395827,
+      "event_count": 105,
+      "category_counts": {
+        "PEST": 23,
+        "DISEASE": 34,
+        "GROWTH": 22,
+        "FOREIGN": 15,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 34
+      },
+      "sha256": "0725437515d32d6b89f7efce9598aa5ef9390a404a54f524c41f47eb8442bc6a"
+    },
+    {
+      "file": "events_v1_g19_s20403746.json",
+      "seed": 20403746,
+      "event_count": 110,
+      "category_counts": {
+        "PEST": 29,
+        "DISEASE": 35,
+        "GROWTH": 19,
+        "FOREIGN": 16,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 58,
+        "DECOY": 52
+      },
+      "sha256": "e67d5b94f7cb172e03f9f72e94cb1a3db63f931617857cd27d91f3a95bed2d0c"
+    },
+    {
+      "file": "events_v1_g20_s20411665.json",
+      "seed": 20411665,
+      "event_count": 140,
+      "category_counts": {
+        "PEST": 39,
+        "DISEASE": 39,
+        "GROWTH": 24,
+        "FOREIGN": 23,
+        "FIRE": 15
+      },
+      "truth_counts": {
+        "REAL": 84,
+        "DECOY": 56
+      },
+      "sha256": "114baa242a244a74ed79570c76e22718bb5392fb276c233a115d547607089e90"
+    },
+    {
+      "file": "events_v1_g21_s20419584.json",
+      "seed": 20419584,
+      "event_count": 138,
+      "category_counts": {
+        "PEST": 45,
+        "DISEASE": 36,
+        "GROWTH": 28,
+        "FOREIGN": 18,
+        "FIRE": 11
+      },
+      "truth_counts": {
+        "REAL": 85,
+        "DECOY": 53
+      },
+      "sha256": "7640fc627b7c1dbb405df57de67bb705407f91caf8cdb05910ae66fd8485f30d"
+    },
+    {
+      "file": "events_v1_g22_s20427503.json",
+      "seed": 20427503,
+      "event_count": 111,
+      "category_counts": {
+        "PEST": 29,
+        "DISEASE": 31,
+        "GROWTH": 17,
+        "FOREIGN": 21,
+        "FIRE": 13
+      },
+      "truth_counts": {
+        "REAL": 61,
+        "DECOY": 50
+      },
+      "sha256": "e6ca49ab6dfac3da538fcc684571a96ca8999b796d7dd3360a49b3fb70254a97"
+    },
+    {
+      "file": "events_v1_g23_s20435422.json",
+      "seed": 20435422,
+      "event_count": 115,
+      "category_counts": {
+        "PEST": 31,
+        "DISEASE": 36,
+        "GROWTH": 17,
+        "FOREIGN": 19,
+        "FIRE": 12
+      },
+      "truth_counts": {
+        "REAL": 71,
+        "DECOY": 44
+      },
+      "sha256": "4ae80e2872a4babc78fcc22756fd31b10fda9f36c30adafff9297a7bc0f7fa20"
+    },
+    {
+      "file": "events_v1_g24_s20443341.json",
+      "seed": 20443341,
+      "event_count": 140,
+      "category_counts": {
+        "PEST": 36,
+        "DISEASE": 28,
+        "GROWTH": 29,
+        "FOREIGN": 28,
+        "FIRE": 19
+      },
+      "truth_counts": {
+        "REAL": 92,
+        "DECOY": 48
+      },
+      "sha256": "b7586bf183c4e92815449c10f909647c788f95ee8a54b52bcde27e01dee93f0c"
+    },
+    {
+      "file": "events_v1_g25_s20451260.json",
+      "seed": 20451260,
+      "event_count": 139,
+      "category_counts": {
+        "PEST": 41,
+        "DISEASE": 38,
+        "GROWTH": 30,
+        "FOREIGN": 20,
+        "FIRE": 10
+      },
+      "truth_counts": {
+        "REAL": 81,
+        "DECOY": 58
+      },
+      "sha256": "2f4c00b74c7ef0f3e49db955413d83bbd238d8044207c958271c5e26069ee443"
+    },
+    {
+      "file": "events_v1_g26_s20459179.json",
+      "seed": 20459179,
+      "event_count": 134,
+      "category_counts": {
+        "PEST": 43,
+        "DISEASE": 29,
+        "GROWTH": 24,
+        "FOREIGN": 20,
+        "FIRE": 18
+      },
+      "truth_counts": {
+        "REAL": 78,
+        "DECOY": 56
+      },
+      "sha256": "7b4585232fcf1a87708af926f7bf134703ce66961ff820337b85d8fcd17690d2"
+    },
+    {
+      "file": "events_v1_g27_s20467098.json",
+      "seed": 20467098,
+      "event_count": 126,
+      "category_counts": {
+        "PEST": 32,
+        "DISEASE": 34,
+        "GROWTH": 33,
+        "FOREIGN": 19,
+        "FIRE": 8
+      },
+      "truth_counts": {
+        "REAL": 68,
+        "DECOY": 58
+      },
+      "sha256": "8fe715c5de32c1e14a8f0be6d03df2fef8386baacc5304704cb2d78b41edf639"
+    },
+    {
+      "file": "events_v1_g28_s20475017.json",
+      "seed": 20475017,
+      "event_count": 116,
+      "category_counts": {
+        "PEST": 31,
+        "DISEASE": 36,
+        "GROWTH": 23,
+        "FOREIGN": 16,
+        "FIRE": 10
+      },
+      "truth_counts": {
+        "REAL": 75,
+        "DECOY": 41
+      },
+      "sha256": "abc1721334f56dac1fa76196266441b47da9ec8830721ec733d938a889945d27"
+    },
+    {
+      "file": "events_v1_g29_s20482936.json",
+      "seed": 20482936,
+      "event_count": 97,
+      "category_counts": {
+        "PEST": 28,
+        "DISEASE": 23,
+        "GROWTH": 16,
+        "FOREIGN": 22,
+        "FIRE": 8
+      },
+      "truth_counts": {
+        "REAL": 56,
+        "DECOY": 41
+      },
+      "sha256": "49a36fc50eb637516cc1f04e26015bbc76a6ed9bf32af9a9df0286b1f2fb1629"
+    },
+    {
+      "file": "events_v1_g30_s20490855.json",
+      "seed": 20490855,
+      "event_count": 104,
+      "category_counts": {
+        "PEST": 38,
+        "DISEASE": 34,
+        "GROWTH": 14,
+        "FOREIGN": 8,
+        "FIRE": 10
+      },
+      "truth_counts": {
+        "REAL": 58,
+        "DECOY": 46
+      },
+      "sha256": "ec569bff87fdfff57e1e1b263dbf6764806bd8d83c0ee557361d8b765d5e8808"
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+[
+  {
+    "material": "Material",
+    "blend_method": "HASHED",
+    "alpha_mode": "DITHERED",
+    "images": [
+      {
+        "node": "Image Texture",
+        "image": "Image_0.003",
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "colorspace": "sRGB",
+        "has_data": true
+      }
+    ]
+  },
+  {
+    "material": "material",
+    "blend_method": "HASHED",
+    "alpha_mode": "DITHERED",
+    "images": [
+      {
+        "node": "Image Texture",
+        "image": "Image_8.002",
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "colorspace": "sRGB",
+        "has_data": true
+      },
+      {
+        "node": "Image Texture.001",
+        "image": "Image_9",
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "colorspace": "Non-Color",
+        "has_data": true
+      },
+      {
+        "node": "Image Texture.002",
+        "image": "Image_10",
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "colorspace": "Non-Color",
+        "has_data": true
+      }
+    ]
+  },
+  {
+    "material": "material_0",
+    "blend_method": "HASHED",
+    "alpha_mode": "DITHERED",
+    "images": [
+      {
+        "node": "Image Texture",
+        "image": "Image_2.001",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "colorspace": "sRGB",
+        "has_data": true
+      },
+      {
+        "node": "Image Texture.001",
+        "image": "Image_0.002",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "colorspace": "sRGB",
+        "has_data": true
+      },
+      {
+        "node": "Image Texture.002",
+        "image": "Image_1.001",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "colorspace": "Non-Color",
+        "has_data": true
+      },
+      {
+        "node": "Image Texture.003",
+        "image": "Image_3.003",
+        "size": [
+          2048,
+          2048
+        ],
+        "channels": 4,
+        "colorspace": "Non-Color",
+        "has_data": true
+      }
+    ]
+  },
+  {
+    "material": "Rock_005_u1_v1",
+    "blend_method": "HASHED",
+    "alpha_mode": "DITHERED",
+    "images": [
+      {
+        "node": "Image Texture",
+        "image": "Image_0",
+        "size": [
+          1024,
+          1024
+        ],
+        "channels": 4,
+        "colorspace": "sRGB",
+        "has_data": true
+      }
+    ]
+  }
+]

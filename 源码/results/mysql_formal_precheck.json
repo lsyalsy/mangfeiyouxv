@@ -1,0 +1,14 @@
+{
+  "host": "127.0.0.1",
+  "port": 3306,
+  "user": "root",
+  "database": "mango_orchard",
+  "mode": "READ_ONLY",
+  "version": "8.0.44",
+  "database_exists": false,
+  "table_count": 0,
+  "tables": [],
+  "key_row_counts": {},
+  "active_admin_count": null,
+  "result": "READ_ONLY_OK"
+}

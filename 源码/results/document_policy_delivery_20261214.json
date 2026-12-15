@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-14",
+  "authority": "用户确认 项目设计文档/Word/ 下三份为正式 Word；PDF/ 仅为发布快照",
+  "updated_documents": [
+    {
+      "path": "项目设计文档/Word/芒飞有序_项目规划书.docx",
+      "before_sha256": "e2e64ac2a3f2473f47a3468e728abcda9c4e0a7dc230fbfaefd2b98b289260ff",
+      "after_sha256": "592f4affc00605f2fe066664d25fb538c94e4563e3b0dd22301a860557e03e37",
+      "changed_paragraphs": 1,
+      "backup": "项目设计文档/旧版存档/芒飞有序_项目规划书_20261214_处方口径改前.docx"
+    },
+    {
+      "path": "项目设计文档/Word/芒飞有序_技术方案.docx",
+      "before_sha256": "54ce093c75363c5149cb549bf158118b214e3f342d15ddb875aab7d0a819b18e",
+      "after_sha256": "6e893a2a48d2d9fca176aa4b823ba1ad9b7af77852c911331c4a8c39e5e69406",
+      "changed_text_nodes": 7,
+      "backup": "项目设计文档/旧版存档/芒飞有序_技术方案_20261214_处方口径改前.docx"
+    }
+  ],
+  "unchanged_document": {
+    "path": "项目设计文档/Word/芒飞有序_项目申报书.docx",
+    "content_modified": false
+  },
+  "final_package_integrity": {
+    "zip_test": "PASS",
+    "xml_parse": "PASS",
+    "ooxml_pack_validation": "PASS",
+    "paragraph_counts": "411 -> 411; 1214 -> 1214",
+    "only_changed_package_part": "word/document.xml",
+    "stale_phrases_found": [],
+    "visual_page_render": "NOT_COMPLETED",
+    "visual_note": "Word COM export hung in headless automation and was stopped; LibreOffice/pdftoppm unavailable. No claim of page-by-page visual inspection."
+  },
+  "archived_root_drafts": [
+    {
+      "from": "项目设计文档/芒飞有序_项目申报书.docx",
+      "to": "项目设计文档/旧版存档/芒飞有序_项目申报书_20261214_旧主线.docx",
+      "sha256": "791c5ea8dbf4f7c5c2df6c062c41c5452ae68feaa75532520c72e0c1561ec589"
+    },
+    {
+      "from": "项目设计文档/芒飞有序_项目规划书.docx",
+      "to": "项目设计文档/旧版存档/芒飞有序_项目规划书_20261214_旧主线.docx",
+      "sha256": "ed13b60c3ef19bbff3aa85eaf6a28739a1728af26b374edee138818fc29e03c4"
+    },
+    {
+      "from": "项目设计文档/芒飞有序_技术方案V1.docx",
+      "to": "项目设计文档/旧版存档/芒飞有序_技术方案V1_20261214_旧主线.docx",
+      "sha256": "05989f454fefda3b7c70763cbfa102507ff31adb4310e578f128b59dc81cc038"
+    }
+  ],
+  "pdf": {
+    "existing_pdfs_overwritten": false,
+    "status": "PDF/ 中规划书和技术方案仍为修改前发布快照，需在 Word 中确认版式后重新导出"
+  },
+  "policy": {
+    "new_default": "suspected_spray15",
+    "SUSPECTED": "SPRAY_UP; dose_factor=1.15",
+    "CONFIRMED_NORMAL": "SPRAY_UP; dose_factor=1.40",
+    "CONFIRMED_SEVERITY_5_REAL": "STOP; dose_factor=0.0",
+    "UNKNOWN": "RECHECK; dose_factor=None",
+    "legacy_v1": "v1_recheck only reproduces archived v1 actions; events/out unchanged"
+  },
+  "rules_updated": ["AGENTS.md", "PROJECT_MEMORY.md", ".trae/specs/mysql-multiuser-platform/formal_db_blocked.md"]
+}

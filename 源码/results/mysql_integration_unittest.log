@@ -1,0 +1,60 @@
+$ D:\SoftWare\Anaconda\anaconda\envs\trae_env\python.exe -m unittest tests.test_mysql_platform -v
+ cwd=D:\ExperimentTRAE\芒飞有序\源码
+
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 401
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:20] POST /api/auth/login 429
+[12/Dec/2026 16:33:21] GET /api/devices 401
+[12/Dec/2026 16:33:21] GET /scene-assets/orchard_overview.png 401
+[12/Dec/2026 16:33:21] POST /api/auth/login 401
+[12/Dec/2026 16:33:21] POST /api/auth/login 200
+[12/Dec/2026 16:33:21] GET /api/users 200
+[12/Dec/2026 16:33:22] POST /api/auth/login 200
+[12/Dec/2026 16:33:22] POST /api/missions 403
+[12/Dec/2026 16:33:22] POST /api/auth/login 200
+[12/Dec/2026 16:33:22] POST /api/missions 403
+[12/Dec/2026 16:33:22] POST /api/missions 201
+[12/Dec/2026 16:33:22] POST /api/devices 201
+[12/Dec/2026 16:33:22] POST /api/ingest/DEV-20261212-957030 401
+[12/Dec/2026 16:33:22] POST /api/ingest/DEV-20261212-957030 202
+[12/Dec/2026 16:33:22] POST /api/ingest/DEV-20261212-957030 202
+[12/Dec/2026 16:33:22] POST /api/ingest/DEV-20261212-957030 202
+[12/Dec/2026 16:33:22] GET /api/devices/DEV-20261212-957030/telemetry 200
+[12/Dec/2026 16:33:22] GET /api/devices/DEV-20261212-957030/telemetry 200
+[12/Dec/2026 16:33:22] GET /api/auth/me 200
+[12/Dec/2026 16:33:22] POST /api/users/3/update 400
+[12/Dec/2026 16:33:23] POST /api/auth/login 200
+[12/Dec/2026 16:33:23] POST /api/missions 201
+[12/Dec/2026 16:33:23] POST /api/devices 201
+[12/Dec/2026 16:33:23] POST /api/events/review 200
+[12/Dec/2026 16:33:24] GET /api/missions 200
+[12/Dec/2026 16:33:24] GET /api/devices 200
+[12/Dec/2026 16:33:24] GET /api/events 200
+[12/Dec/2026 16:33:24] POST /api/events/review 200
+[12/Dec/2026 16:33:24] GET /api/events 200
+test_device_concurrent_telemetry_and_persistence (tests.test_mysql_platform.AuthAndRepositoryTests.test_device_concurrent_telemetry_and_persistence) ... ok
+test_password_session_csrf_and_last_admin (tests.test_mysql_platform.AuthAndRepositoryTests.test_password_session_csrf_and_last_admin) ... ok
+test_schema_required_constraints_detected (tests.test_mysql_platform.AuthAndRepositoryTests.test_schema_required_constraints_detected) ... ok
+test_concurrent_bad_logins_are_rate_limited (tests.test_mysql_platform.HTTPTests.test_concurrent_bad_logins_are_rate_limited) ... ok
+test_login_rbac_csrf_and_device_ingest (tests.test_mysql_platform.HTTPTests.test_login_rbac_csrf_and_device_ingest) ... ok
+test_restart_persistence_and_review_ownership (tests.test_mysql_platform.HTTPTests.test_restart_persistence_and_review_ownership) ... ok
+test_legacy_sqlite_and_runtime_migration (tests.test_mysql_platform.MigrationTests.test_legacy_sqlite_and_runtime_migration) ... ok
+test_scene_import_events_and_isolated_plot_rebuild (tests.test_mysql_platform.SceneMySQLTests.test_scene_import_events_and_isolated_plot_rebuild) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 10.887s
+
+OK

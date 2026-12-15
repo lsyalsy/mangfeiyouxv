@@ -1,0 +1,7 @@
+# 在 Ubuntu 24.04（WSL2）内使用系统 GDAL，避免 pip 编译
+#   sudo apt install gdal-bin python3-gdal
+numpy>=1.26
+Pillow>=10.0
+# 无 osgeo/GDAL 时的后备后端（rasterio 会使用自带 GDAL，pyproj 负责 CRS 转换）：
+rasterio>=1.3
+pyproj>=3.4

@@ -1,0 +1,190 @@
+{
+  "schema_version": "midterm-offline-status-v1",
+  "generated_at": "2026-12-09T17:09:04+00:00",
+  "project": "芒飞有序",
+  "scope": "SELECTED_TESTS_ONLY：仅用于开发排查，不代表 AC-1~AC-7 全量验收",
+  "partial": true,
+  "environment": {
+    "python": "3.12.16",
+    "executable": "D:\\SoftWare\\Anaconda\\anaconda\\envs\\trae_env\\python.exe",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cwd": "D:\\ExperimentTRAE\\芒飞有序\\源码"
+  },
+  "overall_offline": "PARTIAL",
+  "unit_tests": {
+    "command": [
+      "D:\\SoftWare\\Anaconda\\anaconda\\envs\\trae_env\\python.exe",
+      "-m",
+      "unittest",
+      "tests.test_events.EventReproducibilityTests.test_new_manifest_config_records_tree_count",
+      "-v"
+    ],
+    "cwd": "D:\\ExperimentTRAE\\芒飞有序\\源码",
+    "exit_code": 0,
+    "passed": true,
+    "duration_s": 0.219,
+    "summary": "Ran 1 test in 0.006s; OK",
+    "log": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\offline_partial_unittest.log"
+  },
+  "smoke_tests": [],
+  "acceptance_evidence": [
+    {
+      "ac": "AC-1",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_events.py",
+        "events/out/manifest_v1.json"
+      ]
+    },
+    {
+      "ac": "AC-2",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_scene.py",
+        "scene/"
+      ]
+    },
+    {
+      "ac": "AC-3",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_scene.py",
+        "tests/test_dem.py",
+        "scene/terrain_grid.py"
+      ]
+    },
+    {
+      "ac": "AC-4",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_pointcloud.py",
+        "results/pointcloud_synthetic.json"
+      ]
+    },
+    {
+      "ac": "AC-5",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_perception.py",
+        "results/gallery_gap.json"
+      ]
+    },
+    {
+      "ac": "AC-6",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "tests/test_ros2_logic.py",
+        "ros2_ws/src/mango_bridge/"
+      ]
+    },
+    {
+      "ac": "AC-7",
+      "status": "NOT_EVALUATED_SELECTED_TESTS_ONLY",
+      "evidence": [
+        "results/midterm_offline_status.json",
+        "results/offline_unittest.log"
+      ]
+    }
+  ],
+  "external_blockers": [
+    {
+      "id": "EXT-DEM",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实样地 DEM、UTM 范围、原点与南北朝向",
+      "reason": "尚未取得用户指定地块的真实 GeoTIFF 与范围；当前仅验证合成高程和模拟 GDAL 输出契约。",
+      "unblock": "下载 ALOS PALSAR 12.5 m 或 GLO-30/SRTM，提供 UTM bounds，在 Ubuntu 运行 dem/build_terrain.py 并加载 Gazebo 核对朝向。",
+      "milestone": "2026.12—2027.01"
+    },
+    {
+      "id": "EXT-SCENE-ASSETS",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实实拍树皮/树冠贴图、台地阶坎与障碍物位置",
+      "reason": "当前 GLB 为参数化低模几何，不含真实实拍材质，也不是逐棵复刻。",
+      "unblock": "取得授权后采集/整理贴图，用影像判读电杆、拉线、索道、水管；在 Gazebo 检查视觉、碰撞和冷启动。",
+      "milestone": "2027.01—2027.03"
+    },
+    {
+      "id": "EXT-POINTCLOUD",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实点云、单木真值与分割/冠层精度",
+      "reason": "只有合成林分回归；真实 F1、树高误差、冠幅/体积误差尚未评测。",
+      "unblock": "提供带坐标单位和地面基准的 LAS/LAZ/XYZ/PLY，以及每株位置、树高、冠幅实测真值；运行 pointcloud.cli real --truth。",
+      "milestone": "2027.02"
+    },
+    {
+      "id": "EXT-GALLERY",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "五类实拍图库、OOD 集、双标注与园主书面授权",
+      "reason": "未提供真实图片和授权；空库报告显示各类缺口，不能训练或报告识别精度。",
+      "unblock": "按 PEST≥500、DISEASE≥500、GROWTH≥300、FOREIGN≥200、FIRE≥100、OOD≥300 图片下限采集并标注，放入 train/val/test 后运行 gallery_audit。",
+      "milestone": "2027.02—2027.04"
+    },
+    {
+      "id": "EXT-DETECTION",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "真实检测/OOD 模型与 Precision/Recall/FPR/AUROC",
+      "reason": "当前只有指标计算工具和手算/随机向量测试，没有训练好的模型或独立预测集。",
+      "unblock": "完成训练、INT8 量化与独立实拍集预测，导出 y_true,y_score,ood_true,ood_score CSV 后运行 evaluate_predictions。",
+      "milestone": "2027.03—2027.04"
+    },
+    {
+      "id": "EXT-ROS-BUILD",
+      "status": "PENDING_UBUNTU",
+      "item": "ROS 2 Jazzy colcon 构建、消息 QoS 与 ros_gz 话题联调",
+      "reason": "当前 Windows 无 rclpy/ros_gz/PX4，仅完成纯逻辑测试、配置静态解析和语法检查。",
+      "unblock": "在 Ubuntu 24.04 安装锁定版本，匹配 px4_msgs，colcon build 两个包，按桥接 YAML 验证 /clock、里程计、图像和设定值。",
+      "milestone": "2027.03—2027.04"
+    },
+    {
+      "id": "EXT-SITL",
+      "status": "PENDING_UBUNTU",
+      "item": "PX4 SITL 起飞、航点、到位、悬停、RTL 与失效保护",
+      "reason": "状态机已离线测试，但未验证 PX4 解锁、Offboard 接受、uXRCE-DDS 和真实飞行动力学。",
+      "unblock": "从 auto_start=false 监听模式开始，依次单机悬停、正方形航点、超时/RTL、定位丢失；保存 bag 与日志。",
+      "milestone": "2027.03—2027.04"
+    },
+    {
+      "id": "EXT-MULTI",
+      "status": "PENDING_UBUNTU",
+      "item": "双机/三机 SITL 命名空间、端口与话题隔离",
+      "reason": "多机脚本仅做文本安全契约检查，未实际启动 tmux、PX4 或 Gazebo。",
+      "unblock": "先双机同时起飞且话题不串，再三机；记录实例端口、ROS 命名空间和资源占用。本项不等于 5 月后的航路网冲突消解算法验收。",
+      "milestone": "2027.04"
+    },
+    {
+      "id": "EXT-HITL",
+      "status": "BLOCKED_EXTERNAL",
+      "item": "Pixhawk/基础传感器 HITL 与资产登记",
+      "reason": "硬件未到货/未核验，固件和 SYS_HITL 未实际切换。",
+      "unblock": "2027.03 前到货并按学校资产规定登记；刷写与 SITL 一致固件，验证 SYS_HITL=1、传感器 MQTT 与时序日志。",
+      "milestone": "2027.03"
+    },
+    {
+      "id": "EXT-RTF",
+      "status": "PENDING_UBUNTU",
+      "item": "S0—S5 真实 RTF、CPU/内存/GPU 与冷启动基线",
+      "reason": "bench 工具和场景矩阵已备好，但未在目标 Ubuntu/Gazebo 运行，不能声称 RTF≥0.9。",
+      "unblock": "先跑 S0/S1/S2；S2 不达标则按预案缩至 30—50 亩并提前声明，S3 以后按需租 GPU。",
+      "milestone": "阶段一遗留/2027.03"
+    },
+    {
+      "id": "EXT-GEO-REG",
+      "status": "PENDING_UBUNTU",
+      "item": "局部 ENU、UTM、起飞点与事件坐标配准",
+      "reason": "现有事件坐标是局部占位值，ROS 桥接输出局部 ENU，尚未与真实地块原点和起飞点校准。",
+      "unblock": "用真实 DEM 原点、home 点和一次已知位置飞行完成配准；在配准前不要直接用事件 x/y 触发真实航线。",
+      "milestone": "2027.03—2027.04"
+    }
+  ],
+  "external_blocker_count": 11,
+  "completion_rate": {
+    "value": null,
+    "reason": "计划完成率须由项目负责人按申报书实际进度和中期认定填写；本工具不自动估算。"
+  },
+  "integrity_rules": [
+    "OFFLINE_PASS 只表示软件离线测试通过，不代表真实数据或仿真飞行通过。",
+    "SYNTHETIC_TEST 不得写成真实 DEM、真实点云或实拍识别精度。",
+    "PENDING_UBUNTU 必须在 Ubuntu/Gazebo/PX4 实际执行后才能更新。",
+    "BLOCKED_EXTERNAL 在输入、硬件或授权到位并完成实测前不得解除。"
+  ]
+}

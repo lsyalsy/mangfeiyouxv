@@ -1,0 +1,24 @@
+{
+  "result": "PASS",
+  "scope": "LOOPBACK_BROKER_18831 -> BRIDGE -> FORMAL_3306",
+  "device_id": "MQTT-FORMAL-E2E",
+  "message_id": "formal-e2e-1797154715",
+  "qos": 1,
+  "published_same_message_twice": true,
+  "mysql_rows_same_message": 1,
+  "mysql_rows_total_device": 1,
+  "local_jsonl_rows": 1,
+  "device_counter": 1,
+  "adapter_status": "MQTT_BRIDGE_CONNECTED",
+  "outbox_pending": 0,
+  "bridge_accepted": 1,
+  "bridge_duplicates": 1,
+  "bridge_rejected": 0,
+  "broker_errors": [],
+  "runtime_files": "isolated temp directory; removed after process stop",
+  "cleanup": {
+    "deleted_telemetry": 1,
+    "deleted_device": 1,
+    "remaining_device": 0
+  }
+}

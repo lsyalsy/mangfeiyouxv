@@ -1,0 +1,281 @@
+{
+  "schema": "mango-orchard-mission-v1",
+  "id": "ORCHARD_SITE03_ROAD_LOOP_V1",
+  "version": 1,
+  "validated": true,
+  "synthetic": true,
+  "georeferenced": false,
+  "notice": "合成山地果园 SITL 演示航线；不是真实 DEM、实测地块或作业安全认证。",
+  "site_id": "SITE_03",
+  "home_site": {
+    "x": 14.960386276245117,
+    "y": -15.149575233459473,
+    "z": 0.3212890625
+  },
+  "coordinate_frame": "home_relative_ned: x=north, y=east; relative_z above committed home",
+  "start_request": {
+    "frame": "home_relative_ned",
+    "takeoff_altitude_m": 8.0,
+    "geofence_radius_m": 70,
+    "max_altitude_m": 25,
+    "waypoint_timeout_s": 60,
+    "default_hold_s": 2.5,
+    "waypoints": [
+      {
+        "name": "road_-55m",
+        "x": 36.9516,
+        "y": -40.7145,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_-33m",
+        "x": 21.2935,
+        "y": -25.2698,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_-11m",
+        "x": 6.8605,
+        "y": -8.675,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+11m",
+        "x": -5.847,
+        "y": 9.2576,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+33m",
+        "x": -16.0535,
+        "y": 28.7379,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+55m",
+        "x": -25.3494,
+        "y": 48.6773,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "home_above",
+        "x": 0.1496,
+        "y": 0.0396,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      }
+    ]
+  },
+  "summary": {
+    "label": "SITE_03 主路往返演示",
+    "waypoint_count": 7,
+    "takeoff_altitude_m": 8.0,
+    "relative_altitude_m": 12.0,
+    "max_radius_m": 54.983,
+    "route_length_m": 164.87,
+    "estimated_flight_s": 120
+  },
+  "waypoints_local": [
+    {
+      "name": "road_-55m",
+      "x": 36.9516,
+      "y": -40.7145,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -40.7145,
+      "north_m": 36.9516,
+      "up_m": 12.0,
+      "scene_x": -40.7145,
+      "scene_y": 12.0,
+      "scene_z": -36.9516
+    },
+    {
+      "name": "road_-33m",
+      "x": 21.2935,
+      "y": -25.2698,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -25.2698,
+      "north_m": 21.2935,
+      "up_m": 12.0,
+      "scene_x": -25.2698,
+      "scene_y": 12.0,
+      "scene_z": -21.2935
+    },
+    {
+      "name": "road_-11m",
+      "x": 6.8605,
+      "y": -8.675,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -8.675,
+      "north_m": 6.8605,
+      "up_m": 12.0,
+      "scene_x": -8.675,
+      "scene_y": 12.0,
+      "scene_z": -6.8605
+    },
+    {
+      "name": "road_+11m",
+      "x": -5.847,
+      "y": 9.2576,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 9.2576,
+      "north_m": -5.847,
+      "up_m": 12.0,
+      "scene_x": 9.2576,
+      "scene_y": 12.0,
+      "scene_z": 5.847
+    },
+    {
+      "name": "road_+33m",
+      "x": -16.0535,
+      "y": 28.7379,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 28.7379,
+      "north_m": -16.0535,
+      "up_m": 12.0,
+      "scene_x": 28.7379,
+      "scene_y": 12.0,
+      "scene_z": 16.0535
+    },
+    {
+      "name": "road_+55m",
+      "x": -25.3494,
+      "y": 48.6773,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 48.6773,
+      "north_m": -25.3494,
+      "up_m": 12.0,
+      "scene_x": 48.6773,
+      "scene_y": 12.0,
+      "scene_z": 25.3494
+    },
+    {
+      "name": "home_above",
+      "x": 0.1496,
+      "y": 0.0396,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 0.0396,
+      "north_m": 0.1496,
+      "up_m": 12.0,
+      "scene_x": 0.0396,
+      "scene_y": 12.0,
+      "scene_z": -0.1496
+    }
+  ],
+  "clearance": {
+    "conflict_count": 0,
+    "conflicts": [],
+    "point_count": 7,
+    "segment_sample_count": 171,
+    "terrain_margin_rule": "point>=5m, segment>=4m",
+    "tree_margin_rule": "within4m horizontal: point>=2m, segment>=1.5m above root+actual_height",
+    "tree_collision_note": "首版 Gazebo 树木无碰撞，净空报告不能替代真实避障认证。",
+    "points": [
+      {
+        "index": 0,
+        "name": "road_-55m",
+        "station_along_road_m": -55.0,
+        "blender_x": -25.7541,
+        "blender_y": 21.802,
+        "ground_z": 0.0747,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 12.247,
+        "nearest_tree": {
+          "tree_id": "M2621",
+          "horizontal_m": 4.626,
+          "vertical_above_top_m": 4.564
+        }
+      },
+      {
+        "index": 1,
+        "name": "road_-33m",
+        "station_along_road_m": -33.0,
+        "blender_x": -10.3094,
+        "blender_y": 6.1439,
+        "ground_z": 0.1919,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 12.129,
+        "nearest_tree": {
+          "tree_id": "M2615",
+          "horizontal_m": 6.081,
+          "vertical_above_top_m": 4.471
+        }
+      },
+      {
+        "index": 2,
+        "name": "road_-11m",
+        "station_along_road_m": -11.0,
+        "blender_x": 6.2854,
+        "blender_y": -8.2891,
+        "ground_z": 0.2134,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 12.108,
+        "nearest_tree": null
+      },
+      {
+        "index": 3,
+        "name": "road_+11m",
+        "station_along_road_m": 11.0,
+        "blender_x": 24.218,
+        "blender_y": -20.9966,
+        "ground_z": 0.3643,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 11.957,
+        "nearest_tree": {
+          "tree_id": "M3008",
+          "horizontal_m": 6.983,
+          "vertical_above_top_m": 4.077
+        }
+      },
+      {
+        "index": 4,
+        "name": "road_+33m",
+        "station_along_road_m": 33.0,
+        "blender_x": 43.6983,
+        "blender_y": -31.2031,
+        "ground_z": 0.2339,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 12.087,
+        "nearest_tree": {
+          "tree_id": "M2807",
+          "horizontal_m": 4.732,
+          "vertical_above_top_m": 4.198
+        }
+      },
+      {
+        "index": 5,
+        "name": "road_+55m",
+        "station_along_road_m": 55.0,
+        "blender_x": 63.6377,
+        "blender_y": -40.499,
+        "ground_z": 0.7021,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 11.619,
+        "nearest_tree": null
+      },
+      {
+        "index": 6,
+        "name": "home_above",
+        "station_along_road_m": 0.0,
+        "blender_x": 15.0,
+        "blender_y": -15.0,
+        "ground_z": 0.3115,
+        "target_z": 12.3213,
+        "terrain_clearance_m": 12.01,
+        "nearest_tree": null
+      }
+    ]
+  }
+}

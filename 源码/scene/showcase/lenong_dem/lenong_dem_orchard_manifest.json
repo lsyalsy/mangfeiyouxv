@@ -1,0 +1,58 @@
+{
+  "scope": "公开论文点位的候选100亩DEM与局部展示性果园；非实测地块、非真实株行布局、非仿真结果",
+  "site_status": "SITE_UNCONFIRMED",
+  "bounds_known": false,
+  "paper_point": {
+    "name": "攀枝花市仁和区乐弄村三组，26度果园基地",
+    "lonlat_assumed_wgs84": [
+      101.7797222222,
+      26.4847222222
+    ],
+    "coordinate_reference_note": "论文坐标暂按WGS84用于DEM采样和UTM47N换算，原文大地基准尚未核实；不得直接作为测绘边界或无人机航点",
+    "paper_elevation_m": 1390,
+    "paper_slope_deg": 8,
+    "source": "胡斌等，间种绿肥及其还田对攀枝花地区芒果园土壤养分和芒果产量的影响，2021，DOI 10.19675/j.cnki.1006-687x.2021.01063"
+  },
+  "candidate_bounds_utm47n": [
+    776973.367,
+    2932235.689,
+    777231.567,
+    2932493.889
+  ],
+  "size_m": [
+    258.2,
+    258.2
+  ],
+  "area_mu": 100.0,
+  "elevation_absolute_range_m": [
+    1333.91,
+    1403.02
+  ],
+  "display_z_offset_m": 1333.913818359375,
+  "dem_resolution": "源GLO-30约30m；显示重采样129x129；不能识别台地坎、树行或树盘",
+  "terrain": {
+    "vertices": 16641,
+    "faces": 16384
+  },
+  "trees": {
+    "count": 20,
+    "linked_meshes": true,
+    "layout": "4行×6列范围内的示意补位，不是实测行向/株行距"
+  },
+  "grass": {
+    "clumps": 3000,
+    "vertices": 45000,
+    "faces": 18000
+  },
+  "rocks": 3,
+  "drone": "Mavic 3尺寸示意模型，静态展示",
+  "render": {
+    "threads": 2,
+    "samples": 16,
+    "resolution": [
+      1100,
+      760
+    ]
+  },
+  "simulation_connected": false
+}

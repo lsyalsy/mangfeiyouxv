@@ -1,0 +1,49 @@
+{
+  "base_url": "http://127.0.0.1:8787",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "database": "mango_orchard",
+    "user": "mango_app",
+    "password_configured": true
+  },
+  "version": "8.0.44",
+  "schema_ok": true,
+  "foreign_key_count": 16,
+  "required_primary_key_count": 21,
+  "required_unique_key_count": 10,
+  "health_status": 200,
+  "health_database": "MYSQL",
+  "login_status": 200,
+  "login_user": {
+    "id": 1,
+    "username": "admin",
+    "role": "ADMIN",
+    "is_active": true
+  },
+  "me_status": 200,
+  "me_user": "admin",
+  "users_status": 200,
+  "visible_user_count": 1,
+  "audit_status": 200,
+  "returned_audit_count": 2,
+  "bootstrap_status": 200,
+  "bootstrap_keys": [
+    "benchmark",
+    "current_user",
+    "dem",
+    "devices",
+    "handoff",
+    "manifest",
+    "midterm",
+    "missions",
+    "project",
+    "review_count",
+    "server_time",
+    "showcase"
+  ],
+  "logout_status": 200,
+  "after_logout_status": 200,
+  "after_logout_user": null,
+  "result": "PASS"
+}

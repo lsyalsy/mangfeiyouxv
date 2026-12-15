@@ -1,0 +1,18 @@
+{
+  "area_mu": 30,
+  "target_area_m2": 20000,
+  "footprint": "约206×128m椭圆候选边界内的实际可种植点，非实测30亩地块",
+  "tree_count": 1200,
+  "spacing_m": 4.05,
+  "tree_height_range_m": [
+    1.159,
+    1.55
+  ],
+  "selection": "排除坡度约>30°、停机坪6.5m净空和椭圆边界外；确定性抽样到1200株",
+  "trees_shared_geometry": true,
+  "worker": "construction_worker_in_orange_safety_vest.glb, 1.78m",
+  "rocks": "moss_rock_07，3处共享网格",
+  "pad_drone": "保留现有用户下载Mavic3+停机坪，未用Sculta代理替换",
+  "collision": "未生成；Geometry Nodes实例不等于可寻址单株属性表",
+  "origin": "停机坪中心(0,0,0)"
+}

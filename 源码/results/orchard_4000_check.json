@@ -1,0 +1,15 @@
+{
+  "directory": "D:\\ExperimentTRAE\\芒飞有序\\源码\\results\\orchard_synthetic_4000",
+  "passed": true,
+  "data_origin": "SYNTHETIC_TEST",
+  "tree_count": 4000,
+  "block_count": 96,
+  "checked_assets": 197,
+  "sdf_uri_count": 194,
+  "database_counts": {
+    "tree": 4000,
+    "event": 3676
+  },
+  "errors": [],
+  "boundary": "仅结构/哈希/数据库检查；Gazebo 实载与真实数据质量仍待 Ubuntu/外部验收"
+}
