@@ -250,3 +250,21 @@
 - **Test Requirements**:
   - `rule` TR-F-R4-03.1: `tests.final_build` 与当前 `dist/index.html` 实际引用且存在的 JS 一致，旧包若保留须明确为历史。
 - **Completion Evidence**: `collision_realism_verification.json` 的 `tests.final_build` 已改为 `vite build pass, index-C7YLJ6Di.js`，与 `platform/dist/index.html` 一致且文件存在；`superseded_build_note` 说明 `index-DwL-FBSD.js` 只是更早相机版本，不是当前 dist 入口。
+
+## Issue F-R5-01: R2 浏览器历史性能仍指向已覆盖的 JSON
+- **Status**: `completed`
+- **Priority**: medium
+- **Depends On**: None
+- **Discovered By**: Review R5
+- **Test Requirements**:
+  - `rule` TR-F-R5-01.1: R2 历史段不得把 `final_composition_browser.json` 写成来源；改为 `source=null` 的未绑定历史摘要，当前 R4 数值和 SHA 不变，JSON 可解析。
+- **Completion Evidence**: `collision_realism_verification.json` 的 `browser_final_r2` 已重命名为 `browser_historical_r2_unbound`，`source=null`，`source_status` 明确原始 60s JSON 被后续浏览器运行覆盖、无法独立复现，`note` 标明不是当前 R4 证据且当前值见 `browser_final_r4`。R2 的 164.6667/162/166 仅作为历史控制台摘要保留；R4 的 164.9667/164/165 与 source SHA `71279c78…` 未改。
+
+## Issue F-R6-01: dist 发布 manifest 仍是旧飞行验证索引
+- **Status**: `completed`
+- **Priority**: medium
+- **Depends On**: None
+- **Discovered By**: Review R6
+- **Test Requirements**:
+  - `rule` TR-F-R6-01.1: `live_web`、`public`、`dist` 三份 manifest 的 `flight_validation.run_id/scope` 与 081218 历史限定一致；新增回归防止 dist/public 漏同步，Node 全绿。
+- **Completion Evidence**: 递归比较 live_web/public/dist 公共文件，唯一内容差异是 dist `manifest.json`（贴图仅目录布局不同，文件名和内容对应）。已将 live_web 当前 manifest 同步到 dist，三份 SHA 均为 `0ac4555c7653f0ad6f1d024684f54203ad6d3f55d43bcee39a78ba9d57b5e029`，run_id 均为 `20261215_081218`。新增 “published public and dist manifests…” Node 测试，逐份断言 run_id、历史 scope、layout 与 static drone policy；**15/15 pass**。无需重新构建 JS、重飞或重测性能，world/layout/截图 SHA 不变。

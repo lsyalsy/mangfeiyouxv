@@ -1,0 +1,302 @@
+{
+  "3D资源": {
+    "files": 96,
+    "bytes": 2225319394,
+    "tracked": 0,
+    "untracked": 96,
+    "ignored_untracked": 96,
+    "over_100m": [
+      {
+        "path": "3D资源/pine_forest_at_sunset.glb",
+        "bytes": 148503796
+      },
+      {
+        "path": "3D资源/Blend/mountain_range_01.blend",
+        "bytes": 107652787
+      },
+      {
+        "path": "3D资源/Blend/peak_cliff_mountain_rock.blend",
+        "bytes": 157329017
+      },
+      {
+        "path": "3D资源/Blend/peak_mountain_hiking_trail.blend",
+        "bytes": 125697780
+      },
+      {
+        "path": "3D资源/Blend/pine_forest_at_sunset.blend",
+        "bytes": 308196000
+      }
+    ],
+    "extensions": {
+      ".blend": {
+        "count": 25,
+        "bytes": 1500195504
+      },
+      ".glb": {
+        "count": 17,
+        "bytes": 719223216
+      },
+      ".png": {
+        "count": 3,
+        "bytes": 4891710
+      },
+      ".mp4": {
+        "count": 1,
+        "bytes": 939368
+      },
+      ".log": {
+        "count": 48,
+        "bytes": 59581
+      },
+      ".json": {
+        "count": 2,
+        "bytes": 10015
+      }
+    }
+  },
+  "源码/scene/assets": {
+    "files": 165,
+    "bytes": 1602148040,
+    "tracked": 1,
+    "untracked": 164,
+    "ignored_untracked": 164,
+    "over_100m": [],
+    "extensions": {
+      ".blend": {
+        "count": 30,
+        "bytes": 784689648
+      },
+      ".blend1": {
+        "count": 14,
+        "bytes": 543385857
+      },
+      ".glb": {
+        "count": 52,
+        "bytes": 187128816
+      },
+      ".png": {
+        "count": 10,
+        "bytes": 51958505
+      },
+      ".jpg": {
+        "count": 31,
+        "bytes": 31488376
+      },
+      ".bin": {
+        "count": 3,
+        "bytes": 2205796
+      },
+      ".jpeg": {
+        "count": 5,
+        "bytes": 1081020
+      },
+      ".gltf": {
+        "count": 5,
+        "bytes": 153339
+      },
+      ".json": {
+        "count": 11,
+        "bytes": 37340
+      },
+      ".md": {
+        "count": 2,
+        "bytes": 16832
+      },
+      ".txt": {
+        "count": 2,
+        "bytes": 2511
+      }
+    }
+  },
+  "源码/scene/showcase": {
+    "files": 538,
+    "bytes": 4844088705,
+    "tracked": 91,
+    "untracked": 447,
+    "ignored_untracked": 440,
+    "over_100m": [
+      {
+        "path": "源码/scene/showcase/imported_orchard_scene.blend",
+        "bytes": 152867871
+      },
+      {
+        "path": "源码/scene/showcase/imported_orchard_scene.blend1",
+        "bytes": 155313113
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/mountain_orchard_full.blend",
+        "bytes": 210883846
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/mountain_orchard_ground.blend",
+        "bytes": 163201925
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/mountain_orchard_real_mango.blend",
+        "bytes": 149442100
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/mountain_orchard_scale.blend",
+        "bytes": 108040676
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_12_test.blend",
+        "bytes": 256158836
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_30mu.blend",
+        "bytes": 258063240
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_30mu_clean.blend",
+        "bytes": 316185437
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_annotated_2x.blend",
+        "bytes": 308710426
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_annotated_blocks.blend",
+        "bytes": 319776914
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_annotated_blocks.blend1",
+        "bytes": 319776914
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_curving_cropped.blend",
+        "bytes": 255572020
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_final_clean.blend",
+        "bytes": 222492202
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_final_clean.blend1",
+        "bytes": 222492202
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_repair_sample.blend",
+        "bytes": 313651967
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_valley_patrol.blend",
+        "bytes": 298025880
+      },
+      {
+        "path": "源码/scene/showcase/sculta_orchard_trial/orchard_valley_patrol.blend1",
+        "bytes": 315723480
+      }
+    ],
+    "extensions": {
+      ".blend": {
+        "count": 18,
+        "bytes": 3392717421
+      },
+      ".blend1": {
+        "count": 4,
+        "bytes": 1013305709
+      },
+      ".png": {
+        "count": 105,
+        "bytes": 150861379
+      },
+      ".obj": {
+        "count": 196,
+        "bytes": 146298801
+      },
+      ".glb": {
+        "count": 14,
+        "bytes": 108608920
+      },
+      ".jpg": {
+        "count": 52,
+        "bytes": 15425798
+      },
+      ".json": {
+        "count": 37,
+        "bytes": 14733411
+      },
+      ".csv": {
+        "count": 8,
+        "bytes": 1463883
+      },
+      ".py": {
+        "count": 42,
+        "bytes": 516279
+      },
+      ".sdf": {
+        "count": 4,
+        "bytes": 105778
+      },
+      ".log": {
+        "count": 38,
+        "bytes": 42116
+      },
+      ".sh": {
+        "count": 2,
+        "bytes": 2505
+      }
+    }
+  },
+  "源码/platform/public": {
+    "files": 16,
+    "bytes": 21306607,
+    "tracked": 0,
+    "untracked": 16,
+    "ignored_untracked": 16,
+    "over_100m": [],
+    "extensions": {
+      ".glb": {
+        "count": 6,
+        "bytes": 10589988
+      },
+      ".json": {
+        "count": 7,
+        "bytes": 8775906
+      },
+      ".jpg": {
+        "count": 3,
+        "bytes": 1940713
+      }
+    }
+  },
+  "源码/platform/dist": {
+    "files": 24,
+    "bytes": 22587979,
+    "tracked": 0,
+    "untracked": 24,
+    "ignored_untracked": 24,
+    "over_100m": [],
+    "extensions": {
+      ".glb": {
+        "count": 6,
+        "bytes": 10589988
+      },
+      ".json": {
+        "count": 7,
+        "bytes": 8775906
+      },
+      ".jpg": {
+        "count": 3,
+        "bytes": 1940713
+      },
+      ".js": {
+        "count": 5,
+        "bytes": 1196638
+      },
+      ".css": {
+        "count": 1,
+        "bytes": 82335
+      },
+      ".md": {
+        "count": 1,
+        "bytes": 1338
+      },
+      ".html": {
+        "count": 1,
+        "bytes": 1061
+      }
+    }
+  }
+}

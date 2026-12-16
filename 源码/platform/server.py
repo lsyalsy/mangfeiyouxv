@@ -512,19 +512,26 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/flight":
                 return self._json(200, flight_payload())
             if path == "/api/live/status":
-                return self._json(200, live_control.status())
+                drone_id = query.get("drone_id", [None])[0]
+                fleet = query.get("fleet", ["0"])[0] in {"1", "true", "yes"}
+                return self._json(200, live_control.status(drone_id=drone_id, fleet=fleet))
+            if path == "/api/live/fleet":
+                return self._json(200, live_control.fleet_status(refresh=True))
             if path == "/api/live/orchard-mission":
-                return self._json(200, live_control.orchard_mission())
+                mission_id = query.get("mission_id", [None])[0]
+                return self._json(200, live_control.orchard_mission(mission_id))
             if path == "/api/live/stream":
                 return self._live_stream()
             if path == "/api/live/audit":
                 auth.require_role(user, auth.WRITE_ROLES)
                 limit = min(300, max(1, int(query.get("limit", ["100"])[0])))
-                return self._json(200, live_control.audit(limit))
+                drone_id = query.get("drone_id", [None])[0]
+                return self._json(200, live_control.audit(limit, drone_id=drone_id))
             if path.startswith("/api/live/requests/"):
                 auth.require_role(user, auth.WRITE_ROLES)
                 request_id = unquote(path.rsplit("/", 1)[-1])
-                return self._json(200, live_control.request_status(request_id))
+                drone_id = query.get("drone_id", [None])[0]
+                return self._json(200, live_control.request_status(request_id, drone_id))
             if path == "/api/live/mqtt":
                 return self._json(200, {
                     **live_control.mqtt_status(),
@@ -655,17 +662,62 @@ class Handler(BaseHTTPRequestHandler):
                 return self._create_route(conn, body, user, ip)
             if path == "/api/prescription/test":
                 return self._prescription_test(body)
+            if path == "/api/live/fleet-rtl":
+                auth.require_role(user, auth.WRITE_ROLES)
+                try:
+                    result = live_control.fleet_rtl(body)
+                except live_control.LiveControlError as exc:
+                    auth.audit(conn, user=user, action="FLIGHT_FLEET_RTL",
+                              object_type="SITL_FLEET", object_id=None,
+                              result="REJECTED" if exc.status < 500 else "UNAVAILABLE",
+                              ip=ip, detail={"error": str(exc)[:300]}, commit=True)
+                    conn.commit()
+                    return self._error(exc.status, str(exc))
+                fleet_audit = {
+                    "time": time.time(), "user_id": user.get("id"),
+                    "username": user.get("username"),
+                    "action": "FLIGHT_FLEET_RTL", "object_type": "SITL_FLEET",
+                    "request_id": result.get("batch_id"), "run_id": result.get("run_id"),
+                    "result": "ACCEPTED" if result.get("all_accepted") else "PARTIAL",
+                    "ip": ip, "mode": "SITL_ONLY",
+                    "drone_count": result.get("drone_count"),
+                    "accepted_count": result.get("accepted_count"),
+                    "delivery": result.get("delivery"),
+                    "drone_results": [
+                        {"drone_id": row.get("drone_id"),
+                         "request_id": row.get("request_id"), "ok": row.get("ok")}
+                        for row in result.get("results", [])
+                    ],
+                }
+                try:
+                    auth.audit(conn, user=user, action="FLIGHT_FLEET_RTL",
+                              object_type="SITL_FLEET", object_id=result.get("batch_id"),
+                              result=fleet_audit["result"], ip=ip,
+                              detail={"run_id": result.get("run_id"),
+                                      "drone_count": result.get("drone_count"),
+                                      "accepted_count": result.get("accepted_count"),
+                                      "delivery": result.get("delivery")}, commit=True)
+                    conn.commit()
+                except Exception as audit_exc:
+                    conn.rollback()
+                    fleet_audit["result"] += "_AUDIT_FALLBACK"
+                    fleet_audit["audit_error"] = type(audit_exc).__name__
+                    live_control.write_platform_audit_fallback(fleet_audit)
+                    result["platform_audit"] = "FALLBACK_JSONL"
+                return self._json(202, result)
             if path == "/api/live/command":
                 auth.require_role(user, auth.WRITE_ROLES)
                 action = str(body.get("action", ""))
                 request_id = str(body.get("request_id") or "")
+                drone_id = str(body.get("drone_id") or "") or None
                 try:
                     result = live_control.send_command(action, body)
                 except live_control.LiveControlError as exc:
                     auth.audit(conn, user=user, action=f"FLIGHT_{action.upper()}",
                               object_type="SITL_FLIGHT", object_id=exc.request_id or request_id or None,
                               result="REJECTED" if exc.status < 500 else "UNAVAILABLE",
-                              ip=ip, detail={"error": str(exc)[:300]}, commit=True)
+                              ip=ip, detail={"error": str(exc)[:300],
+                                             "drone_id": exc.drone_id or drone_id}, commit=True)
                     conn.commit()
                     return self._error(exc.status, str(exc))
                 audit_entry = {
@@ -675,6 +727,7 @@ class Handler(BaseHTTPRequestHandler):
                     "object_type": "SITL_FLIGHT",
                     "request_id": result.get("request_id"),
                     "result": "ACCEPTED", "ip": ip, "mode": "SITL_ONLY",
+                    "drone_id": result.get("drone_id"), "run_id": result.get("run_id"),
                     "delivery": result.get("delivery"),
                     "gateway_status": result.get("status"),
                 }
@@ -684,6 +737,8 @@ class Handler(BaseHTTPRequestHandler):
                               object_id=result.get("request_id"),
                               result="ACCEPTED", ip=ip,
                               detail={"mode": "SITL_ONLY",
+                                      "drone_id": result.get("drone_id"),
+                                      "run_id": result.get("run_id"),
                                       "delivery": result.get("delivery"),
                                       "gateway_status": result.get("status")}, commit=True)
                     conn.commit()
@@ -698,11 +753,11 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(202, result)
             return self._error(404, "接口不存在")
         except auth.AuthError as exc:
-            if path == "/api/live/command" and conn is not None:
+            if path in {"/api/live/command", "/api/live/fleet-rtl"} and conn is not None:
                 self._audit_live_auth_failure(conn, path, body, ip, exc)
             return self._error(exc.status, str(exc))
         except PermissionError as exc:
-            if path == "/api/live/command" and conn is not None:
+            if path in {"/api/live/command", "/api/live/fleet-rtl"} and conn is not None:
                 self._audit_live_auth_failure(conn, path, body, ip, exc)
             return self._error(403 if "CSRF" in str(exc) else 401, str(exc))
         except (ValueError, TypeError, json.JSONDecodeError) as exc:
@@ -730,11 +785,14 @@ class Handler(BaseHTTPRequestHandler):
             if not re.fullmatch(r"[A-Za-z0-9_.:-]{8,100}", request_id):
                 request_id = None
             actor = getattr(self, "current_user", None)
-            action = str(body.get("action") or "unknown")[:24]
+            action = "FLEET_RTL" if path == "/api/live/fleet-rtl" \
+                else str(body.get("action") or "unknown")[:24]
+            drone_id = str(body.get("drone_id") or "")[:80] or None
             auth.audit(conn, user=actor, action=f"FLIGHT_{action.upper()}",
-                       object_type="SITL_FLIGHT", object_id=request_id,
-                       result="REJECTED", ip=ip,
+                       object_type="SITL_FLEET" if path.endswith("/fleet-rtl") else "SITL_FLIGHT",
+                       object_id=request_id, result="REJECTED", ip=ip,
                        detail={"stage": "authentication_or_authorization",
+                               "drone_id": drone_id,
                                "error": str(exc)[:200]}, commit=True)
             conn.commit()
         except Exception as audit_exc:

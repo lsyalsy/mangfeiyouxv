@@ -34,6 +34,28 @@ class OrchardPlatformTest(unittest.TestCase):
         self.assertEqual(payload["geofence_radius_m"], 70)
         self.assertEqual(payload["max_altitude_m"], 25)
 
+    def test_v2_baseline_is_separate_and_historical_file_unchanged(self):
+        old_path = live_control.ORCHARD_MISSION_PATH
+        v2_path = live_control.ORCHARD_MISSION_V2_PATH
+        old_before = old_path.read_bytes()
+        v2 = live_control.orchard_mission("ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE")
+        self.assertTrue(v2["available"], v2.get("error"))
+        self.assertEqual(v2["mission"]["summary"]["waypoint_count"], 7)
+        self.assertFalse(v2["mission"]["baseline"]["four_zone_work_mission"])
+        body = {
+            "action": "start",
+            "mission_id": "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE",
+            "geofence_radius_m": 999,
+            "waypoints": [{"name": "injected", "x": 999, "y": 999, "z": 12}],
+        }
+        payload = live_control.prepared_start_payload(body)
+        self.assertEqual(payload["mission_id"], "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE")
+        self.assertEqual(payload["geofence_radius_m"], 70)
+        self.assertEqual(len(payload["waypoints"]), 7)
+        self.assertNotIn("injected", [w["name"] for w in payload["waypoints"]])
+        self.assertEqual(old_path.read_bytes(), old_before)
+        self.assertNotEqual(old_path.read_bytes(), v2_path.read_bytes())
+
     def test_orchard_runtime_rejects_missing_mission_id_even_with_custom_waypoints(self):
         body = {"action": "start", "waypoints": [{"x": 999, "y": 999, "z": 12}]}
         with patch.object(live_control, "orchard_runtime_active", return_value=True):

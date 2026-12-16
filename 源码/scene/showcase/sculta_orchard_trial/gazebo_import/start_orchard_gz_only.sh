@@ -11,6 +11,7 @@ export PX4_GZ_MODELS=/home/mango/PX4-Autopilot/Tools/simulation/gz/models
 export PX4_GZ_WORLDS=/home/mango/PX4-Autopilot/Tools/simulation/gz/worlds
 export DISPLAY="${DISPLAY:-:0}"
 echo "$RUN_DIR" > /tmp/mango_orchard_gz_only_run_dir
+bash "$IMPORT_DIR/prepare_m300_visual.sh" >/dev/null
 echo "$GZ_PARTITION" > "$RUN_DIR/gz_partition.txt"
 cd "$IMPORT_DIR"
 if [ "${HEADLESS:-0}" = "1" ]; then

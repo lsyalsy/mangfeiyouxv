@@ -249,6 +249,35 @@
         "Object_4",
         "Object_5"
       ]
+    },
+    {
+      "name": "m300_four_rotor_animated",
+      "source": "../../../3D资源/无人机_动态/M300_四旋翼_动态.glb",
+      "blend_source": "../../../3D资源/Blend/无人机_动态/M300_四旋翼_动态.blend",
+      "web_public_path": "/live-orchard/m300_animated.glb",
+      "used_by": "源码/platform/src/components/LiveOrchardScene.jsx",
+      "usage": "仅实时 PX4 主机位加载；?drone=simple 强制程序化低模；加载失败自动回退",
+      "rotor_nodes": [
+        "Rotor_01_Pivot",
+        "Rotor_02_Pivot",
+        "Rotor_03_Pivot",
+        "Rotor_04_Pivot"
+      ],
+      "selectable_blade_nodes": [
+        "Rotor_01_Blade",
+        "Rotor_02_Blade",
+        "Rotor_03_Blade",
+        "Rotor_04_Blade"
+      ],
+      "animations": [
+        "Rotor_01_Spin",
+        "Rotor_02_Spin",
+        "Rotor_03_Spin",
+        "Rotor_04_Spin"
+      ],
+      "visual_span_m": 0.9,
+      "animation_note": "GLB 自带 8 秒旋转剪辑；实时页按 armed/landed 状态驱动同一批节点，不是飞行动力学",
+      "license": "CC-BY-4.0; original author 19vitali99; transport case removed and four propellers separated"
     }
   ],
   "credits": "各 GLB asset.extras 与 ASSET_CREDITS.md；主要作者 Jungle Jim、BrainIess、Kless Gyzen、restore50、johnnokomis。"

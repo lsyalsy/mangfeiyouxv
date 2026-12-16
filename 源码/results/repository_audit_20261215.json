@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-15",
+  "repository": "https://github.com/lsyalsy/mangfeiyouxv",
+  "visibility": "private",
+  "default_branch": "main",
+  "initial_audited_commit": "881319a6f804d74932a3839324ea3b4957ac97d2",
+  "fix_commit": "70fc6fec70cdd867104fb2c48e063a0a6c6151fe",
+  "pushed": true,
+  "scope": "Remote metadata via authenticated GitHub API; git refs/object integrity; HEAD blob secret-pattern scan; fresh clone and offline tests; documentation/evidence scope review.",
+  "tracked_files_at_initial_commit": 646,
+  "tracked_blob_bytes_approx": 50190874,
+  "git_fsck": "PASS",
+  "tracked_but_ignored_files": 0,
+  "secret_scan": {
+    "text_files_scanned": 619,
+    "binary_files_skipped": 27,
+    "findings": 0,
+    "report": "源码/results/repository_secret_scan_20261215.json",
+    "limitations": "Pattern scan only; Office/PDF/images not text-scanned; full history has only the initial commit at scan time."
+  },
+  "fresh_clone_initial": {
+    "head": "881319a",
+    "before_fix": "FAIL: 4 event tests failed because core.autocrlf=true converted LF to CRLF, invalidating byte-level SHA-256 manifests",
+    "root_cause": "*.json text=auto allowed Windows checkout CRLF conversion; stored Git blobs and original worktree were LF and matched manifest",
+    "fix": "*.json text eol=lf in .gitattributes; no event JSON or manifest content changed",
+    "after_applying_attributes_in_temp_clone": "PASS: 30 groups/3676 events hashes match; 17 event tests OK; full verify_offline.py Ran 223 tests, 0 failures, 12 skipped; two smoke tests PASS"
+  },
+  "fresh_clone_after_push": {
+    "head": "70fc6fec70cdd867104fb2c48e063a0a6c6151fe",
+    "event_groups": 30,
+    "event_hash_mismatches": 0,
+    "crlf_files": 0,
+    "offline_acceptance": "PASS",
+    "tests": "Ran 223 tests; exit 0; 12 skipped",
+    "smoke_tests": "pointcloud_synthetic PASS; gallery_empty_gap PASS (expected exit=1)"
+  },
+  "remaining_findings": [
+    {
+      "priority": "P1",
+      "item": "历史运行证据不在 Git 克隆中",
+      "detail": "9 类顶层报告引用的 results/ 路径未被跟踪，包括 SITL flight summary、benchmark S0-S2、DEM/multi summary 和 orchard.db；大日志/ULog 按设计排除。克隆者可跑单元测试，但不能仅凭仓库完整复核这些历史结论。",
+      "report": "源码/results/repository_clone_evidence_gaps_20261215.json",
+      "options": "补交小型 JSON/SQLite 证据并脱敏，或继续由云端完整包/本机结果目录承载；不要为了补齐而提交 ULog、Token 或数据库备份。"
+    },
+    {
+      "priority": "P2",
+      "item": "无根级项目许可证",
+      "detail": "仓库没有根 LICENSE/COPYING/NOTICE；第三方 PX4 LICENSE、DawnUI 通知和素材授权说明存在。私有仓库阶段不影响备份，若准备公开或允许外部协作，需由维护者选择项目许可证并核对第三方/模板/素材授权。"
+    },
+    {
+      "priority": "P2",
+      "item": "本机 Git TLS 配置",
+      "detail": "C:/Users/lsy/.gitconfig 设置 http.sslVerify=false。本次未修改全局配置，命令使用 -c http.sslBackend=schannel -c http.sslVerify=true 成功安全抓取/推送。建议日后由维护者恢复证书校验并修复 CA 配置。"
+    },
+    {
+      "priority": "P2",
+      "item": "PDF 发布快照未与 2026-12-14 Word 修改同步",
+      "detail": "PDF/ 中规划书/技术方案仍为修改前快照；仓库当前 Word 已含 suspected_spray15 新口径。"
+    }
+  ],
+  "unrelated_local_changes_left_uncommitted": [
+    ".trae/specs/orchard-collision-realism/review.md",
+    ".trae/specs/orchard-collision-realism/tasks.md",
+    "云端运行交接.md",
+    "源码/platform/src/components/LiveOrchardScene.jsx",
+    "源码/tests/test_orchard_telemetry.mjs",
+    "项目设计文档/芒飞有序_项目交接文档.md",
+    ".trae/specs/orchard-fleet-autonomy-v2/",
+    "源码/scripts/live/audit_orchard_v2.py"
+  ],
+  "not_done": [
+    "未提交或推送其他任务的改动",
+    "未改写 Git 历史、未强制推送",
+    "未修改仓库可见性、协作者、Issue 或分支保护设置",
+    "未删除远程或本地历史证据"
+  ]
+}

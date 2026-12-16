@@ -1,0 +1,60 @@
+{
+  "release_id": 483362263,
+  "tag": "3d-assets-20261215",
+  "draft": true,
+  "expected_assets": 7,
+  "remote_assets": 7,
+  "extra_assets": [],
+  "all_match": true,
+  "assets": [
+    {
+      "name": "mango-3d-resources-root-part1.tar",
+      "local_bytes": 1078589440,
+      "remote_bytes": 1078589440,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "mango-3d-resources-root-part2.tar",
+      "local_bytes": 1287772160,
+      "remote_bytes": 1287772160,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "mango-scene-assets.tar",
+      "local_bytes": 1058959360,
+      "remote_bytes": 1058959360,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "mango-showcase-models-textures.tar",
+      "local_bytes": 575600640,
+      "remote_bytes": 575600640,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "mango-platform-public-assets.tar",
+      "local_bytes": 64215040,
+      "remote_bytes": 64215040,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "asset-manifest.json",
+      "local_bytes": 132257,
+      "remote_bytes": 132257,
+      "state": "uploaded",
+      "match": true
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "local_bytes": 494,
+      "remote_bytes": 494,
+      "state": "uploaded",
+      "match": true
+    }
+  ]
+}

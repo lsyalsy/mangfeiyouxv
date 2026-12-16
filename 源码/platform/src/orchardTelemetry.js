@@ -4,17 +4,41 @@ import { appendTrackPoint, isLiveStatusStale } from './liveTelemetry.js'
 
 export { appendTrackPoint, readScenePose, MAX_TRACK_POINTS, isLiveStatusStale } from './liveTelemetry.js'
 
-export function useOrchardMission() {
+export function useOrchardMission(missionId = null) {
   const [missionData, setMissionData] = useState(null)
   const [error, setError] = useState('')
   useEffect(() => {
     let active = true
-    api('/api/live/orchard-mission')
+    setError('')
+    const query = missionId ? `?mission_id=${encodeURIComponent(missionId)}` : ''
+    api(`/api/live/orchard-mission${query}`)
       .then(result => { if (active) setMissionData(result) })
       .catch(err => { if (active) setError(err.message || '果园任务读取失败') })
     return () => { active = false }
-  }, [])
+  }, [missionId])
   return { missionData, error }
+}
+
+export function useFleetStatus(refreshMs = 4000) {
+  const [fleet, setFleet] = useState(null)
+  const [error, setError] = useState('')
+  useEffect(() => {
+    let disposed = false
+    let timer = null
+    const load = async () => {
+      try {
+        const next = await api('/api/live/fleet')
+        if (!disposed) { setFleet(next); setError('') }
+      } catch (err) {
+        if (!disposed) setError(err.message || '机队状态读取失败')
+      } finally {
+        if (!disposed) timer = setTimeout(load, refreshMs)
+      }
+    }
+    load()
+    return () => { disposed = true; if (timer) clearTimeout(timer) }
+  }, [refreshMs])
+  return { fleet, error }
 }
 
 /**

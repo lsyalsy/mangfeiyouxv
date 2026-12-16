@@ -18,13 +18,17 @@ TOKEN_PATH = Path("/mnt/d/ExperimentTRAE/芒飞有序/源码/platform/runtime/co
 def main() -> int:
     method = sys.argv[1]
     path = sys.argv[2]
+    # 可选端口只由 Windows 网关根据已验证的 run 注册表传入；默认保留单机 8790。
+    port = int(sys.argv[3]) if len(sys.argv) > 3 else 8790
+    if not 1 <= port <= 65535:
+        raise ValueError("invalid control port")
     payload = None
     if method == "POST":
         payload = sys.stdin.read().encode("utf-8")
     try:
         token = TOKEN_PATH.read_text(encoding="utf-8").strip()
         request = urllib.request.Request(
-            f"http://127.0.0.1:8790{path}", data=payload, method=method,
+            f"http://127.0.0.1:{port}{path}", data=payload, method=method,
             headers={"X-Control-Token": token, "Content-Type": "application/json"},
         )
         with urllib.request.urlopen(request, timeout=8) as response:

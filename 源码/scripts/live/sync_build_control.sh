@@ -7,7 +7,7 @@ SOURCE_ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 SRC="$SOURCE_ROOT/ros2_ws/src/mango_bridge"
 DST="${ROS_WS:-/home/mango/mango_ros_ws}/src/mango_bridge"
 
-for file in mission_logic.py control_logic.py px4_offboard_node.py orchard_coords.py orchard_safety.py flight_control_node.py vehicle_status_gate.py; do
+for file in mission_logic.py control_logic.py collision_guard.py fleet_scheduler.py px4_offboard_node.py orchard_coords.py orchard_safety.py flight_control_node.py vehicle_status_gate.py; do
   cp "$SRC/mango_bridge/$file" "$DST/mango_bridge/$file"
 done
 cp "$SRC/setup.py" "$DST/setup.py"

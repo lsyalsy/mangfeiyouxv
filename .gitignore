@@ -19,6 +19,7 @@
 /debug.log
 /dump_*.txt
 /tmp_tables.txt
+/$null
 
 # ===== 依赖、缓存与构建产物 =====
 node_modules/
@@ -83,5 +84,6 @@ __pycache__/
 
 # ===== 本地密钥与数据库密码 =====
 /源码/platform/mysql.env.local.cmd
+/源码/platform/web.test-login.local.json
 /源码/platform/runtime/control_token
 /源码/platform/runtime/mqtt_sim_token

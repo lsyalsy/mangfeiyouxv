@@ -332,6 +332,12 @@ class NodeSafetyTests(unittest.TestCase):
         node.get_logger = lambda: types.SimpleNamespace(
             error=lambda msg: None, warning=lambda msg: None, info=lambda msg: None)
         node.controller = make_controller(timeout=8)
+        node.collision_guard = None
+        node.collision_lock_rtl = False
+        node.collision_last_evaluation = None
+        node._last_collision_world = None
+        node._last_collision_check_monotonic = 0.0
+        node.orchard_manifest = None
         node.t = airborne(node.controller)
         node._last_landed_monotonic = node.t
         node.controller.position = (0, 0, -5)
@@ -501,6 +507,32 @@ class NodeSafetyTests(unittest.TestCase):
                 node._httpd.server_close()
                 node._http_thread.join(timeout=2)
 
+    def test_collision_alert_latches_rtl_and_forbids_resume(self):
+        from mango_bridge import collision_guard as cg
+        tree = cg.TreeEnvelope(
+            tree_id="PROBE", variant=3, x=15.0, y=-15.0, z=0.0,
+            trunk_radius=0.2, trunk_top=2.5,
+            canopy_lower=1.0, canopy_top=3.8, canopy_radius=1.8)
+        with tempfile.TemporaryDirectory() as tmp:
+            node = self.make_node(tmp)
+            node.collision_guard = cg.CollisionGuard([tree])
+            node.orchard_manifest = {"home_site": {"x": 0.0, "y": 0.0, "z": 0.0}}
+            node._committed_home = (0.0, 0.0, 0.0)
+            # NED x=north=world y, y=east=world x；z=-12 时在树冠上方，
+            # z=-3 时进入包络。测试直接调用保护函数，不模拟定位跳变门限。
+            node._last_position = (-15.0, 15.0, -12.0)
+            node._last_collision_check_monotonic = -10.0
+            triggered = node._check_collision_protection(node.t)
+            self.assertFalse(triggered)
+            node._last_position = (-15.0, 15.0, -3.0)
+            node._last_collision_check_monotonic = -10.0
+            triggered = node._check_collision_protection(node.t + 0.3)
+            self.assertTrue(triggered)
+            self.assertTrue(node.collision_lock_rtl)
+            self.assertEqual(node.controller.state.value, "RTL")
+            with self.assertRaises(control.ControlConflict):
+                node._execute_command("resume", {"request_id": "resume-probe-0001"}, node.t + 0.6)
+
     def test_status_stale_without_controller_still_requests_rtl(self):
         with tempfile.TemporaryDirectory() as tmp:
             node = self.make_node(tmp)
@@ -640,6 +672,34 @@ class RunSummaryTests(unittest.TestCase):
             self.assertFalse(result["observed"]["landed_and_disarmed"])
             self.assertFalse(result["checks"]["four_waypoints"])
 
+    def test_orchard_v2_requires_all_seven_holds_and_binding(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            statuses, events = self.rows(hold_indexes=tuple(range(7)), final_index=7)
+            for row in statuses:
+                if row.get("waypoint_count") is not None:
+                    row["waypoint_count"] = 7
+                row["mission_id"] = "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE"
+            preflight = {
+                "approved_mission_id": "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE",
+                "approved_mission_sha256": "a" * 64,
+                "waypoints_ned": [[0, 0, -12]] * 7,
+            }
+            run = self.write_run(tmp, statuses, events, [], preflight)
+            result = self.summary.build_summary("v2", run)
+            self.assertEqual(result["evidence_scope"], "ORCHARD_SYNTHETIC_SITL_ONLY")
+            self.assertTrue(result["observed"]["all_requested_hold_indexes_complete"])
+            self.assertTrue(result["checks"]["orchard_full_mission"])
+            self.assertEqual(result["approved_mission_sha256"], "a" * 64)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            statuses, events = self.rows(hold_indexes=tuple(range(6)), final_index=7)
+            for row in statuses:
+                if row.get("waypoint_count") is not None:
+                    row["waypoint_count"] = 7
+            run = self.write_run(tmp, statuses, events, [], {})
+            result = self.summary.build_summary("v2-missing-hold", run)
+            self.assertFalse(result["checks"]["orchard_full_mission"])
+
     def test_legacy_missing_freshness_is_unknown_not_strict_pass(self):
         with tempfile.TemporaryDirectory() as tmp:
             statuses, events = self.rows()
@@ -690,6 +750,17 @@ class WindowsProxyTests(unittest.TestCase):
         cls.proxy = importlib.util.module_from_spec(spec)
         sys.modules["mango_live_proxy"] = cls.proxy
         spec.loader.exec_module(cls.proxy)
+
+    def setUp(self):
+        # 旧单机代理测试必须与工作区中可能存在的真实/残留 fleet session 隔离。
+        self.registry_patcher = unittest.mock.patch.object(
+            self.proxy, "fleet_registry",
+            return_value={"available": False, "active_session": False,
+                          "drones": [], "by_id": {}, "run_id": None})
+        self.registry_patcher.start()
+
+    def tearDown(self):
+        self.registry_patcher.stop()
 
     def test_confirmations_and_sitl_ack_required(self):
         for action in ("start", "pause", "resume", "rtl"):

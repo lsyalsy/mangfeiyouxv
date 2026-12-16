@@ -225,18 +225,22 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
 .dashboard-primary-grid { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(300px, .85fr); gap: var(--page-gap); margin-bottom: var(--page-gap); }
 .scene-panel { overflow: hidden; }
 .scene-panel .panel-header { padding-bottom: 11px; }
-.orchard-scene { position: relative; height: 430px; background: #e8ede8; overflow: hidden; isolation: isolate; }
-.scene-compact { height: 345px; }
+.orchard-scene { position: relative; height: 430px; background: #edf2ec; overflow: hidden; isolation: isolate; }
+.scene-compact { height: 385px; }
 .scene-canvas { position: absolute; inset: 0; z-index: 1; }
 .scene-canvas canvas { display: block; width: 100%; height: 100%; }
-.scene-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; z-index: 0; }
-.scene-top-left { position: absolute; top: 13px; left: 14px; z-index: 3; }
-.scene-label { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.9); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.7); border-radius: 5px; color: #52665a; padding: 5px 8px; font-size: 10px; box-shadow: 0 2px 7px rgba(38,55,42,.05); }
-.scene-label i { width: 5px; height: 5px; border-radius: 50%; background: #73a07c; }
-.scene-mode-switch { position: absolute; top: 12px; right: 13px; z-index: 4; display: flex; background: rgba(255,255,255,.9); border-radius: 6px; padding: 3px; box-shadow: 0 2px 8px rgba(38,55,42,.07); }
-.scene-mode-switch button { display: flex; align-items: center; gap: 4px; border: 0; background: transparent; border-radius: 4px; padding: 5px 8px; font-size: 10px; color: #6c7b71; }
-.scene-mode-switch button.active { background: #e8efe7; color: #315f46; }
-.scene-tools { position: absolute; right: 13px; top: 58px; z-index: 4; display: flex; flex-direction: column; background: rgba(255,255,255,.94); border: 1px solid rgba(220,228,220,.8); border-radius: 7px; padding: 3px; box-shadow: 0 3px 10px rgba(38,55,42,.06); }
+.orchard-scene picture { position: absolute; inset: 0; z-index: 0; display: block; }
+.scene-poster { display: block; width: 100%; height: 100%; object-fit: contain; object-position: center; }
+.scene-vignette { position: absolute; inset: 0; z-index: 2; pointer-events: none; background: linear-gradient(180deg, rgba(244,248,242,.46) 0, transparent 19%, transparent 72%, rgba(32,48,37,.10) 100%); }
+.scene-top-left { position: absolute; top: 14px; left: 15px; z-index: 3; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+.scene-label { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.92); backdrop-filter: blur(10px); border: 1px solid rgba(218,228,217,.9); border-radius: 6px; color: #3f5b48; padding: 6px 9px; font-size: 10.5px; font-weight: 600; box-shadow: 0 2px 8px rgba(38,55,42,.06); }
+.scene-label i { width: 6px; height: 6px; border-radius: 50%; background: #5d9269; box-shadow: 0 0 0 3px rgba(93,146,105,.11); }
+.scene-sublabel { color: #6c7e70; background: rgba(247,250,245,.78); border-radius: 4px; padding: 2px 6px; font-size: 9px; letter-spacing: .15px; backdrop-filter: blur(6px); }
+.scene-mode-switch { position: absolute; top: 13px; right: 14px; z-index: 4; display: flex; background: rgba(255,255,255,.93); backdrop-filter: blur(10px); border: 1px solid rgba(218,228,217,.9); border-radius: 7px; padding: 3px; box-shadow: 0 3px 12px rgba(38,55,42,.07); }
+.scene-mode-switch button { display: flex; align-items: center; gap: 4px; border: 0; background: transparent; border-radius: 5px; padding: 6px 9px; font-size: 10px; color: #6c7b71; transition: background .16s, color .16s; }
+.scene-mode-switch button:hover { background: #f0f4ee; color: var(--green-dark); }
+.scene-mode-switch button.active { background: #e5eee3; color: #315f46; font-weight: 600; }
+.scene-tools { position: absolute; right: 14px; top: 61px; z-index: 4; display: flex; flex-direction: column; background: rgba(255,255,255,.94); backdrop-filter: blur(10px); border: 1px solid rgba(218,228,217,.9); border-radius: 7px; padding: 3px; box-shadow: 0 4px 14px rgba(38,55,42,.07); }
 .scene-tools > button { width: 29px; height: 29px; display: grid; place-items: center; border: 0; background: transparent; color: #5e7064; border-radius: 4px; }
 .scene-tools > button:hover:not(:disabled), .scene-tools > button.active { background: #eaf0e9; }
 .scene-tools > button + button { border-top: 1px solid #edf0ec; }
@@ -246,9 +250,9 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
 .layer-menu label { display: flex; align-items: center; gap: 7px; font-size: 11px; padding: 5px 0; }
 .layer-menu input { accent-color: var(--green); }
 .layer-menu p { font-size: 9.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 7px; margin-top: 7px; }
-.scene-scale { position: absolute; left: 14px; bottom: 13px; z-index: 3; color: #4f6255; background: rgba(255,255,255,.86); backdrop-filter: blur(6px); border-radius: 5px; padding: 5px 8px; }
-.scene-scale span { display: block; font-size: 9.5px; font-weight: 600; }.scene-scale small { display: block; font-size: 8.5px; color: #7d8980; }
-.scene-compass { position: absolute; left: 16px; bottom: 67px; z-index: 3; width: 30px; height: 40px; color: #4c6253; text-align: center; font-size: 9px; }
+.scene-scale { position: absolute; left: 15px; bottom: 14px; z-index: 3; color: #405a48; background: rgba(255,255,255,.90); backdrop-filter: blur(9px); border: 1px solid rgba(220,229,219,.8); border-radius: 6px; padding: 6px 9px; box-shadow: 0 2px 8px rgba(38,55,42,.04); }
+.scene-scale span { display: block; font-size: 9.5px; font-weight: 600; }.scene-scale small { display: block; font-size: 8.5px; color: #748278; margin-top: 1px; }
+.scene-compass { position: absolute; left: 17px; bottom: 78px; z-index: 3; width: 30px; height: 40px; color: #4c6253; text-align: center; font-size: 9px; text-shadow: 0 1px 3px rgba(255,255,255,.9); }
 .scene-compass span { font-weight: 700; }.scene-compass i { display: block; width: 1px; height: 22px; background: #5d7564; margin: 1px auto; position: relative; }
 .scene-compass i::before { content: ""; position: absolute; top: -1px; left: -3px; border-left: 3.5px solid transparent; border-right: 3.5px solid transparent; border-bottom: 6px solid #5d7564; }
 .scene-loading, .scene-error { position: absolute; z-index: 5; top: 50%; left: 50%; transform: translate(-50%,-50%); background: rgba(255,255,255,.94); border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; gap: 8px; font-size: 11px; box-shadow: var(--shadow); }

@@ -34,9 +34,12 @@ if pgrep -f '^gz sim .*orchard_live\.sdf' >/dev/null 2>&1; then
   echo "已有 orchard_live Gazebo 进程；请先停止探针/旧栈。" >&2; exit 2
 fi
 
+# 仅准备 M300 视觉 GLB 并校验 SHA；不修改动力学/任务资产。
+bash "$IMPORT_DIR/prepare_m300_visual.sh" >/dev/null
+
 # 场景细节生成只依赖 CSV/OBJ/本地材质，幂等；随后重建世界中的碰撞分块与 8 机。
 python3 "$TRIAL_DIR/prepare_orchard_details.py" >/dev/null
-python3 "$TRIAL_DIR/export_live_orchard.py" --world-only >/dev/null
+python3 "$TRIAL_DIR/export_live_orchard.py" --world-only --layout v3 >/dev/null
 
 echo "$RUN_ID" > "$SOURCE_ROOT/results/orchard_live/latest_run_id"
 echo "$RUN_DIR" > /tmp/mango_orchard_live_run_dir
@@ -150,6 +153,13 @@ cat > "$WAYPOINTS" <<'JSON'
   ]
 }
 JSON
+ORCHARD_MISSION_FILE="${ORCHARD_MISSION_FILE:-$TRIAL_DIR/orchard_mission_v3.json}"
+case "$(realpath -m "$ORCHARD_MISSION_FILE")" in
+  "$TRIAL_DIR"/orchard_mission.json|"$TRIAL_DIR"/orchard_mission_v2.json|"$TRIAL_DIR"/orchard_mission_v3.json) ;;
+  *) echo "只允许 V1/V2/V3 已登记任务：$ORCHARD_MISSION_FILE" >&2; exit 2;;
+esac
+[ -s "$ORCHARD_MISSION_FILE" ] || { echo "任务文件不存在：$ORCHARD_MISSION_FILE" >&2; exit 2; }
+echo "mission_file=$ORCHARD_MISSION_FILE" >> "$RUN_DIR/environment.txt"
 start_group control ros2 run mango_bridge flight_control_node --ros-args \
   -p waypoints_file:="$WAYPOINTS" \
   -p auto_start:=false \
@@ -159,7 +169,9 @@ start_group control ros2 run mango_bridge flight_control_node --ros-args \
   -p control_run_dir:="$RUN_DIR" \
   -p control_session_file:="$SESSION_FILE" \
   -p orchard_manifest_file:="$TRIAL_DIR/live_orchard_manifest.json" \
-  -p orchard_mission_file:="$TRIAL_DIR/orchard_mission.json"
+  -p orchard_mission_file:="$ORCHARD_MISSION_FILE" \
+  -p collision_trees_csv:="$TRIAL_DIR/final_trees.csv" \
+  -p collision_safety_margin_m:=1.0
 
 control_ok=0
 for i in $(seq 1 45); do

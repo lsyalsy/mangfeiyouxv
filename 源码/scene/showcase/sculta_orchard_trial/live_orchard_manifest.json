@@ -1735,7 +1735,7 @@
     "texture_policy": "exported JPEG copies only; source assets unchanged"
   },
   "gazebo_world": "D:\\ExperimentTRAE\\芒飞有序\\源码\\scene\\showcase\\sculta_orchard_trial\\gazebo_import\\orchard_live.sdf",
-  "static_drone_policy": "1 PX4 x500_live + 7 fixed-base display models; display rotors are visual joint controllers without lift",
+  "static_drone_policy": "V3 4 user dual docks/8 PX4 targets; Gazebo contains only UAV_01 x500_live at V3 spawn_z; UAV_02..08 are spawned by fleet scripts; no old pads, transparent stations or uav_display_*; charging/drying/swap not connected",
   "flight_ready": "PASS_PX4_SITL_SYNTHETIC_ONLY",
   "flight_validation": {
     "run_id": "20261215_081218",
@@ -1745,11 +1745,26 @@
     "caveat": "网关位置跳变计数最大值 2.357m，字段为相邻样本位移而非速度归一化故障；未触发 localization_fault，独立审查仍应核查",
     "legacy_validation_index": "results/orchard_live/live_flight_validation.json still has latest_complete_flight=orchard_final_13 and was not rewritten"
   },
-  "drone_layout": "drone_layout.json",
+  "drone_layout": "drone_layout_v3.json",
   "grass": {
-    "visual": "model://orchard_live/meshes/grass_near_home.obj",
+    "visual": "full terrain grass material on web; Gazebo legacy near-home mesh retained",
     "texture_repeat_m": 2.0,
-    "coverage": "near-home terrain cells with main-pad exclusion; roads sit above the grass surface and are not cut out",
-    "road_mask": "none; measured road surface is above the grass overlay"
+    "coverage": "web: all 4284 terrain.obj triangles; grass blades near Z1-Z4 only; Gazebo: near-home mesh, full-terrain Gazebo material pending verification",
+    "road_mask": "V3 front-hub ribbons above terrain; main roads unchanged"
+  },
+  "gazebo_v3": {
+    "schema": "orchard-v3-gazebo-scene-binding-v1",
+    "layout_sha256": "d7fe69052e708a3ffecb67edf887891ea115cab5e5f0340e4566c55e59d9a56e",
+    "paths_v3_sha256": "b311008a75d946abb01a1eb82b422a991e2b024989eff8134e287d109c2dccd7",
+    "world_sha256": "37356c18c4ba6855af855c260f7dcd7dfb8a9427a415536e50b811da46f042ef",
+    "model_sdf_sha256": "b03938af01f224d0716ad60e0ea29d2bb08356c770ea1c83367297227d51fb82",
+    "dock_asset_sha256": "58a6e5eae34d156776b72eaa05953fc3682b90481c52ed71f9f21f280c433852",
+    "dock_count": 4,
+    "dock_collision_count": 24,
+    "tray_support_top_local_z": 0.6235,
+    "tree_collision_chunk_count": 178,
+    "verified_tree_kind_count": 9842,
+    "evidence": "results/orchard_live/evidence/orchard_v3_scene_binding.json",
+    "preview_evidence": "results/orchard_live/evidence/orchard_v3_gazebo_docks.json"
   }
 }

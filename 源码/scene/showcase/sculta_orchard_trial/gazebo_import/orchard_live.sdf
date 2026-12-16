@@ -22,7 +22,7 @@
         <engine>ogre2</engine><scene>scene</scene>
         <ambient_light>0.55 0.58 0.52</ambient_light>
         <background_color>0.68 0.78 0.86</background_color>
-        <camera_pose>10.46039 -9.94957 3.12129 0 0.29921 -0.85744</camera_pose>
+        <camera_pose>10.46039 -9.94958 3.12129 0 0.29921 -0.85744</camera_pose>
         <camera_clip><near>0.2</near><far>12000</far></camera_clip>
       </plugin>
       <plugin filename="GzSceneManager" name="Scene Manager">
@@ -66,824 +66,1258 @@
       <diffuse>1.0 0.96 0.86 1</diffuse><specular>0.18 0.18 0.16 1</specular>
     </light>
     <include><uri>model://orchard_live</uri></include>
-    
-    <model name="site_03_flight_pad"><static>true</static>
-      <pose>14.96039 -15.14958 0.27129 0 0 0</pose>
-      <link name="pad_link">
-        <collision name="pad_collision">
-          <geometry><cylinder><radius>2.5</radius><length>0.58</length></cylinder></geometry>
-          <surface><friction><ode><mu>1.0</mu><mu2>1.0</mu2></ode></friction></surface>
-        </collision>
-        <visual name="pad_visual">
-          <geometry><cylinder><radius>2.5</radius><length>0.58</length></cylinder></geometry>
-          <material><ambient>0.72 0.30 0.045 1</ambient><diffuse>0.92 0.43 0.07 1</diffuse></material>
+
+    <model name="Z1_DUAL_DOCK">
+      <static>true</static>
+      <pose>13.56474415 -15.64996775 0.58705937 0 0 2.4909464894</pose>
+      <link name="dock_link">
+        <self_collide>false</self_collide>
+        <visual name="user_dock_open_visual">
+          <pose>0 0 0 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mangfei_dual_dock_open_optimized.glb</uri></mesh></geometry>
         </visual>
-        <visual name="h_mark_0"><pose>-0.480 0.000 0.2940 0 0 0.000</pose><geometry><box><size>0.160 1.450 0.008</size></box></geometry><material><ambient>0.94 0.95 0.88 1</ambient><diffuse>0.98 0.98 0.92 1</diffuse></material></visual><visual name="h_mark_1"><pose>0.480 0.000 0.2940 0 0 0.000</pose><geometry><box><size>0.160 1.450 0.008</size></box></geometry><material><ambient>0.94 0.95 0.88 1</ambient><diffuse>0.98 0.98 0.92 1</diffuse></material></visual><visual name="h_mark_2"><pose>0.000 0.000 0.2940 0 0 0.000</pose><geometry><box><size>0.960 0.160 0.008</size></box></geometry><material><ambient>0.94 0.95 0.88 1</ambient><diffuse>0.98 0.98 0.92 1</diffuse></material></visual>
+        <visual name="foundation_visual">
+          <pose>0.00000000 -0.43000000 -0.25884552 0 0 0</pose>
+          <geometry><box><size>4.10000000 3.00000000 0.51769103</size></box></geometry>
+          <material><ambient>0.28 0.30 0.27 1</ambient><diffuse>0.46 0.48 0.43 1</diffuse></material>
+        </visual>
+
+      <collision name="Z1_foundation">
+        <pose>0.00000000 -0.43000000 -0.25884552 0 0 0</pose>
+        <geometry><box><size>4.10000000 3.00000000 0.51769103</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z1_lower_body">
+        <pose>0.00000000 0.02000000 0.20000000 0 0 0</pose>
+        <geometry><box><size>3.36000000 1.90000000 0.40000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z1_rear_equipment_body">
+        <pose>0.00000000 0.72000000 1.02000000 0 0 0</pose>
+        <geometry><box><size>3.30000000 0.62000000 1.24000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z1_roof">
+        <pose>0.00000000 0.01800000 1.71000000 0 0 0</pose>
+        <geometry><box><size>3.46000000 2.03000000 0.16000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z1_tray_A">
+        <pose>-0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z1_tray_B">
+        <pose>0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
       </link>
     </model>
-    
-    <model name="uav_display_01"><static>false</static><self_collide>false</self_collide>
-      <pose>18.66000 -10.74000 0.29136 0 0 -2.268867</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
+    <model name="Z2_DUAL_DOCK">
+      <static>true</static>
+      <pose>141.21749133 -98.96013496 6.94326744 0 0 -1.1614090095</pose>
+      <link name="dock_link">
+        <self_collide>false</self_collide>
+        <visual name="user_dock_open_visual">
+          <pose>0 0 0 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mangfei_dual_dock_open_optimized.glb</uri></mesh></geometry>
         </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
+        <visual name="foundation_visual">
+          <pose>0.00000000 -0.43000000 -0.34309552 0 0 0</pose>
+          <geometry><box><size>4.10000000 3.00000000 0.68619105</size></box></geometry>
+          <material><ambient>0.28 0.30 0.27 1</ambient><diffuse>0.46 0.48 0.43 1</diffuse></material>
         </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
+
+      <collision name="Z2_foundation">
+        <pose>0.00000000 -0.43000000 -0.34309552 0 0 0</pose>
+        <geometry><box><size>4.10000000 3.00000000 0.68619105</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z2_lower_body">
+        <pose>0.00000000 0.02000000 0.20000000 0 0 0</pose>
+        <geometry><box><size>3.36000000 1.90000000 0.40000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z2_rear_equipment_body">
+        <pose>0.00000000 0.72000000 1.02000000 0 0 0</pose>
+        <geometry><box><size>3.30000000 0.62000000 1.24000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z2_roof">
+        <pose>0.00000000 0.01800000 1.71000000 0 0 0</pose>
+        <geometry><box><size>3.46000000 2.03000000 0.16000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z2_tray_A">
+        <pose>-0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z2_tray_B">
+        <pose>0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_02"><static>false</static><self_collide>false</self_collide>
-      <pose>4.96000 -15.15000 1.04633 0 0 0.000042</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
+    <model name="Z3_DUAL_DOCK">
+      <static>true</static>
+      <pose>-143.52325549 180.87506609 -1.19721879 0 0 -0.5684293204</pose>
+      <link name="dock_link">
+        <self_collide>false</self_collide>
+        <visual name="user_dock_open_visual">
+          <pose>0 0 0 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mangfei_dual_dock_open_optimized.glb</uri></mesh></geometry>
         </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
+        <visual name="foundation_visual">
+          <pose>0.00000000 -0.43000000 -0.34444867 0 0 0</pose>
+          <geometry><box><size>4.10000000 3.00000000 0.68889734</size></box></geometry>
+          <material><ambient>0.28 0.30 0.27 1</ambient><diffuse>0.46 0.48 0.43 1</diffuse></material>
         </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
+
+      <collision name="Z3_foundation">
+        <pose>0.00000000 -0.43000000 -0.34444867 0 0 0</pose>
+        <geometry><box><size>4.10000000 3.00000000 0.68889734</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z3_lower_body">
+        <pose>0.00000000 0.02000000 0.20000000 0 0 0</pose>
+        <geometry><box><size>3.36000000 1.90000000 0.40000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z3_rear_equipment_body">
+        <pose>0.00000000 0.72000000 1.02000000 0 0 0</pose>
+        <geometry><box><size>3.30000000 0.62000000 1.24000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z3_roof">
+        <pose>0.00000000 0.01800000 1.71000000 0 0 0</pose>
+        <geometry><box><size>3.46000000 2.03000000 0.16000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z3_tray_A">
+        <pose>-0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z3_tray_B">
+        <pose>0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_03"><static>false</static><self_collide>false</self_collide>
-      <pose>12.64000 -20.13000 1.03185 0 0 1.134798</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
+    <model name="Z4_DUAL_DOCK">
+      <static>true</static>
+      <pose>-122.60863624 68.54111121 4.29784540 0 0 -0.9100975537</pose>
+      <link name="dock_link">
+        <self_collide>false</self_collide>
+        <visual name="user_dock_open_visual">
+          <pose>0 0 0 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mangfei_dual_dock_open_optimized.glb</uri></mesh></geometry>
         </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
+        <visual name="foundation_visual">
+          <pose>0.00000000 -0.43000000 -0.30634682 0 0 0</pose>
+          <geometry><box><size>4.10000000 3.00000000 0.61269364</size></box></geometry>
+          <material><ambient>0.28 0.30 0.27 1</ambient><diffuse>0.46 0.48 0.43 1</diffuse></material>
         </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
+
+      <collision name="Z4_foundation">
+        <pose>0.00000000 -0.43000000 -0.30634682 0 0 0</pose>
+        <geometry><box><size>4.10000000 3.00000000 0.61269364</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z4_lower_body">
+        <pose>0.00000000 0.02000000 0.20000000 0 0 0</pose>
+        <geometry><box><size>3.36000000 1.90000000 0.40000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z4_rear_equipment_body">
+        <pose>0.00000000 0.72000000 1.02000000 0 0 0</pose>
+        <geometry><box><size>3.30000000 0.62000000 1.24000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z4_roof">
+        <pose>0.00000000 0.01800000 1.71000000 0 0 0</pose>
+        <geometry><box><size>3.46000000 2.03000000 0.16000000</size></box></geometry>
+        <surface><friction><ode><mu>0.90</mu><mu2>0.90</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z4_tray_A">
+        <pose>-0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
+      <collision name="Z4_tray_B">
+        <pose>0.80500000 -1.26500000 0.56350000 0 0 0</pose>
+        <geometry><box><size>1.20250000 1.27250000 0.12000000</size></box></geometry>
+        <surface><friction><ode><mu>1.00</mu><mu2>1.00</mu2></ode></friction></surface>
+      </collision>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_04"><static>false</static><self_collide>false</self_collide>
-      <pose>8.61623 -18.10790 1.05414 0 0 0.436332</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
-        </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
-        </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
+
+
+
+    <model name="v2_near_tree_M1265">
+      <static>true</static>
+      <pose>-143.233963 199.724609 -3.202449 0 0 5.79698658</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00546950 -0.05937000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.6006093419 1.9603031174 1.5903578514</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_05"><static>false</static><self_collide>false</self_collide>
-      <pose>22.69000 -13.08000 0.33487 0 0 -2.879983</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
-        </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
-        </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
+    <model name="v2_near_tree_M1278">
+      <static>true</static>
+      <pose>-133.114532 196.905991 -3.890926 0 0 1.05627620</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7025223014 1.9236469541 1.6614705508</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_06"><static>false</static><self_collide>false</self_collide>
-      <pose>13.27000 -24.75000 1.28998 0 0 1.396509</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
-        </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
-        </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
+    <model name="v2_near_tree_M1292">
+      <static>true</static>
+      <pose>-140.746552 189.263733 -2.490047 0 0 4.94047403</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.6686718138 1.9843898570 1.6836570135</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
-        </visual>
-      </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
     </model>
-    <model name="uav_display_07"><static>false</static><self_collide>false</self_collide>
-      <pose>12.37000 -5.49000 0.12357 0 0 -1.308793</pose>
-      <link name="base_link">
-        <visual name="display_pad"><pose>0 0 -0.2816 0 0 0</pose>
-          <geometry><cylinder><radius>0.5632</radius><length>0.026</length></cylinder></geometry>
-          <material><ambient>0.16 0.19 0.17 1</ambient><diffuse>0.30 0.35 0.31 1</diffuse></material>
-        </visual>
-        <inertial><mass>0.8</mass><inertia>
-          <ixx>0.01</ixx><ixy>0</ixy><ixz>0</ixz><iyy>0.01</iyy><iyz>0</iyz><izz>0.02</izz>
-        </inertia></inertial>
-        <visual name="body"><pose>0 0 0.1232 0 0 0</pose>
-          <geometry><box><size>0.4752 0.3520 0.1584</size></box></geometry>
-          <material><ambient>0.55 0.22 0.04 1</ambient><diffuse>0.92 0.43 0.09 1</diffuse></material>
-        </visual>
-        <visual name="canopy"><pose>0 -0.0176 0.2288 0 0 0</pose>
-          <geometry><box><size>0.2640 0.2288 0.0880</size></box></geometry>
-          <material><ambient>0.07 0.10 0.09 1</ambient><diffuse>0.16 0.21 0.19 1</diffuse></material>
-        </visual>
-        <visual name="arm_0"><pose>-0.1968 -0.1968 0.1056 0 1.570796 -2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_1"><pose>0.1968 -0.1968 0.1056 0 1.570796 -0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_2"><pose>-0.1968 0.1968 0.1056 0 1.570796 2.356194</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
-        </visual>
-        <visual name="arm_3"><pose>0.1968 0.1968 0.1056 0 1.570796 0.785398</pose>
-          <geometry><cylinder><radius>0.0229</radius><length>0.6336</length></cylinder></geometry>
-          <material><ambient>0.08 0.10 0.09 1</ambient><diffuse>0.16 0.20 0.18 1</diffuse></material>
+    <model name="v2_near_tree_M1298">
+      <static>true</static>
+      <pose>-136.483063 178.371597 -1.906062 0 0 2.91220760</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09839731 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6845439700 1.9232571100 1.7424536900</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="world_fixed" type="fixed"><parent>world</parent><child>base_link</child></joint>
-      
-      <link name="rotor_0">
-        <pose>-0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_0">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
+    </model>
+    <model name="v2_near_tree_M1334">
+      <static>true</static>
+      <pose>-160.891907 193.842545 -0.357234 0 0 5.14462042</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09699941 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6606122300 1.9261457900 1.6140117600</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="rotor_0_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_0</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_1">
-        <pose>0.37840 -0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_1">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
+    </model>
+    <model name="v2_near_tree_M1343">
+      <static>true</static>
+      <pose>-135.319473 164.789917 -0.994441 0 0 5.77353287</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00527358 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6984566712 1.9738692814 1.6296801317</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="rotor_1_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_1</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_2">
-        <pose>-0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_2">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
+    </model>
+    <model name="v2_near_tree_M1381">
+      <static>true</static>
+      <pose>-124.248718 193.197922 -4.383602 0 0 1.26694322</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00570130 -0.06319758 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.6684438130 1.9653105775 1.6928880485</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="rotor_2_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_2</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <link name="rotor_3">
-        <pose>0.37840 0.37840 0.20680 0 0 0</pose>
-        <inertial><mass>0.008</mass><inertia>
-          <ixx>0.00002</ixx><ixy>0</ixy><ixz>0</ixz>
-          <iyy>0.00002</iyy><iyz>0</iyz><izz>0.00004</izz>
-        </inertia></inertial>
-        <visual name="blade_3">
-          <geometry><box><size>0.5984 0.0484 0.008</size></box></geometry>
-          <material><ambient>0.10 0.12 0.11 1</ambient><diffuse>0.22 0.25 0.23 1</diffuse></material>
+    </model>
+    <model name="v2_near_tree_M1385">
+      <static>true</static>
+      <pose>-144.443665 170.564941 -0.457820 0 0 1.18931961</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09497609 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6259733400 1.9293820900 1.5801751600</scale></mesh></geometry>
         </visual>
       </link>
-      <joint name="rotor_3_joint" type="revolute">
-        <parent>base_link</parent><child>rotor_3</child>
-        <axis><xyz>0 0 1</xyz><limit><lower>-1e9</lower><upper>1e9</upper><effort>1.0</effort><velocity>100.0</velocity></limit></axis>
-      </joint>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_0_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_1_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_2_joint</joint_name>
-        <initial_velocity>-18.00</initial_velocity>
-      </plugin>
-      <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
-        <joint_name>rotor_3_joint</joint_name>
-        <initial_velocity>18.00</initial_velocity>
-      </plugin>
+    </model>
+    <model name="v2_near_tree_M1398">
+      <static>true</static>
+      <pose>-135.549438 205.226456 -4.415340 0 0 2.07362175</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10375916 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7763379800 1.9243435900 1.7047051200</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1406">
+      <static>true</static>
+      <pose>-128.032272 184.559402 -3.284481 0 0 4.24072409</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.6643899339 1.9328357781 1.6437649344</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1423">
+      <static>true</static>
+      <pose>-151.003006 184.851822 -0.894832 0 0 0.16925730</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.8667701734 1.9730381048 1.8829972936</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1424">
+      <static>true</static>
+      <pose>-160.374832 182.803741 0.583195 0 0 5.95645809</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00535698 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7253167826 2.0092724977 1.7351382394</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1434">
+      <static>true</static>
+      <pose>-124.690826 167.036758 -2.304012 0 0 2.45829558</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00576989 -0.06179219 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.6885162922 1.9472938074 1.6552414161</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1452">
+      <static>true</static>
+      <pose>-149.132126 193.151978 -1.902156 0 0 3.61127925</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.8592423433 1.9204215041 1.7747175923</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1458">
+      <static>true</static>
+      <pose>-159.833252 172.059586 1.478215 0 0 0.27261075</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.7811252714 1.9969553467 1.8397936401</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1471">
+      <static>true</static>
+      <pose>-152.081879 163.109070 1.187199 0 0 1.03688776</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00553939 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7840653392 2.0018870297 1.8279083821</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1472">
+      <static>true</static>
+      <pose>-168.301498 177.126678 2.189641 0 0 1.87455571</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09830625 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6829850700 1.9336444100 1.6923141500</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1492">
+      <static>true</static>
+      <pose>-116.970177 180.913925 -4.190242 0 0 3.86441112</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.8084473827 1.9649946947 1.7516680020</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1516">
+      <static>true</static>
+      <pose>-130.993927 152.819290 -0.546687 0 0 0.03259567</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00594827 -0.06616150 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7407199056 1.9857785706 1.7722831603</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1518">
+      <static>true</static>
+      <pose>-123.473076 156.883911 -1.661922 0 0 0.25710762</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00533982 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7197904135 1.9985045241 1.6121957723</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1527">
+      <static>true</static>
+      <pose>-149.733139 150.855728 1.775578 0 0 4.75795698</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00567938 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.8291524358 1.9974021359 1.9088930149</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1553">
+      <static>true</static>
+      <pose>-115.671700 170.803772 -3.556942 0 0 3.74862647</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09547887 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6345808500 1.9360014200 1.6788168000</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1559">
+      <static>true</static>
+      <pose>-151.673706 176.087479 -0.011043 0 0 5.90043783</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00581639 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.8732785674 1.9631561930 1.8773815570</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1603">
+      <static>true</static>
+      <pose>-124.406364 176.587173 -3.063289 0 0 2.14481831</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09988281 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7099754800 1.9747357400 1.7182251200</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1829">
+      <static>true</static>
+      <pose>-111.451981 88.822113 1.633977 0 0 2.10237169</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.5616701996 1.9767822248 1.5554568995</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1837">
+      <static>true</static>
+      <pose>-125.778854 86.648384 3.326848 0 0 2.82707882</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00534666 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7219928980 2.0033447176 1.8072028004</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1860">
+      <static>true</static>
+      <pose>-99.400017 82.662888 0.952824 0 0 1.15800786</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00608805 -0.06734590 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7816231762 2.0084026016 1.8040100235</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1877">
+      <static>true</static>
+      <pose>-129.020493 101.776978 2.715519 0 0 5.95260859</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00517354 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6662350783 2.0080740604 1.6205566536</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1886">
+      <static>true</static>
+      <pose>-138.249115 91.229050 4.431828 0 0 5.55815029</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.6916485012 1.9392856643 1.7131815215</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1890">
+      <static>true</static>
+      <pose>-112.868294 97.699425 1.219426 0 0 2.88145733</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.7962969111 1.9973730567 1.7417336322</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1921">
+      <static>true</static>
+      <pose>-115.527008 73.751259 3.001164 0 0 4.97375107</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.8002850610 1.9289451382 1.7247333126</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1942">
+      <static>true</static>
+      <pose>-107.890625 79.765465 1.835148 0 0 5.34579468</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00530943 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7100017000 2.0090457379 1.7795471064</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1966">
+      <static>true</static>
+      <pose>-102.125961 70.014130 1.981145 0 0 4.72385883</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00486371 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.5664489834 1.9853189780 1.6611416417</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1984">
+      <static>true</static>
+      <pose>-137.485062 100.443275 3.734562 0 0 2.48211193</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.8150270228 1.9446761844 1.7925353325</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1989">
+      <static>true</static>
+      <pose>-125.160332 76.991379 3.807805 0 0 3.72412610</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7491595919 1.9607762346 1.7253780617</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M1996">
+      <static>true</static>
+      <pose>-108.189453 63.202751 2.932805 0 0 2.10156083</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00512098 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6493081124 1.9608116795 1.7476693839</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2005">
+      <static>true</static>
+      <pose>-139.261642 77.457626 5.325871 0 0 2.26521254</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00565885 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.8225398027 1.9485542440 1.8623742291</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2010">
+      <static>true</static>
+      <pose>-148.007919 89.628654 5.642766 0 0 4.76565790</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00584665 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.8830244410 1.9879584943 1.8895000934</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2039">
+      <static>true</static>
+      <pose>-121.334167 95.825394 2.272160 0 0 5.47053957</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.8867926837 1.9522444245 1.8909429537</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2056">
+      <static>true</static>
+      <pose>-148.957870 72.620964 6.732609 0 0 2.50635004</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10252513 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7552115900 1.9570989600 1.7679562600</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2057">
+      <static>true</static>
+      <pose>-130.806183 63.174805 5.240910 0 0 5.65626335</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10013858 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7143542800 1.9334003900 1.7217056800</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2063">
+      <static>true</static>
+      <pose>-153.184799 60.511497 7.972844 0 0 4.72720432</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00506806 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6322645205 2.0000657225 1.7120078761</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2074">
+      <static>true</static>
+      <pose>-144.761551 55.674812 7.167180 0 0 4.41887808</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.6546083908 1.9313054342 1.7102685215</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2081">
+      <static>true</static>
+      <pose>-119.268425 60.281326 4.251164 0 0 4.96836996</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09414540 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6117521500 1.9978539900 1.5337357500</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2097">
+      <static>true</static>
+      <pose>-104.801888 53.853642 3.230656 0 0 3.94825506</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00509458 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6408063027 1.9585811567 1.6216299030</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2144">
+      <static>true</static>
+      <pose>-130.464066 54.649578 5.755070 0 0 2.46637893</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7592039321 1.9235067641 1.6912381812</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2151">
+      <static>true</static>
+      <pose>-148.006866 80.651688 6.152531 0 0 4.94059753</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00542505 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7472392178 1.9642329459 1.8265291650</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2183">
+      <static>true</static>
+      <pose>-114.047089 47.418648 4.530461 0 0 5.08482933</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.7730136716 1.9873436269 1.8047217909</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2411">
+      <static>true</static>
+      <pose>20.960739 8.366636 -1.292781 0 0 3.24429917</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00568334 -0.06338332 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.6631890952 1.9557371984 1.6978635067</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2480">
+      <static>true</static>
+      <pose>4.676808 13.272778 -1.015437 0 0 5.65696764</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10072906 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7244631100 1.9837048100 1.6288633300</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2539">
+      <static>true</static>
+      <pose>4.996032 3.201485 -0.434383 0 0 1.55557644</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00522998 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6844148821 2.0167121238 1.7248154860</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2550">
+      <static>true</static>
+      <pose>33.081924 -5.551372 -0.753230 0 0 2.83167553</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00602306 -0.06717650 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7626058833 2.0039634936 1.7994721552</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2615">
+      <static>true</static>
+      <pose>-10.055288 0.067993 0.531926 0 0 5.87040710</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7576297721 1.9280827242 1.7797198523</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2635">
+      <static>true</static>
+      <pose>-2.245270 -11.879166 0.859563 0 0 1.41567028</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00591125 -0.06823860 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7298848413 2.0102554112 1.8279230766</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2647">
+      <static>true</static>
+      <pose>25.324154 -1.433838 -0.792293 0 0 0.74942726</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10192101 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7448691100 1.9357382100 1.8004266000</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2663">
+      <static>true</static>
+      <pose>16.892403 -5.934603 -0.296199 0 0 4.77060366</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.7777263715 1.9514131077 1.8726686994</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2697">
+      <static>true</static>
+      <pose>-14.718085 -21.434250 2.060734 0 0 1.03671288</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10341617 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7704659700 1.9466508600 1.7905120800</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2705">
+      <static>true</static>
+      <pose>-11.780458 -11.262883 1.282414 0 0 3.60929847</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.7146069628 1.9370733080 1.7026506331</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2716">
+      <static>true</static>
+      <pose>29.921936 5.735661 -1.357723 0 0 0.20738469</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00586589 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.8892211039 1.9556981506 1.8748932072</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2728">
+      <static>true</static>
+      <pose>-8.417868 -27.812134 2.134953 0 0 2.48368716</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00581990 -0.06149217 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7031527299 1.9898924019 1.6472046788</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2730">
+      <static>true</static>
+      <pose>13.269729 5.168627 -0.897762 0 0 3.22683191</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.5991197453 1.9290172682 1.5360960667</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2750">
+      <static>true</static>
+      <pose>29.105570 -14.359036 -0.149715 0 0 0.34974912</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10084897 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7265160100 1.9960895800 1.7302451100</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2781">
+      <static>true</static>
+      <pose>7.596174 -22.965681 1.075383 0 0 5.49138927</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00502275 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.6176730417 1.9496792587 1.6337666234</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2804">
+      <static>true</static>
+      <pose>-13.292185 -34.859970 2.739445 0 0 0.90045542</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09736215 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6668223100 1.9643521300 1.7593896400</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2830">
+      <static>true</static>
+      <pose>27.242020 -27.525457 0.615422 0 0 5.01187944</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09175028 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.5707480900 1.9257719500 1.6109048100</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2871">
+      <static>true</static>
+      <pose>16.207726 -35.745983 1.479191 0 0 6.08678818</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09683638 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6578211800 1.9444917400 1.6695748600</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2909">
+      <static>true</static>
+      <pose>-2.173566 -38.533535 2.392277 0 0 2.46637845</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.5929531100 1.9409433844 1.5805503298</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2918">
+      <static>true</static>
+      <pose>0.904677 -29.919472 1.793645 0 0 1.19898391</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09983643 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7091815500 1.9911615800 1.7262443300</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M2949">
+      <static>true</static>
+      <pose>29.717718 -35.196888 0.967473 0 0 0.92373466</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09796977 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6772246400 1.9628177900 1.6759352700</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3004">
+      <static>true</static>
+      <pose>8.174306 -43.608974 2.235051 0 0 5.19646311</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00527581 -0.06098980 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.5439270781 1.9817364142 1.6337475943</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3008">
+      <static>true</static>
+      <pose>17.976387 -24.128416 0.758488 0 0 1.19415021</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7121677615 1.9719977647 1.7578392221</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3116">
+      <static>true</static>
+      <pose>-3.182538 -20.504438 1.443547 0 0 0.08762994</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09788430 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6757614600 1.9590998900 1.6896807000</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3175">
+      <static>true</static>
+      <pose>125.494560 -73.420685 4.181340 0 0 5.61544037</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10049242 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7204119000 1.9467676900 1.8263385300</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3234">
+      <static>true</static>
+      <pose>149.405014 -75.234528 5.983586 0 0 0.13442475</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.8371805702 1.9769889871 1.7496677221</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3248">
+      <static>true</static>
+      <pose>130.721191 -84.279526 5.092473 0 0 2.93999243</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10881242 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.8628488800 1.9368016700 1.7735867500</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3304">
+      <static>true</static>
+      <pose>155.895844 -82.183884 6.839055 0 0 1.46765566</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00588155 -0.06360214 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7211951476 1.9570658935 1.7037250331</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3333">
+      <static>true</static>
+      <pose>112.356789 -93.798836 4.743351 0 0 0.07822740</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00622756 -0.06627829 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.8224508306 1.9433547245 1.7754118011</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3339">
+      <static>true</static>
+      <pose>141.445984 -87.764893 6.081242 0 0 1.04945385</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00626004 -0.06883807 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.8319574411 1.9673906173 1.8439810881</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3342">
+      <static>true</static>
+      <pose>166.793503 -91.322601 8.123235 0 0 5.80793285</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00562042 -0.06284885 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.6447749009 1.9761346125 1.6835465949</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3350">
+      <static>true</static>
+      <pose>132.271423 -99.577843 6.049504 0 0 2.64658499</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10116642 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7319506400 1.9367426600 1.7591859100</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3357">
+      <static>true</static>
+      <pose>134.847183 -74.395462 4.855656 0 0 4.63942766</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7101104515 1.9391786143 1.6406582806</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3359">
+      <static>true</static>
+      <pose>115.674301 -85.154381 4.408879 0 0 0.29558742</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.6100727502 1.9762467348 1.6424381906</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3394">
+      <static>true</static>
+      <pose>121.958679 -97.085678 5.332219 0 0 6.03650904</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7799247723 1.9282477142 1.7695814622</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3425">
+      <static>true</static>
+      <pose>159.141617 -108.529121 8.500676 0 0 4.78228188</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00610632 -0.06658462 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7869705415 1.9370254061 1.7836172946</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3427">
+      <static>true</static>
+      <pose>114.463066 -107.341469 5.584660 0 0 6.02136755</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09682422 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6576130400 1.9913257400 1.7645928900</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3440">
+      <static>true</static>
+      <pose>125.791489 -105.598251 5.966008 0 0 3.31748772</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10039006 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7186595200 1.9502658800 1.6509074000</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3457">
+      <static>true</static>
+      <pose>150.224472 -115.553047 8.246770 0 0 6.21773291</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09166602 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.5693055400 1.9632217900 1.5720562900</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3500">
+      <static>true</static>
+      <pose>147.134796 -94.794586 6.876164 0 0 2.62598157</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.7914014125 1.9941115650 1.7792309723</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3505">
+      <static>true</static>
+      <pose>124.303413 -116.086227 6.496281 0 0 2.02801585</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>0.00554190 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_04.glb</uri>
+            <scale>1.7848733204 1.9939441683 1.8192407053</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3511">
+      <static>true</static>
+      <pose>154.670975 -98.752312 7.637883 0 0 1.55188286</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.6841628811 1.9701228347 1.6277605504</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3513">
+      <static>true</static>
+      <pose>137.287415 -111.134438 7.054387 0 0 4.98042679</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.8298588603 1.9535282477 1.7875831913</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3556">
+      <static>true</static>
+      <pose>146.104095 -107.286514 7.479680 0 0 1.36912775</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_05.glb</uri>
+            <scale>1.8418028001 1.9420643579 1.7927249311</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3579">
+      <static>true</static>
+      <pose>156.198593 -122.898819 9.065618 0 0 2.97219276</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.09772473 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.6730295400 1.9729069500 1.6488887100</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3628">
+      <static>true</static>
+      <pose>162.415314 -116.709290 9.169133 0 0 5.38591194</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.10263334 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_01.glb</uri>
+            <scale>1.7570641000 1.9295306200 1.7140779500</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3663">
+      <static>true</static>
+      <pose>130.942383 -123.985046 7.318058 0 0 4.88856363</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00000000 0.00000000 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_03.glb</uri>
+            <scale>1.5951419100 1.9849781049 1.6251565404</scale></mesh></geometry>
+        </visual>
+      </link>
+    </model>
+    <model name="v2_near_tree_M3733">
+      <static>true</static>
+      <pose>144.512970 -122.002457 8.195012 0 0 4.94292068</pose>
+      <link name="visual_link">
+        <visual name="glb_visual">
+          <pose>-0.00608010 -0.06600333 0.00000000 1.5707963268 0 0</pose>
+          <geometry><mesh><uri>model://orchard_live/meshes/mango_variant_02.glb</uri>
+            <scale>1.7792988747 1.9710107775 1.7680461274</scale></mesh></geometry>
+        </visual>
+      </link>
     </model>
     <include>
       <uri>model://x500_vision</uri>
       <name>x500_live</name>
-      <pose>14.96039 -15.14958 0.79629 0 0 0</pose>
+      <pose>14.96038628 -15.14957523 1.44555937 0 0 2.4909464894</pose>
     </include>
   </world>
 </sdf>

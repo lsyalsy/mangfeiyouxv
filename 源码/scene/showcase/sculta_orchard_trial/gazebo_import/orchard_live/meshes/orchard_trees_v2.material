@@ -1,0 +1,53 @@
+material MangoV2/Bark
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.55 0.50 0.42 1
+      diffuse 0.92 0.86 0.74 1
+      specular 0.02 0.02 0.02 1 8
+      texture_unit
+      {
+        texture variant_01_image_1.jpg
+      }
+    }
+  }
+}
+
+material MangoV2/Foliage
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.55 0.62 0.48 1
+      diffuse 0.92 0.98 0.86 1
+      specular 0.0 0.0 0.0 1 4
+      alpha_rejection greater 56
+      cull_hardware none
+      cull_software none
+      texture_unit
+      {
+        texture variant_01_image_3.png
+      }
+    }
+  }
+}
+
+material MangoV2/Fruit
+{
+  technique
+  {
+    pass
+    {
+      ambient 0.55 0.50 0.36 1
+      diffuse 0.96 0.92 0.76 1
+      specular 0.02 0.02 0.02 1 12
+      texture_unit
+      {
+        texture variant_01_image_5.jpg
+      }
+    }
+  }
+}

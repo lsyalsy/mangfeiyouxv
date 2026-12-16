@@ -724,9 +724,14 @@
         <geometry><mesh><uri>model://orchard_live/meshes/grass_near_home.obj</uri></mesh></geometry>
       </visual>
       <visual name="roads_visual"><geometry><mesh><uri>model://orchard_live/meshes/roads_visual_up.obj</uri></mesh></geometry></visual>
-      <visual name="canopy_visual"><geometry><mesh><uri>model://orchard_static/meshes/tree_canopies.obj</uri></mesh></geometry></visual>
-      <visual name="trunk_visual"><geometry><mesh><uri>model://orchard_static/meshes/tree_trunks.obj</uri></mesh></geometry></visual>
-      <visual name="pads_visual"><geometry><mesh><uri>model://orchard_static/meshes/pads.obj</uri></mesh></geometry></visual>
+      <visual name="canopy_visual"><geometry><mesh><uri>model://orchard_live/meshes/trees_far_v2_canopy.obj</uri></mesh></geometry><material><ambient>0.04 0.12 0.03 1</ambient><diffuse>0.07 0.28 0.055 1</diffuse><specular>0.01 0.01 0.01 1</specular></material></visual>
+      <visual name="trunk_visual"><geometry><mesh><uri>model://orchard_live/meshes/trees_far_v2_trunk.obj</uri></mesh></geometry><material><ambient>0.08 0.05 0.025 1</ambient><diffuse>0.20 0.12 0.06 1</diffuse></material></visual>
+
+
+      <visual name="v3_paths_visual">
+        <geometry><mesh><uri>model://orchard_live/meshes/orchard_paths_v3.obj</uri></mesh></geometry>
+        <material><ambient>0.18 0.13 0.075 1</ambient><diffuse>0.38 0.28 0.16 1</diffuse></material>
+      </visual>
     </link>
   </model>
 </sdf>

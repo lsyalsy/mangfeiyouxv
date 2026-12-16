@@ -59,7 +59,8 @@ def px4_ned_to_gazebo_enu(position_ned: Sequence[Number]) -> tuple[float, float,
 
 def scene_pose(position_ned: Sequence[Number], home_ned: Sequence[Number],
                home_site: Mapping[str, Number], yaw_ned: Optional[Number] = None,
-               terrain_z: Optional[Number] = None) -> dict:
+               terrain_z: Optional[Number] = None,
+               world_home_z: Optional[Number] = None) -> dict:
     """生成网页/场景共用的相对位姿。
 
     ``home_site`` 至少包含 Blender/Gazebo 世界坐标 x/y/z。返回的 scene_x/y/z
@@ -68,17 +69,20 @@ def scene_pose(position_ned: Sequence[Number], home_ned: Sequence[Number],
     east, north, up = ned_delta_to_enu(position_ned, home_ned)
     sx, sy, sz = enu_to_three(east, north, up)
     ground = float(home_site["z"] if terrain_z is None else terrain_z)
+    # PX4 home 的 Z 可能是托盘支撑面，而网页原点仍是旧地面。显式给出
+    # world_home_z 时，把相对 up 加回该世界高度，避免实时模型穿透托盘。
+    world_z = float(home_site["z"] if world_home_z is None else world_home_z) + up
     result = {
         "frame": "relative_home_enu_three_yup",
         "east_m": east,
         "north_m": north,
         "up_m": up,
         "scene_x": sx,
-        "scene_y": sy,
+        "scene_y": world_z - float(home_site["z"]),
         "scene_z": sz,
         "blender_x": float(home_site["x"]) + east,
         "blender_y": float(home_site["y"]) + north,
-        "blender_z": float(home_site["z"]) + up,
+        "blender_z": world_z,
         "home_terrain_z": ground,
         "height_above_home_m": up,
     }

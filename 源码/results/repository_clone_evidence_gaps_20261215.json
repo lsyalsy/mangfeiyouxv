@@ -1,0 +1,88 @@
+{
+  "count": 9,
+  "items": [
+    {
+      "reference": "results/dem_candidate_26p5_101p7/mango_terrain_meta.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/multi_sitl/check_3_20261211_112020/isolation_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/orchard_synthetic_4000/orchard.db",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/mysql_4000_initial_migration_20261212.json",
+        "源码/results/mysql_4000_migration_test.json",
+        "源码/results/mysql_formal_migration_idempotency.json",
+        "源码/results/mysql_formal_migration_report.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_benchmark/S0_20261211_050529_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_benchmark/S1_20261211_051243_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_benchmark/S2_20261211_051806_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_runs/air_restart_20261211_043807/test_result.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_runs/flight_square_20261211_042211/flight_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    },
+    {
+      "reference": "results/sitl_runs/injector_ros_20261211_043002/injector_ros_summary.json",
+      "tracked_in_head": false,
+      "referenced_by": [
+        "源码/results/midterm_offline_status.json",
+        "源码/results/midterm_offline_status_windows.json",
+        "源码/results/midterm_offline_status_wsl.json"
+      ]
+    }
+  ],
+  "scope": "Referenced results/ paths absent from Git HEAD; may be intentionally excluded large runtime evidence."
+}

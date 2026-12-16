@@ -61,24 +61,41 @@ export function normalizeDroneLayout(raw, committedHome = null) {
       id,
       role: item.role || (item.dynamic === true ? 'px4_live' : 'display'),
       dynamic: item.dynamic === true,
+      primary: item.primary === true,
+      px4Instance: Number.isInteger(item.px4_instance) ? item.px4_instance : null,
+      bay: item.bay || null,
+      dockId: item.dock_id || null,
       position: blenderToThree(item, home),
       yaw: isFiniteNumber(item.yaw_gazebo) ? item.yaw_gazebo : 0,
       scale,
+      zoneId: item.zone_id || null,
+      padId: item.pad_id || null,
     }
   })
 
   const dynamicCount = drones.filter(item => item.dynamic).length
   const displayCount = drones.length - dynamicCount
-  if (dynamicCount !== 1) throw new Error('无人机布局必须恰好包含 1 架 dynamic')
+  const v3 = raw.schema === 'mango-drone-layout-v3-docks'
+  if (!v3 && dynamicCount !== 1) throw new Error('旧版无人机布局必须恰好包含 1 架 dynamic')
+  if (v3 && drones.filter(item => item.primary).length !== 1) {
+    throw new Error('V3 布局必须恰好指定 1 个 primary 主遥测模型')
+  }
   if (raw.display_count !== undefined && raw.display_count !== displayCount) {
     throw new Error('无人机布局 display_count 不一致')
   }
 
   return {
     home: { x: home.x, y: home.y, z: home.z },
+    schema: raw.schema,
+    v3,
     drones,
-    dynamic: drones.find(item => item.dynamic),
-    displays: drones.filter(item => !item.dynamic),
+    zones: raw.zones || [],
+    dockAsset: raw.dock_asset || null,
+    dynamic: v3
+      ? drones.find(item => item.primary)
+      : drones.find(item => item.dynamic),
+    displays: v3 ? [] : drones.filter(item => !item.dynamic),
+    staticTargets: v3 ? drones.filter(item => !item.primary) : [],
   }
 }
 

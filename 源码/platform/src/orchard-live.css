@@ -9,6 +9,7 @@
 .scene-drone-label::after { content: ''; position: absolute; left: 50%; top: 100%; width: 1px; height: 9px; background: rgba(238,246,233,.7); }
 .scene-drone-label:hover, .scene-drone-label:focus-visible { background: #e7832f; border-color: #fff1d6; outline: none; }
 .scene-drone-label.live { width: 48px; background: rgba(174,83,20,.92); border-color: #ffe0a8; color: #fff8e9; }
+.scene-drone-label.overview-cluster { width: 68px; font-size: 10px; letter-spacing: 0; white-space: nowrap; }
 .live-orchard-scene .scene-top-left small { display: block; margin-top: 5px; color: #6f8074; font-size: 9px; text-shadow: 0 1px 2px rgba(255,255,255,.8); }
 .scene-label i.stale { background: #d18a36; }
 .live-scene-state { position: absolute; top: 65px; left: 14px; z-index: 3; min-width: 148px; padding: 8px 10px; border-radius: 6px; background: rgba(31,48,39,.83); color: #f5f8f3; backdrop-filter: blur(8px); }
@@ -64,6 +65,22 @@
 .orchard-route-list em { margin-left: auto; color: #bd782f; font-size: 8px; font-style: normal; }
 .orchard-route-list > div.active strong { color: #b8752e; }
 .orchard-route-list > div.done > span { color: #5f926d; }
+.fleet-status-panel { margin: 14px 0; }
+.fleet-head-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.fleet-head-actions .button.small { padding: 5px 9px; font-size: 12px; }
+.fleet-head-actions .button.confirm { background: #a33d2d; color: #fff; }
+.fleet-drone-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; padding: 0 16px 12px; }
+.fleet-drone-card { border: 1px solid #dce4dc; border-radius: 10px; padding: 10px 12px; background: #f7faf5; min-width: 0; }
+.fleet-drone-card.ready { border-color: #9fbea3; background: #f0f7ee; }
+.fleet-drone-card.stale { opacity: .76; }
+.fleet-drone-card header { display: flex; justify-content: space-between; align-items: center; }
+.fleet-drone-card header span { font-size: 11px; color: #6d7c70; }
+.fleet-drone-state { font-size: 12px; font-weight: 650; margin: 7px 0; color: #385641; }
+.fleet-drone-card dl { display: grid; grid-template-columns: 42px 1fr; gap: 3px 6px; margin: 0; font-size: 11px; }
+.fleet-drone-card dt { color: #7a867c; }
+.fleet-drone-card dd { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fleet-drone-card small { display: block; margin-top: 6px; color: #a36b36; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fleet-limit { margin: 0 16px 14px; color: #7a867c; font-size: 12px; }
 .orchard-live-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .orchard-live-notes .notice { margin: 0; }
 .cockpit-live-switch { margin-bottom: 12px; }
@@ -83,8 +100,10 @@
   .orchard-live-side > .panel:first-child { grid-column: 1 / -1; }
   .orchard-live-side .live-panel-wrap { min-width: 0; }
   .orchard-live-notes { grid-template-columns: 1fr; }
+  .fleet-drone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 720px) {
+  .fleet-drone-grid { grid-template-columns: 1fr; }
   .live-orchard-scene { height: 480px; }
   .orchard-live-side { display: flex; }
   .live-scene-state { top: 82px; }

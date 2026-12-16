@@ -165,11 +165,17 @@ def build_summary(run_id: str, run: Path) -> dict:
         waypoint_count >= 4 and isinstance(final_index, int)
         and final_index == waypoint_count
     )
+    requested_hold_indexes_complete = (
+        waypoint_count >= 2
+        and all(index in hold_indexes for index in range(waypoint_count))
+    )
     rtl_sequence = auto_rtl and "RTL" in states
     four_waypoint_evidence = (
         all(index in hold_indexes for index in range(4))
         and all_requested_waypoints_finished and rtl_sequence and complete
     )
+    approved_mission_id = preflight.get("approved_mission_id") or final.get("mission_id")
+    orchard_run = bool(approved_mission_id or final.get("orchard"))
     event_times = [float(row["wall_time"]) for row in events
                    if isinstance(row.get("wall_time"), (int, float))]
     event_order_valid = bool(events) and len(event_times) == len(events) \
@@ -194,7 +200,9 @@ def build_summary(run_id: str, run: Path) -> dict:
     long_pause_check = timing.get("pause_beyond_half_original_timeout")
     summary = {
         "run_id": run_id,
-        "evidence_scope": "EMPTY_WORLD_PX4_SITL_ONLY",
+        "evidence_scope": "ORCHARD_SYNTHETIC_SITL_ONLY" if orchard_run else "EMPTY_WORLD_PX4_SITL_ONLY",
+        "approved_mission_id": approved_mission_id,
+        "approved_mission_sha256": preflight.get("approved_mission_sha256"),
         "status_samples": len(statuses),
         "state_sequence": states,
         "observed": {
@@ -208,6 +216,7 @@ def build_summary(run_id: str, run: Path) -> dict:
             "final_waypoint_index": final_index,
             "waypoint_count": waypoint_count,
             "all_requested_waypoints_finished": all_requested_waypoints_finished,
+            "all_requested_hold_indexes_complete": requested_hold_indexes_complete,
             "landed_and_disarmed": complete,
             "raw_landed_and_disarmed": raw_landed_disarmed,
             "freshness_schema": freshness_schema,
@@ -232,6 +241,10 @@ def build_summary(run_id: str, run: Path) -> dict:
     }
     summary["checks"] = {
         "basic_arm_offboard_rtl_land": armed_true and offboard and auto_rtl and complete,
+        "orchard_full_mission": bool(
+            orchard_run and requested_hold_indexes_complete
+            and all_requested_waypoints_finished and rtl_sequence and complete
+            and event_order_valid),
         "four_waypoints": four_waypoint_evidence,
         "pause_and_resume": paused and resumed,
         "manual_rtl_request": any(
@@ -265,7 +278,12 @@ def build_summary(run_id: str, run: Path) -> dict:
         and (complete or (freshness_schema.startswith("LEGACY") and raw_landed_disarmed))
     # 兼容旧读取字段，但明确它只是基础流程，不是 AC-1~9 总验收。
     summary["pass_scope"] = summary["checks"]["basic_arm_offboard_rtl_land"]
-    summary["acceptance_note"] = "pass_scope 仅表示基础 Arm/Offboard/RTL/落地；AC-3/4/5/6/7/8 需查看 checks 与独立 review。"
+    summary["acceptance_note"] = (
+        "orchard_full_mission 仅表示该果园架次完成全部已批准航点/HOLD、RTL、"
+        "新鲜落地与 disarm；不证明连续避障、四区作业或多机协同。"
+        if orchard_run else
+        "pass_scope 仅表示基础 Arm/Offboard/RTL/落地；AC-3/4/5/6/7/8 需查看 checks 与独立 review。"
+    )
     return summary
 
 

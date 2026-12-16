@@ -11,21 +11,24 @@ from __future__ import annotations
 from collections import deque
 from dataclasses import asdict
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import hashlib
 import hmac
 import json
 import math
 import os
 from pathlib import Path
 import queue
+import re
 import signal
 import threading
 import time
 from typing import Any, Dict, Optional
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import rclpy
 from px4_msgs.msg import VehicleStatus
 
+from .collision_guard import CollisionConfig, CollisionGuard, world_point_from_ned
 from .control_logic import (
     AuthenticationError,
     CONTROL_ACTIONS,
@@ -44,24 +47,136 @@ from .orchard_safety import home_stability, position_jump_fault
 from .px4_offboard_node import Px4OffboardNode
 
 
+DEFAULT_DRONE_ID = "uav_live_01"
+DRONE_ID_RE = re.compile(r"^[A-Za-z0-9_.:-]{3,80}$")
+
+
+class DroneIdentityError(ControlValidationError):
+    """请求中的 drone_id 与当前一机一节点不匹配。"""
+
+
+def receipt_key(drone_id: str, request_id: str) -> str:
+    """持久化回执的复合命名空间；分隔符不允许出现在两个 ID 中。"""
+    return f"{drone_id}|{request_id}"
+
+
+def fleet_identity_from_context(configured_id: str, namespace: str,
+                                control_run_dir: Path) -> str:
+    """旧 B1 启动脚本未传 drone_id 时，按 px4_i 推导 v2 布局身份。"""
+    if configured_id != DEFAULT_DRONE_ID:
+        return configured_id
+    match = re.fullmatch(r"/?px4_(\d+)/?", namespace or "")
+    if not match:
+        return configured_id
+    instance = int(match.group(1))
+    if (control_run_dir.parent.name != "control"
+            or control_run_dir.name != f"px4_{instance}" or instance > 7):
+        return configured_id
+    return f"uav_v2_{instance + 1:02d}"
+
+
+def fleet_run_id_from_context(control_run_dir: Path) -> Optional[str]:
+    """/run/control/px4_i 属于 /run；旧单机 /run 目录不做此推导。"""
+    if control_run_dir.parent.name == "control" and re.fullmatch(
+            r"px4_\d+", control_run_dir.name):
+        return control_run_dir.parent.parent.name
+    return None
+
+
+class _ReceiptMap(dict):
+    """内部使用复合键，同时让旧的单机测试/工具可按裸 request_id 读取。"""
+
+    def __init__(self, drone_id: str, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.drone_id = drone_id
+
+    def _canonical(self, key):
+        if isinstance(key, str) and "|" not in key:
+            return receipt_key(self.drone_id, key)
+        return key
+
+    def __getitem__(self, key):
+        try:
+            return super().__getitem__(key)
+        except KeyError:
+            canonical = self._canonical(key)
+            if canonical != key:
+                return super().__getitem__(canonical)
+            raise
+
+    def get(self, key, default=None):
+        try:
+            return self[key]
+        except KeyError:
+            return default
+
+    def __contains__(self, key):
+        return super().__contains__(key) or (
+            self._canonical(key) != key and super().__contains__(self._canonical(key))
+        )
+
+
 class FlightControlNode(Px4OffboardNode):
+    drone_id = DEFAULT_DRONE_ID
+
+    @property
+    def run_id(self) -> str:
+        return self.__dict__.get("_run_id") or self.run_dir.name
+
+    @run_id.setter
+    def run_id(self, value: str) -> None:
+        self._run_id = value
+
     def __init__(self) -> None:
         # 基类要求一个合法文件；auto_start 始终 false，开始请求成功后才替换
         # 控制器并激活。示例航点在 WAIT_ODOM 中不会产生任何指令。
         super().__init__()
+        self.declare_parameter("drone_id", "uav_live_01")
         self.declare_parameter("control_port", 8790)
         self.declare_parameter("control_token_file", "")
         self.declare_parameter("control_run_dir", "")
+        self.declare_parameter("control_run_id", "")
         self.declare_parameter("control_session_file", "")
         self.declare_parameter("orchard_manifest_file", "")
         self.declare_parameter("orchard_mission_file", "")
+        self.declare_parameter("collision_trees_csv", "")
+        self.declare_parameter("collision_safety_margin_m", 1.0)
+        self.collision_guard = None
+        self.collision_lock_rtl = False
+        self.collision_last_evaluation = None
+        self._last_collision_world = None
+        self._last_collision_check_monotonic = 0.0
+        collision_csv = str(self.get_parameter("collision_trees_csv").value)
+        if collision_csv:
+            self.collision_guard = CollisionGuard.from_csv(
+                Path(collision_csv),
+                CollisionConfig(safety_margin=float(
+                    self.get_parameter("collision_safety_margin_m").value)),
+            )
         self.orchard_mission_start = None
+        self.orchard_mission_id = None
+        self.orchard_mission_sha256 = None
+        self.orchard_world_home_z = None
         mission_file = str(self.get_parameter("orchard_mission_file").value)
         if mission_file:
-            approved = json.loads(Path(mission_file).read_text(encoding="utf-8"))
-            if not approved.get("validated") or approved.get("id") != "ORCHARD_SITE03_ROAD_LOOP_V1":
-                raise RuntimeError("果园任务未通过校验或 mission id 不匹配，拒绝启动控制网关")
+            mission_path = Path(mission_file)
+            approved = json.loads(mission_path.read_text(encoding="utf-8"))
+            allowed_mission_ids = {
+                "ORCHARD_SITE03_ROAD_LOOP_V1",
+                "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE",
+                "ORCHARD_SITE03_ROAD_LOOP_V3_DOCKS",
+            }
+            if (not approved.get("validated")
+                    or approved.get("id") not in allowed_mission_ids):
+                raise RuntimeError("果园任务未通过校验或 mission id 不在显式白名单，拒绝启动控制网关")
+            if approved.get("clearance", {}).get("conflict_count") != 0:
+                raise RuntimeError("果园任务仍有净空冲突，拒绝启动控制网关")
             self.orchard_mission_start = approved["start_request"]
+            self.orchard_mission_id = approved["id"]
+            self.orchard_mission_sha256 = hashlib.sha256(
+                mission_path.read_bytes()
+            ).hexdigest()
+            self.orchard_world_home_z = approved.get("home_site", {}).get("z")
         self.orchard_manifest = None
         manifest_file = str(self.get_parameter("orchard_manifest_file").value)
         if manifest_file and self.orchard_mission_start is None:
@@ -76,8 +191,13 @@ class FlightControlNode(Px4OffboardNode):
                 "coordinate_frames": manifest.get("coordinate_frames"),
                 "synthetic": True,
                 "georeferenced": False,
-                "mission_id": "ORCHARD_SITE03_ROAD_LOOP_V1",
+                "mission_id": self.orchard_mission_id,
+                "mission_sha256": self.orchard_mission_sha256,
             }
+        configured_drone_id = str(self.get_parameter("drone_id").value).strip()
+        self.drone_id = configured_drone_id
+        if not re.fullmatch(r"[A-Za-z0-9_.:-]{3,80}", self.drone_id):
+            raise RuntimeError("drone_id 需为 3~80 位字母、数字、点、下划线、冒号或连字符")
         self.control_port = int(self.get_parameter("control_port").value)
         token_file = str(self.get_parameter("control_token_file").value)
         if not token_file:
@@ -90,6 +210,13 @@ class FlightControlNode(Px4OffboardNode):
             raise RuntimeError("control_run_dir 不能为空")
         self.run_dir = Path(run_dir)
         self.run_dir.mkdir(parents=True, exist_ok=True)
+        self.drone_id = fleet_identity_from_context(
+            self.drone_id, self.get_namespace(), self.run_dir)
+        explicit_run_id = str(self.get_parameter("control_run_id").value).strip()
+        self.run_id = explicit_run_id or fleet_run_id_from_context(self.run_dir) \
+            or self.run_dir.name
+        if not re.fullmatch(r"[A-Za-z0-9_.:-]{1,100}", self.run_id):
+            raise RuntimeError("control_run_id 格式不合法")
         self.session_file = str(self.get_parameter("control_session_file").value)
         self.audit_path = self.run_dir / "control_audit.jsonl"
         self.status_path = self.run_dir / "status.jsonl"
@@ -216,6 +343,23 @@ class FlightControlNode(Px4OffboardNode):
                 }
         except (OSError, ValueError):
             self._seen_requests = {}
+        # 旧版单机回执没有 drone_id/复合键；只迁移到当前节点命名空间。
+        migrated = False
+        normalized = _ReceiptMap(self.drone_id)
+        for key, value in self._seen_requests.items():
+            row = dict(value)
+            if "|" in str(key):
+                key_drone, key_request = str(key).split("|", 1)
+                row.setdefault("drone_id", key_drone)
+                row.setdefault("request_id", key_request)
+                normalized[str(key)] = row
+                continue
+            request_id = str(row.get("request_id") or key)
+            row.setdefault("drone_id", self.drone_id)
+            row.setdefault("request_id", request_id)
+            normalized[receipt_key(row["drone_id"], request_id)] = row
+            migrated = True
+        self._seen_requests = normalized
         # 上一进程留下的 ACCEPTED/PENDING 无法证明是否已入队或执行。
         # 本次启动的队列是空的，绝不能继续显示“会执行”或让同 ID 重入队。
         interrupted = False
@@ -226,27 +370,57 @@ class FlightControlNode(Px4OffboardNode):
                 receipt["reason"] = "网关重启时命令尚未形成终态；是否执行未知，须核对 PX4 实际状态"
                 receipt["interrupted_at"] = time.time()
                 interrupted = True
-        if interrupted:
+        if interrupted or migrated:
             self._persist_receipts()
 
     def _persist_receipts(self) -> None:
         temp = self._idempotency_path.with_suffix(".tmp")
-        temp.write_text(json.dumps(self._seen_requests, ensure_ascii=False, indent=2),
+        temp.write_text(json.dumps(dict(self._seen_requests), ensure_ascii=False, indent=2),
                         encoding="utf-8")
         temp.replace(self._idempotency_path)
 
     def _update_receipt(self, request_id: str, **changes) -> None:
         with self._seen_lock:
-            self._seen_requests.setdefault(request_id, {}).update(changes)
+            key = receipt_key(self.drone_id, request_id)
+            receipt = self._seen_requests.setdefault(key, {})
+            receipt.setdefault("drone_id", self.drone_id)
+            receipt.update(changes)
             self._persist_receipts()
 
     # ---------- 命令入口与 ROS 线程执行 ----------
+    def validate_drone_identity(self, payload: Dict[str, Any], *, required: bool = False) -> str:
+        """一机一节点：缺省仅兼容旧本地入口；显式 ID 不符必须拒绝。"""
+        supplied = payload.get("drone_id")
+        if supplied is None or supplied == "":
+            if required or self.drone_id != DEFAULT_DRONE_ID:
+                raise DroneIdentityError("请求缺少 drone_id，拒绝路由到任何飞机")
+            return self.drone_id
+        if not isinstance(supplied, str) or not DRONE_ID_RE.fullmatch(supplied):
+            raise DroneIdentityError("drone_id 格式不合法")
+        if supplied != self.drone_id:
+            raise DroneIdentityError(
+                f"drone_id 不匹配：请求为 {supplied}，本节点为 {self.drone_id}；"
+                "拒绝跨机命令/查询"
+            )
+        return supplied
+
+    def get_receipt(self, request_id: str, drone_id: Optional[str] = None) -> Optional[Dict[str, Any]]:
+        request_id = validate_request_id(request_id)
+        payload = {"request_id": request_id, "drone_id": drone_id or self.drone_id}
+        self.validate_drone_identity(payload, required=drone_id is not None)
+        key = receipt_key(self.drone_id, request_id)
+        with self._seen_lock:
+            record = self._seen_requests.get(key)
+            return dict(record) if isinstance(record, dict) else None
+
     def submit_command(self, action: str, payload: Dict[str, Any]) -> Dict[str, Any]:
         request_id = validate_request_id(payload.get("request_id"))
+        self.validate_drone_identity(payload)
         if action not in CONTROL_ACTIONS:
             raise ControlValidationError("不支持的动作")
+        key = receipt_key(self.drone_id, request_id)
         with self._seen_lock:
-            previous = self._seen_requests.get(request_id)
+            previous = self._seen_requests.get(key)
             if previous:
                 if previous.get("action") != action:
                     raise ControlConflict(
@@ -261,13 +435,16 @@ class FlightControlNode(Px4OffboardNode):
                     )
                 result = dict(previous)
                 result["idempotent_replay"] = True
+                result["drone_id"] = self.drone_id
                 self.audit(request_id, action, "idempotent_replay",
                            "重复 request_id 返回原处理结果，不再次入队或执行")
                 return result
             # 在释放锁之前原子占位；两个同 ID 并发请求只有一个能入队。
-            result = {"request_id": request_id, "action": action,
-                      "status": "ACCEPTED_FOR_EXECUTION", "accepted_at": time.time()}
-            self._seen_requests[request_id] = result
+            result = {"drone_id": self.drone_id, "request_id": request_id,
+                      "request_key": key, "run_id": self.run_id,
+                      "action": action, "status": "ACCEPTED_FOR_EXECUTION",
+                      "accepted_at": time.time()}
+            self._seen_requests[key] = result
             self._persist_receipts()
         try:
             self._commands.put_nowait({"action": action, "payload": payload,
@@ -328,11 +505,14 @@ class FlightControlNode(Px4OffboardNode):
             pending_controller.state_entered_s = now
             evidence = {
                 "captured_at": time.time(), "mode": "SITL_ONLY",
+                "drone_id": self.drone_id, "run_id": self.run_id,
                 "home_ned": list(home), "preflight": asdict(snapshot),
                 "request_id": payload.get("request_id"),
                 "waypoints_ned": [w.as_tuple() for w in validated["waypoints"]],
                 "waypoints": [asdict(w) for w in validated["waypoints"]],
                 "config": validated["config"].__dict__,
+                "approved_mission_id": getattr(self, "orchard_mission_id", None),
+                "approved_mission_sha256": getattr(self, "orchard_mission_sha256", None),
             }
             preflight_path = self.run_dir / "preflight.json"
             temp_path = preflight_path.with_suffix(".json.tmp")
@@ -358,6 +538,8 @@ class FlightControlNode(Px4OffboardNode):
             return "已切换 PAUSED；定位与 failsafe 监控继续"
 
         if action == "resume":
+            if getattr(self, "collision_lock_rtl", False):
+                raise ControlConflict("碰撞保护已锁存 RTL，禁止恢复旧航点；请完成落地检查后重启架次")
             if self._status_stale_rtl or not self._status_fresh(now):
                 raise ControlConflict("状态断流已锁存 RTL，禁止恢复旧航点")
             step = self.controller.resume(now)
@@ -386,6 +568,7 @@ class FlightControlNode(Px4OffboardNode):
             return
         event = {
             "monotonic_s": now, "wall_time": time.time(),
+            "drone_id": self.drone_id, "run_id": self.run_id,
             "state": step.state.value, "previous": step.previous_state.value,
             "event": step.event, "message": step.message,
             "action": step.action, "index": self.controller.index,
@@ -415,6 +598,79 @@ class FlightControlNode(Px4OffboardNode):
         self._last_metrics_tick = self._tick_count
         self._last_metrics_setpoint = self._setpoint_count
 
+    def _check_collision_protection(self, now: float) -> bool:
+        """检查实际 odom 轨迹；返回本 tick 是否已转入 RTL。
+
+        只在任务已启动且 odom 新鲜时运行。相邻样本构成的直线段按 <=0.25m
+        子段评估，子段中点下界扣除 L/2。这里没有绕行、制动距离实测或地形/
+        他机检测；触发后的动作是锁存 RTL，而不是宣称连续避障。
+        """
+        if self.collision_guard is None or self.controller is None:
+            return False
+        if not self._mission_started or self._committed_home is None:
+            return False
+        if self.controller.state in (MissionState.COMPLETE, MissionState.FAILED):
+            return False
+        if now - self._last_collision_check_monotonic < 0.20:
+            return False
+        self._last_collision_check_monotonic = now
+        if not self._odom_fresh(now) or self._last_position is None:
+            return False
+        try:
+            current = world_point_from_ned(
+                self._last_position, self._committed_home,
+                {**self.orchard_manifest["home_site"],
+                 "z": (self.orchard_manifest["home_site"]["z"]
+                       if getattr(self, "orchard_world_home_z", None) is None
+                       else self.orchard_world_home_z)})
+            previous = self._last_collision_world
+            self._last_collision_world = current
+            if previous is None:
+                result = self.collision_guard.evaluate_position(current)
+                summary = {
+                    "safety_alert_child_count": int(result["safety_envelope_possible"]),
+                    "minimum_surface_distance_m": result["surface_distance_m"],
+                    "minimum_tree": self.collision_guard._nearest_payload(result),
+                }
+            else:
+                assessment = self.collision_guard.assess_path(
+                    [previous, current], include_series=False,
+                    segment_prefix="actual_odom")
+                summary = assessment["summary"]
+            self.collision_last_evaluation = {
+                "monotonic_s": now, "xyz": list(current),
+                "summary": summary,
+                "mode": "ACTUAL_ODOM_CONSERVATIVE_SEGMENT_TREE_ONLY",
+            }
+            alerts = int(summary.get("safety_alert_child_count") or 0)
+            if alerts == 0 or self.controller.state == MissionState.RTL:
+                return False
+            nearest = summary.get("minimum_tree") or {}
+            reason = (
+                f"连续碰撞包络告警：{alerts} 个子段，最近树 {nearest.get('tree_id')}，"
+                f"表面距离 {nearest.get('surface_distance_m')} m；锁存 RTL，禁止 resume"
+            )
+            self.collision_lock_rtl = True
+            step = self.controller.request_rtl(now, reason)
+            self._record_mission_step(step, now)
+            self.audit("system-collision-guard", "rtl", "executed", reason)
+            self._publish_rtl()
+            self._last_stale_rtl_publish = now
+            return True
+        except Exception as exc:
+            # 坐标/环境数据异常不能静默继续沿旧航线；按失效安全请求 RTL。
+            reason = f"碰撞保护数据/坐标异常：{type(exc).__name__}: {exc}"
+            self.collision_last_evaluation = {"monotonic_s": now, "error": reason}
+            self.collision_lock_rtl = True
+            if self.controller.state not in (MissionState.RTL, MissionState.COMPLETE,
+                                             MissionState.FAILED):
+                step = self.controller.request_rtl(now, reason)
+                self._record_mission_step(step, now)
+                self.audit("system-collision-guard", "rtl", "error", reason)
+                self._publish_rtl()
+                return True
+            return False
+
     # ---------- 10 Hz 控制循环 ----------
     def _tick(self) -> None:
         now = self._now_monotonic()
@@ -442,6 +698,27 @@ class FlightControlNode(Px4OffboardNode):
             self._write_status(now)
             return
         if not self._control_active:
+            self._record_tick_metrics(now)
+            self._write_status(now)
+            return
+        if self.collision_lock_rtl:
+            if self.controller.state != MissionState.RTL:
+                self.controller.request_rtl(now, "碰撞保护锁存：仅允许 RTL/落地，禁止恢复航点")
+            if now - self._last_stale_rtl_publish >= 2.0:
+                self._last_stale_rtl_publish = now
+                self._publish_rtl()
+            confirmed_on_ground = (self._armed is False and self._landed is True
+                                   and self._landed_fresh(now)
+                                   and self.controller.has_armed)
+            if confirmed_on_ground:
+                self.controller._change(MissionState.COMPLETE, now)
+                self._control_active = False
+                self.audit("system-collision-guard-landed", "rtl", "completed",
+                           "碰撞保护 RTL 后确认 landed=true 且 armed=false")
+            self._record_tick_metrics(now)
+            self._write_status(now)
+            return
+        if self._check_collision_protection(now):
             self._record_tick_metrics(now)
             self._write_status(now)
             return
@@ -564,7 +841,8 @@ class FlightControlNode(Px4OffboardNode):
         if self.orchard_manifest and position is not None and home_for_scene is not None:
             try:
                 scene = scene_pose(
-                    position, home_for_scene, self.orchard_manifest["home_site"], yaw_ned
+                    position, home_for_scene, self.orchard_manifest["home_site"], yaw_ned,
+                    world_home_z=getattr(self, "orchard_world_home_z", None),
                 )
                 scene["mission_id"] = self.orchard_manifest["mission_id"]
             except (TypeError, ValueError, KeyError):
@@ -572,7 +850,8 @@ class FlightControlNode(Px4OffboardNode):
         return {
             "schema": "mango-live-flight-v1",
             "mode": "SITL_ONLY",
-            "run_id": self.run_dir.name,
+            "drone_id": self.drone_id,
+            "run_id": self.run_id,
             "connected": True,
             "gateway_uptime_s": round(now - self._started_monotonic, 1),
             "odom_fresh": fresh,
@@ -597,6 +876,9 @@ class FlightControlNode(Px4OffboardNode):
             "scene_pose": scene,
             "orchard": self.orchard_manifest,
             "mission_id": self.orchard_manifest.get("mission_id") if self.orchard_manifest else None,
+            "collision_guard_enabled": getattr(self, "collision_guard", None) is not None,
+            "collision_lock_rtl": getattr(self, "collision_lock_rtl", False),
+            "collision_last_evaluation": getattr(self, "collision_last_evaluation", None),
             "mission_active": self._control_active,
             "mission_started": self._mission_started,
             "emergency_rtl": self._emergency_rtl,
@@ -647,9 +929,12 @@ class FlightControlNode(Px4OffboardNode):
 
     def audit(self, request_id: str, action: str, decision: str, detail: str) -> None:
         self._append_jsonl(self.audit_path, {
-            "time": time.time(), "request_id": request_id, "action": action,
-            "decision": decision, "detail": detail, "actor": "local-demo",
-            "mode": "SITL_ONLY",
+            "time": time.time(), "drone_id": self.drone_id,
+            "run_id": self.run_id, "request_id": request_id,
+            "request_key": receipt_key(self.drone_id, request_id)
+                           if request_id != "unavailable" else None,
+            "action": action, "decision": decision, "detail": detail,
+            "actor": "local-demo", "mode": "SITL_ONLY",
         })
 
     def start_http(self) -> None:
@@ -701,10 +986,15 @@ class FlightControlNode(Px4OffboardNode):
                     return
                 if path == "/v1/status":
                     return self.respond(200, node.status_payload())
-                if path == "/v1/requests/<id>" or path.startswith("/v1/requests/"):
+                if path.startswith("/v1/requests/"):
                     request_id = path.rsplit("/", 1)[-1]
-                    with node._seen_lock:
-                        record = node._seen_requests.get(request_id)
+                    query = parse_qs(urlparse(self.path).query)
+                    requested_drone = query.get("drone_id", [None])[0]
+                    try:
+                        record = node.get_receipt(request_id, requested_drone)
+                    except ControlValidationError as exc:
+                        node.audit(request_id, "request_query", "rejected", str(exc)[:300])
+                        return self.respond(400, {"error": str(exc)})
                     if not record:
                         return self.respond(404, {"error": "未知 request_id"})
                     return self.respond(200, record)

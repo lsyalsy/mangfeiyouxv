@@ -3,6 +3,7 @@ dist/
 .mango-test-*
 mysql.env.local
 mysql.env.local.cmd
+web.test-login.local.json
 *.local.ps1
 backups/
 ../.tools/

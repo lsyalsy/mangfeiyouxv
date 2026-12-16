@@ -10,6 +10,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -36,6 +37,10 @@ def request(action, request_id, mission_id=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--request-id", default=f"orchard-{int(time.time())}-start")
+    parser.add_argument(
+        "--mission-id", default=None,
+        help="服务端白名单 mission_id；缺省保持旧 V1 行为",
+    )
     parser.add_argument("--pause-resume", action="store_true")
     parser.add_argument("--rtl", action="store_true")
     parser.add_argument("--pause-after-s", type=float, default=0)
@@ -66,10 +71,17 @@ def main():
         log("rtl_requested", result)
         return 0
 
-    mission = live_control.orchard_mission()
+    mission = live_control.orchard_mission(args.mission_id)
     if not mission.get("available"):
         print("ABORT mission unavailable", mission.get("error")); return 2
     mission_id = mission["mission"]["id"]
+    if initial.get("mission_id") and initial["mission_id"] != mission_id:
+        print("ABORT gateway mission mismatch", initial["mission_id"], mission_id)
+        return 2
+    mission_path = live_control.ORCHARD_MISSION_REGISTRY[mission_id]
+    record["mission_sha256"] = hashlib.sha256(mission_path.read_bytes()).hexdigest()
+    record["scene_binding"] = mission.get("mission", {}).get("scene_binding")
+    record["acceptance_scope"] = mission.get("mission", {}).get("acceptance_scope")
     if initial.get("armed") is not False or not initial.get("preflight_pass") \
             or not initial.get("home_stable") or not initial.get("odom_fresh"):
         print("ABORT preflight", json.dumps(initial, ensure_ascii=False)); return 2
@@ -111,10 +123,18 @@ def main():
             record["result"] = "FAILED"; record["failure_reason"] = status.get("failure_reason")
             log("failed", status.get("failure_reason")); return 4
         if state == "COMPLETE" and not status.get("mission_active"):
-            record["result"] = "COMPLETE"; record["completed_at"] = time.time()
-            log("complete", {k: status.get(k) for k in (
-                "armed", "landed", "mission_state", "waypoint_index", "scene_pose")})
-            save(); return 0
+            # 状态机理论上只在 RTL 后 landed+disarmed 进入 COMPLETE；驱动
+            # 仍独立核对当前快照，避免仅凭状态字符串出具飞行通过结论。
+            if status.get("armed") is False and status.get("landed") is True:
+                record["result"] = "COMPLETE_LANDED_DISARMED"
+                record["completed_at"] = time.time()
+                log("complete", {k: status.get(k) for k in (
+                    "armed", "landed", "mission_state", "waypoint_index", "scene_pose")})
+                save(); return 0
+            record["result"] = "COMPLETE_BUT_LANDING_STATE_UNCONFIRMED"
+            log("landing_unconfirmed", {k: status.get(k) for k in (
+                "armed", "landed", "mission_state", "mission_active")})
+            save(); return 6
         if args.pause_resume and not pause_done and state == "NAVIGATE" \
                 and status.get("armed") is True:
             pos, home = status.get("position_ned"), status.get("home_ned")

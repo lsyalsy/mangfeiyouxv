@@ -1,0 +1,7 @@
+# 用户 M300 GLB（public 源文件与 orchard_live/meshes 副本相同）
+53eedbc71c8651ecfdf2fde4c2dba9901549ae028021f8473150673a6214b1d1  m300_animated.glb
+# 本目录覆盖 SDF；仅视觉变化，碰撞/惯性/传感器/关节继承 PX4 x500_base
+d215f4188ee5686ca6297e2523f43dd01aa7530de2b2658babd0a67eb8375d75  model.sdf
+# PX4 原始参考（未修改安装目录）
+f0f04e4314eebde287eea2b0a962e31a9009f1d98470734a8137e888f78c5bf9  PX4 x500_base/model.sdf
+76d8668c9c1a10348f9b7011d892203f319e5051dc8c0eb06c62e52db8e6714e  PX4 x500/model.sdf

@@ -281,7 +281,7 @@ export function LiveFlightPanel({ mode = 'empty', stream = null, missionData = n
         {!live && cached && <div className="live-cache">缓存：armed={String(cached.armed ?? '—')} · {cached.nav_state_name || '—'} · {cached.mission_state || '—'} · {formatDate(cached.server_time ? new Date(cached.server_time * 1000).toISOString() : null)}</div>}
       </Panel>
 
-      <Panel title="任务与操作" subtitle={orchard ? `${missionData?.mission?.summary?.label || 'SITE_03 主路往返'} · 7 点 / 12 m / 70 m 围栏` : '启动参数：相对 home 的 10 m 正方形 / 5 m 高度 / 40 m 水平围栏'} flush>
+      <Panel title="任务与操作" subtitle={orchard ? `${missionData?.mission?.summary?.label || 'SITE_03 主路往返'} · ${waypointCount} 点 / 12 m / 70 m 围栏` : '启动参数：相对 home 的 10 m 正方形 / 5 m 高度 / 40 m 水平围栏'} flush>
         <div className="live-mission-progress">
           <div className={`live-mission-state ${state === 'FAILED' ? 'is-failed' : ''}`}><Plane size={19} /><strong>{state}</strong></div>
           <span>航点 <b>{live?.waypoint_index ?? '—'}</b> / {orchard ? waypointCount : live?.waypoint_count ?? 4}</span>

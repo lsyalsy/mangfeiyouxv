@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { appendTrackPoint, readScenePose, readFreshScenePose, isLiveStatusStale } from '../platform/src/liveTelemetry.js'
 import { buildCommandBody, buildStartPayload } from '../platform/src/liveCommand.js'
@@ -133,25 +133,24 @@ test('drone layout converts Blender/Gazebo coordinates relative to committed hom
   assert.throws(() => blenderToThree({ x: 0, y: 0, z: null }, home), /有限/)
 })
 
-test('committed 8-drone layout has unique IDs and exactly one dynamic drone', () => {
-  const url = new URL('../scene/showcase/sculta_orchard_trial/drone_layout.json', import.meta.url)
+test('committed v2 layout has four zones, eight unique pads and one current dynamic', () => {
+  const url = new URL('../scene/showcase/sculta_orchard_trial/live_web/drone_layout_v2.json', import.meta.url)
   const raw = JSON.parse(readFileSync(url, 'utf8'))
   const layout = normalizeDroneLayout(raw)
+  assert.equal(layout.zones.length, 4)
   assert.equal(layout.drones.length, 8)
   assert.equal(new Set(layout.drones.map(d => d.id)).size, 8)
-  assert.equal(layout.dynamic.id, 'uav_live_01')
+  assert.equal(new Set(layout.drones.map(d => d.padId)).size, 8)
+  assert.equal(layout.dynamic.padId, 'UAV_01')
   assert.equal(layout.displays.length, 7)
-  assert.equal(layout.displays.filter(d => d.dynamic).length, 0)
   assert.equal(layout.dynamic.position.x, 0)
   assert.equal(layout.dynamic.position.z, 0)
-  const webUrl = new URL('../scene/showcase/sculta_orchard_trial/live_web/drone_layout.json', import.meta.url)
-  const webRaw = JSON.parse(readFileSync(webUrl, 'utf8'))
-  assert.deepEqual(webRaw.drones.map(d => [d.id, d.x, d.y, d.z, d.dynamic]),
-    raw.drones.map(d => [d.id, d.x, d.y, d.z, d.dynamic]))
-  layout.displays.forEach(drone => {
+  raw.zones.forEach(zone => assert.equal(zone.pads.length, 2))
+  layout.drones.forEach(drone => {
     assert.ok(Number.isFinite(drone.position.x))
     assert.ok(Number.isFinite(drone.position.y))
     assert.ok(Number.isFinite(drone.position.z))
+    assert.match(drone.padId, /^UAV_0[1-8]$/)
   })
   const duplicate = structuredClone(raw)
   duplicate.drones[1].id = duplicate.drones[0].id
@@ -160,6 +159,18 @@ test('committed 8-drone layout has unique IDs and exactly one dynamic drone', ()
   twoDynamic.drones[1].dynamic = true
   twoDynamic.dynamic_count = 2
   assert.throws(() => normalizeDroneLayout(twoDynamic), /恰好/)
+  const invalidJson = readFileSync(url, 'utf8')
+  assert.doesNotMatch(invalidJson, /(?:Infinity|NaN)/)
+})
+
+test('R7 historical layout remains unchanged and is not reused as v2', () => {
+  const url = new URL('../scene/showcase/sculta_orchard_trial/drone_layout.json', import.meta.url)
+  const raw = JSON.parse(readFileSync(url, 'utf8'))
+  const layout = normalizeDroneLayout(raw)
+  assert.equal(layout.drones.length, 8)
+  assert.equal(layout.dynamic.id, 'uav_live_01')
+  assert.equal(layout.displays.length, 7)
+  assert.equal(raw.schema, 'mango-drone-layout-v1')
 })
 
 test('legacy sites remain a four-display fallback without duplicating dynamic home', () => {
@@ -186,8 +197,8 @@ test('current orchard copy and manifest describe simplified collisions and road 
   assert.match(tab, /简化树干\/树冠碰撞包络/)
   assert.doesNotMatch(tab, /树木无碰撞/)
   assert.doesNotMatch(panel, /树木无碰撞/)
-  assert.match(manifest.grass.coverage, /roads sit above the grass surface/)
-  assert.equal(manifest.grass.road_mask, 'none; measured road surface is above the grass overlay')
+  assert.match(manifest.grass.coverage, /all 4284 terrain\.obj triangles/)
+  assert.match(manifest.drone_layout, /drone_layout_v[23]\.json/)
   assert.equal(manifest.flight_validation.run_id, '20261215_081218')
   assert.match(manifest.flight_validation.scope, /not a new flight after final display\/grass changes/)
   const scene = readFileSync(`${root}/platform/src/components/LiveOrchardScene.jsx`, 'utf8')
@@ -195,7 +206,42 @@ test('current orchard copy and manifest describe simplified collisions and road 
   assert.match(scene, /visibleDroneLabels/)
 })
 
-test('final rotor evidence separates motion from model metadata without duplicate-key overwrite', () => {
+test('scene starts at full-orbit overview and exposes independent road/dock/drone layers', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  const scene = readFileSync(`${root}/platform/src/components/LiveOrchardScene.jsx`, 'utf8')
+  assert.match(scene, /useState\('overview'\)/)
+  assert.match(scene, /const overviewDirection = overviewPosition\.clone\(\)\.normalize\(\)/)
+  assert.match(scene, /overviewFitDistance = fitTerrainToDirection\(overviewDirection\)/)
+  assert.match(scene, /controls\.maxDistance = Math\.max\(5200, overviewFitDistance \* 2\.4\)/)
+  assert.match(scene, /FogExp2\('#dfe9e4', 0\.00008\)/)
+  for (const key of ['trees', 'roads', 'route', 'docks', 'drones']) {
+    assert.match(scene, new RegExp(`checked=\\{layers\\.${key}\\}`), `缺少 ${key} 图层开关`)
+    assert.match(scene, new RegExp(`toggleLayer\\('${key}'\\)`), `缺少 ${key} 图层切换`)
+  }
+  assert.match(scene, /pathGroup\.visible = currentLayers\.roads/)
+  assert.match(scene, /infrastructure\.visible = currentLayers\.docks/)
+  assert.match(scene, /droneLayer\.visible = currentLayers\.drones/)
+  assert.match(scene, /obj\.userData\.legacyRoad\) obj\.visible = false/)
+  assert.match(scene, /title="道路网总览（自动隐藏树冠）"/)
+})
+
+test('published public and dist manifests carry the same historical flight scope', () => {
+  const root = fileURLToPath(new URL('..', import.meta.url))
+  const source = JSON.parse(readFileSync(
+    `${root}/scene/showcase/sculta_orchard_trial/live_web/manifest.json`, 'utf8'))
+  for (const release of ['platform/public/live-orchard', 'platform/dist/live-orchard']) {
+    const path = `${root}/${release}/manifest.json`
+    assert.ok(existsSync(path), `缺少发布清单 ${path}`)
+    const manifest = JSON.parse(readFileSync(path, 'utf8'))
+    assert.equal(manifest.flight_validation.run_id, source.flight_validation.run_id)
+    assert.equal(manifest.flight_validation.run_id, '20261215_081218')
+    assert.match(manifest.flight_validation.scope, /not a new flight after final display\/grass changes/)
+    assert.equal(manifest.drone_layout, source.drone_layout)
+    assert.equal(manifest.static_drone_policy, source.static_drone_policy)
+  }
+})
+
+test('R7 rotor evidence remains a historical 32-entity record, not current v2 scene proof', () => {
   const root = fileURLToPath(new URL('..', import.meta.url))
   const evidence = JSON.parse(readFileSync(
     `${root}/results/orchard_live/evidence/display_rotor_samples_final_r3_bound.json`, 'utf8'))

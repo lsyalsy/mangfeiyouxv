@@ -157,7 +157,7 @@ def ensure_approved_start(validated: Mapping[str, Any], approved: Mapping[str, A
     if (requested_points != approved_points
             or validated["config"].__dict__ != approved["config"].__dict__):
         raise ControlValidationError(
-            "果园网关只接受服务端已批准的 ORCHARD_SITE03_ROAD_LOOP_V1 航线与配置"
+            "果园网关只接受服务端已批准的任务航线与配置（V1 或显式配置的 V2 基线）"
         )
 
 

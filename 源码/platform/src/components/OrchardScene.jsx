@@ -35,10 +35,10 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
       if (disposed || !mountRef.current) return
       const container = mountRef.current
       const scene = new THREE.Scene()
-      scene.background = new THREE.Color('#e9eeea')
-      scene.fog = new THREE.Fog('#e9eeea', 65, 125)
+      scene.background = new THREE.Color('#edf2ec')
+      scene.fog = new THREE.Fog('#edf2ec', 65, 125)
       const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 300)
-      camera.position.set(34, 32, 39)
+      camera.position.set(30, 33, 37)
       const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false })
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
       renderer.shadowMap.enabled = true
@@ -168,9 +168,14 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
 
   return <div className={`orchard-scene ${compact ? 'scene-compact' : ''}`}>
     <div className="scene-canvas" ref={mountRef} />
-    {mode === 'image' && <img className="scene-poster" src="/scene-assets/mango_orchard_showcase.png" alt="12 株芒果树局部展示场景渲染图，非真实果园测绘" />}
+    {mode === 'image' && <picture>
+      <source srcSet="/scene-assets/orchard_overview.webp?v=polished-1" type="image/webp" />
+      <img className="scene-poster" src="/scene-assets/orchard_overview_fallback.jpg?v=polished-1" alt="12 株芒果树局部展示场景优化渲染图，非真实果园测绘" />
+    </picture>}
+    <div className="scene-vignette" aria-hidden="true" />
     <div className="scene-top-left">
       <span className="scene-label"><i />{showFlight ? 'SITL 历史轨迹 · 独立坐标' : '局部展示场景 · 12 株'}</span>
+      {!showFlight && <span className="scene-sublabel">34 × 28 m 样地 · 非真实测绘</span>}
     </div>
     <div className="scene-mode-switch">
       <button className={mode === 'image' ? 'active' : ''} onClick={() => setMode('image')}><ImageIcon size={14} />渲染图</button>
@@ -192,7 +197,7 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
         </div>}
       </div>
     </div>
-    <div className="scene-scale"><span>局部展示 · 34 × 28 m</span><small>非 UTM / 未与起飞点配准</small></div>
+    <div className="scene-scale"><span>{showFlight ? '独立轨迹坐标视图' : '12 株展示样地'}</span><small>{showFlight ? '不与真实果园坐标叠合' : '非 UTM / 未与起飞点配准'}</small></div>
     <div className="scene-compass" aria-hidden="true"><span>N</span><i /></div>
   </div>
 }

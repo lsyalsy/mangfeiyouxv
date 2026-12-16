@@ -1,0 +1,298 @@
+{
+  "schema": "mango-orchard-mission-v2",
+  "id": "ORCHARD_SITE03_ROAD_LOOP_V3_DOCKS",
+  "version": 3,
+  "validated": true,
+  "synthetic": true,
+  "georeferenced": false,
+  "notice": "合成山地果园 SITL 单机完整回归；复用主路 7 点，场景为 V3 用户双舱。不是四区采摘/运输作业航线，不是真实 DEM、实测地块或避障安全认证。",
+  "site_id": "SITE_03",
+  "home_site": {
+    "x": 14.960386276245117,
+    "y": -15.149575233459473,
+    "z": 1.210559365618654,
+    "reference": "UAV_01 extended tray support top; not aircraft spawn z",
+    "legacy_ground_z": 0.3212890625
+  },
+  "coordinate_frame": "home_relative_ned: x=north, y=east; relative_z above committed home",
+  "baseline": {
+    "source_mission_id": "ORCHARD_SITE03_ROAD_LOOP_V1",
+    "source_mission_path": "scene/showcase/sculta_orchard_trial/orchard_mission.json",
+    "source_mission_sha256": "6380a9465bd8d67161a14dca8c895093be4231fe729d4743a63ac486cb71f541",
+    "route_scope": "SINGLE_DRONE_MAIN_ROAD_7_WAYPOINT_REGRESSION_V3_DOCKS",
+    "four_zone_work_mission": false,
+    "derived_from_mission_id": "ORCHARD_SITE03_ROAD_LOOP_V2_BASELINE",
+    "source_v1_sha256": "6380a9465bd8d67161a14dca8c895093be4231fe729d4743a63ac486cb71f541"
+  },
+  "scene_binding": {
+    "layout_v3": {
+      "path": "scene/showcase/sculta_orchard_trial/live_web/drone_layout_v3.json",
+      "sha256": "d7fe69052e708a3ffecb67edf887891ea115cab5e5f0340e4566c55e59d9a56e",
+      "docks": 4,
+      "pads": 8
+    },
+    "paths_v3": {
+      "path": "scene/showcase/sculta_orchard_trial/live_web/paths_v3.json",
+      "sha256": "0b996ec1a63ed50b673edd7165ce929908884ae24c8de1c6527ff75d1a8a72a6",
+      "ribbons": 20
+    },
+    "trees_csv": {
+      "path": "scene/showcase/sculta_orchard_trial/final_trees.csv",
+      "sha256": "86a033abff248490426c7450ac9154e77ed42fcd6f3170e5930130834e9eedb0",
+      "count": 4921
+    },
+    "primary_pad": {
+      "pad_id": "UAV_01",
+      "drone_id": "uav_v2_01",
+      "world_support_top_z": 1.210559365618654,
+      "spawn_z": 1.4455593656186538,
+      "yaw_gazebo": 2.4909464893828233
+    }
+  },
+  "start_request": {
+    "frame": "home_relative_ned",
+    "takeoff_altitude_m": 8.0,
+    "geofence_radius_m": 70,
+    "max_altitude_m": 25,
+    "waypoint_timeout_s": 60,
+    "default_hold_s": 2.5,
+    "waypoints": [
+      {
+        "name": "road_-55m",
+        "x": 36.9516,
+        "y": -40.7145,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_-33m",
+        "x": 21.2935,
+        "y": -25.2698,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_-11m",
+        "x": 6.8605,
+        "y": -8.675,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+11m",
+        "x": -5.847,
+        "y": 9.2576,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+33m",
+        "x": -16.0535,
+        "y": 28.7379,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "road_+55m",
+        "x": -25.3494,
+        "y": 48.6773,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      },
+      {
+        "name": "home_above",
+        "x": 0.1496,
+        "y": 0.0396,
+        "relative_z": 12.0,
+        "hold_s": 2.5
+      }
+    ]
+  },
+  "summary": {
+    "label": "SITE_03 主路完整回归 V3 双舱（7 点基线，非四区作业航线）",
+    "waypoint_count": 7,
+    "takeoff_altitude_m": 8.0,
+    "relative_altitude_m": 12.0,
+    "max_radius_m": 54.983,
+    "route_length_m": 164.873799,
+    "estimated_flight_s": 120
+  },
+  "waypoints_local": [
+    {
+      "name": "road_-55m",
+      "x": 36.9516,
+      "y": -40.7145,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -40.7145,
+      "north_m": 36.9516,
+      "up_m": 12.0,
+      "scene_x": -40.7145,
+      "scene_y": 12.0,
+      "scene_z": -36.9516
+    },
+    {
+      "name": "road_-33m",
+      "x": 21.2935,
+      "y": -25.2698,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -25.2698,
+      "north_m": 21.2935,
+      "up_m": 12.0,
+      "scene_x": -25.2698,
+      "scene_y": 12.0,
+      "scene_z": -21.2935
+    },
+    {
+      "name": "road_-11m",
+      "x": 6.8605,
+      "y": -8.675,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": -8.675,
+      "north_m": 6.8605,
+      "up_m": 12.0,
+      "scene_x": -8.675,
+      "scene_y": 12.0,
+      "scene_z": -6.8605
+    },
+    {
+      "name": "road_+11m",
+      "x": -5.847,
+      "y": 9.2576,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 9.2576,
+      "north_m": -5.847,
+      "up_m": 12.0,
+      "scene_x": 9.2576,
+      "scene_y": 12.0,
+      "scene_z": 5.847
+    },
+    {
+      "name": "road_+33m",
+      "x": -16.0535,
+      "y": 28.7379,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 28.7379,
+      "north_m": -16.0535,
+      "up_m": 12.0,
+      "scene_x": 28.7379,
+      "scene_y": 12.0,
+      "scene_z": 16.0535
+    },
+    {
+      "name": "road_+55m",
+      "x": -25.3494,
+      "y": 48.6773,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 48.6773,
+      "north_m": -25.3494,
+      "up_m": 12.0,
+      "scene_x": 48.6773,
+      "scene_y": 12.0,
+      "scene_z": 25.3494
+    },
+    {
+      "name": "home_above",
+      "x": 0.1496,
+      "y": 0.0396,
+      "relative_z": 12.0,
+      "hold_s": 2.5,
+      "east_m": 0.0396,
+      "north_m": 0.1496,
+      "up_m": 12.0,
+      "scene_x": 0.0396,
+      "scene_y": 12.0,
+      "scene_z": -0.1496
+    }
+  ],
+  "clearance": {
+    "conflict_count": 0,
+    "conflicts": [],
+    "legacy_terrain_and_tree_top_report": {
+      "path": "scene/showcase/sculta_orchard_trial/orchard_mission.json",
+      "sha256": "6380a9465bd8d67161a14dca8c895093be4231fe729d4743a63ac486cb71f541",
+      "conflict_count": 0,
+      "point_count": 7,
+      "segment_sample_count": 171,
+      "terrain_margin_rule": "point>=5m, segment>=4m",
+      "tree_margin_rule": "within4m horizontal: point>=2m, segment>=1.5m above root+actual_height"
+    },
+    "continuous_tree_guard": {
+      "result": "PASS_OFFLINE_PREFLIGHT_ONLY",
+      "summary": {
+        "segment_prefix": "v3_actual_relative_route",
+        "point_count": 7,
+        "segment_count": 6,
+        "route_length_m": 164.873799,
+        "child_count": 660,
+        "safety_alert_child_count": 0,
+        "safety_alert_segment_count": 0,
+        "safety_alert_child_rate": 0.0,
+        "safety_alert_segment_rate": 0.0,
+        "contact_possible_child_count": 0,
+        "sampled_contact_midpoint_count": 0,
+        "sampled_contact_endpoint_count_including_shared_endpoints": 0,
+        "first_safety_alert_s_m": null,
+        "first_contact_possible_s_m": null,
+        "first_sampled_contact_s_m": null,
+        "safety_alert_lead_before_sampled_contact_m": null,
+        "minimum_surface_distance_m": 3.496217,
+        "minimum_surface_distance_definition": "minimum among evaluated endpoints and child midpoints; not a continuous exact minimum",
+        "minimum_continuous_surface_distance_lower_bound_m": 3.371262,
+        "minimum_continuous_net_clearance_lower_bound_m": 1.8712620000000002,
+        "minimum_clearance_after_aircraft_radius_m": 2.996217,
+        "minimum_tree": {
+          "tree_id": "M2807",
+          "variant": 3,
+          "part": "canopy",
+          "surface_distance_m": 3.496217,
+          "net_clearance_lower_bound_m": 1.871262
+        },
+        "preflight_result": "PASS",
+        "failsafe_required_for_track_quality": false,
+        "timing": {
+          "timestamps_supplied": false,
+          "max_track_gap_s": 0.5,
+          "track_gap_count": 0,
+          "nonpositive_dt_faults": [],
+          "overspeed_segment_count": 0,
+          "max_implied_speed_mps": null,
+          "interpolation": "straight line between consecutive supplied points"
+        }
+      },
+      "config": {
+        "aircraft_radius": 0.5,
+        "safety_margin": 1.0,
+        "max_speed": 5.0,
+        "approach_speed": 1.0,
+        "brake_deceleration": 2.0,
+        "reaction_time_s": 0.35,
+        "approach_buffer_m": 1.0,
+        "max_step": 0.25,
+        "max_data_age_s": 0.5,
+        "max_track_gap_s": 0.5,
+        "braking_distance_at_max_speed_m": 8.0,
+        "max_step_time_equivalent_at_max_speed_s": 0.05,
+        "braking_model": "reaction_time*speed + speed^2/(2*brake_deceleration); explicit offline assumption, NOT measured PX4 braking performance",
+        "continuous_bound": "child midpoint surface distance minus child_length/2; subtract aircraft_radius and safety_margin for net clearance"
+      },
+      "limitations": [
+        "仅树木简化包络；不含地形、机坪、其他飞机、人员和动态障碍",
+        "不是机载实时避障、Offboard 减速/悬停/绕行或 SITL 接近探针",
+        "最小距离为端点/子段中点评估值，连续下界另按 child_length/2 放宽"
+      ]
+    }
+  },
+  "acceptance_scope": {
+    "approved_flight": "SINGLE_DRONE_FULL_REGRESSION_ONLY",
+    "obstacle_approach_probe": "NOT_RUN",
+    "multi_drone_flight": "NOT_RUN",
+    "four_zone_work_mission": "NOT_RUN",
+    "automatic_charging_or_battery_swap": "VISUAL_ONLY_NOT_IMPLEMENTED"
+  }
+}

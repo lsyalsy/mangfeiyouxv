@@ -3,17 +3,17 @@
 - [x] CP-R1: 4921/4921 树位具有位置一致、面数合规且被 SDF 实际引用的树干/树冠碰撞，原始视觉与航线未被误改。
   - **Type**: `rule`
   - **Covers**: AC-1, TR-1.1, TR-1.2, TR-6.1
-  - **Evidence**: Pending independent verification
+  - **Evidence**: R7 pass — 4921 ID、9842 proxy、178 OBJ/206682 triangles、SDF 引用与覆盖 SHA 一致，任务/树 CSV 未误改
 
 - [x] CP-R2: 树干和树冠均有真实接触证据；批准航线静态净空为 0 冲突，且新增碰撞后的 PX4 完整回归满足 7/7、RTL、landed/disarmed、无碰撞故障。
   - **Type**: `rule`
   - **Covers**: AC-2, AC-3, TR-2.1, TR-2.2
-  - **Evidence**: Pending independent verification
+  - **Evidence**: R7 pass（限定）— trunk/canopy contact；661 samples/0 conflicts；历史 081218 7/7、RTL、landed/disarmed；非连续真值或新飞行证明
 
 - [x] CP-R3: Gazebo 与网页均由同一清单生成恰好 1 dynamic + 7 display；展示机无升力/滑移，Gazebo 与网页旋翼运动及真实机飞行旋翼均有证据，PX4 控制链未被覆盖。
   - **Type**: `rule`
   - **Covers**: AC-4, AC-5, TR-3.1, TR-3.2, TR-4.1, TR-4.2
-  - **Evidence**: R2 pass with limitations; see Review R2
+  - **Evidence**: R7 pass — 1 dynamic + 7 display、7 fixed/28 rotor；32 unique 运动实体、28 display moving/4 x500 static、展示机零漂移；历史 x500 4 旋翼证据保留
 
 - [x] CP-R4: 两端草地贴图真实加载，尺度/颜色/法线配置可追溯，道路和主坪未被草地错误覆盖，既有静态资源与一键启动无回归。
   - **Type**: `rule`
@@ -31,7 +31,7 @@
 - [x] CP-R5: 60 秒 Gazebo 平均 RTF >=0.80 且无持续 <0.30 区间，浏览器平均 >=25 FPS；相关测试/构建通过，性能限制与证据口径已如实记录。
   - **Type**: `rule`
   - **Covers**: AC-8, NFR-4, TR-6.2
-  - **Evidence**: Pending independent verification
+  - **Evidence**: R7 pass — Gazebo 586/mean 0.9981869/min 0.5164454/0 个 <0.30；浏览器 60/mean 164.9667/min 164；Node 15/15；dist/public 清单一致
 
 ## Review History
 
@@ -104,7 +104,35 @@
   - F-R4-A2：`advisory`，90 资源清单仍为 final-state only，不能独立证明改动前未修改。
 - **验证方式**: 全新只读上下文亲自查看默认/近景/Gazebo/道路图，Python -B 复算 SHA/统计/Merkle，实际运行 Node 14/14；未重建生产包、未全算约 2GB 资源内容（抽查 12 个含最大文件通过）、未启动仿真或 arm。
 
-### Review R5（未完成）
-- **Result**: 未产出（用户中断，暂停等待云端环境）
-- **已具备**: F-R4-01～03 已回填完成证据；机械预检 10 项全通过（生成器 SHA、任务 SHA、binding SHA、dist 入口 `index-C7YLJ6Di.js`、旧 FPS 已解绑、四份 JSON 可解析）。CP-R1～R5、CP-U1 的最新独立结论沿用 R4（R5 未推翻）。
-- **恢复条件**: 云端环境就绪后，以全新只读上下文重跑 R5 复核；不得用实现者自评替代。
+### Review R5
+- **Result**: `fail`（性能与功能无新退化；仅 1 项历史证据绑定问题）
+- **Evidence**:
+  - F-R4-01 关闭：generator SHA=`1ab96d8a…`，collision definition=`ee0c77cb…`，`inspect.getsource(make_tree)` 含末尾换行可稳定重现，不含草叶/CLI；任务=`6380a946…`、树 CSV=`86a033ab…`。
+  - F-R4-02 指定内容已改：139.933/88 标 unbound、source=null；当前浏览器 JSON SHA=`71279c78…`，60 samples/mean=164.9667/min=164/max=165，总报告与 binding 一致。
+  - F-R4-03 关闭：`index-C7YLJ6Di.js` 与 dist 入口一致且存在。
+  - CP-R1～R4 pass：4921 ID/9842 锚点/178 OBJ/206682 triangles，Chunk SHA 与 178 个 SDF 引用匹配；trunk/canopy contact；661/0 conflicts；32 unique、28 display moving、4 x500 static、零展示位移；manifest 指 081218 且限定历史；Merkle `dd5b3efb…`。
+  - CP-R5 fail（仅证据绑定，性能本身 pass）：Gazebo 586/mean=0.9981869/min=0.5164454/0 个 <0.30；Node 实测 14/14。
+  - CP-U1 pass：独立 **4/5**，D01–D07/PX4 清楚，道路、草被与机群层次达阈值；低模树冠、草皮重复、标签人工感仍在，不给 5。
+- **Findings**:
+  - F-R5-01：`actionable`，P2，`browser_final_r2` 仍写 `source=final_composition_browser.json`，数值 164.6667/min162；该路径当前已是 R4 文件，且无可绑定 R2 原始 JSON。需改为 `source=null` 的历史未绑定说明，不得改当前 R4 数值。
+  - F-R5-A1：`advisory`，90 资源仅 final-state baseline；无新飞行、连续真值无接触证明、非避障；性能仅限记录视口和 stats-only 分区。
+- **验证方式**: 全新只读上下文复算 SHA/canonical 指纹/CSV/覆盖/Chunk/SDF/布局/rotor/Merkle/统计，内存重算全部净空并与报告逐字段一致；实际运行 Node 14/14；亲自查看默认、近景、Gazebo 图。未全算约 2GB 资源内容，未新飞行或全负载测试。
+
+### Review R6
+- **Result**: `fail`（功能/观感/性能无新退化；仅发布证据一致性）
+- **Evidence**: F-R5-01 关闭；mission/world/layout、碰撞、净空、rotor、Merkle、性能与截图均通过；CP-R1～R4 pass，CP-U1 独立 **4/5**，CP-R5 因发布清单未闭环而 fail（性能本身达标），Node 实测 14/14。
+- **Findings**:
+  - F-R6-01：`actionable`，P2，`platform/dist/live-orchard/manifest.json` 仍为 `run_id=orchard_final_13`，无历史标记；主清单/live_web/public 已是 081218。当前 JS 不读取该文件，不推翻页面结果，但属于当前 dist 发布目录的过期验证索引。
+  - F-R6-A1：`advisory`，保留 final-state 资源基线、无新飞行/连续真值/避障与性能外推边界。
+- **验证方式**: 全新只读上下文解析 JSON/XML、复算 SHA/统计/Merkle、检索旧 FPS 来源、查看两张网页截图；未启动仿真或平台、未修改文件。
+
+### Review R7
+- **Result**: `pass`
+- **Evidence**:
+  - F-R6-01 关闭：`live_web`、`platform/public`、`platform/dist` 三份 manifest SHA 均为 `0ac4555c7653f0ad6f1d024684f54203ad6d3f55d43bcee39a78ba9d57b5e029`，`run_id=20261215_081218`，scope 明确为历史 SITL 回归、非最终展示/草地变更后的新飞行。
+  - 发布清单回归已存在并实测 **15/15 pass**；总报告 `tests.node=15/15` 一致。
+  - mission=`6380a946…f541`、world=`900ca2b9…bafc`、layout=`e533f33f…b2bd` 均与冻结绑定一致；dist 入口 `index-C7YLJ6Di.js` 存在；浏览器证据 SHA=`71279c78…0261`，60 samples/mean 164.9667/min 164/max 165 未变。
+  - CP-R1～R5 全部 pass；CP-U1 pass，独立 **4/5**（沿用 R6 对同一未变截图的评分）。
+- **Findings**: 无 actionable。Advisory：保留 final-state 资源基线、无新飞行/连续真值接触/避障证明，性能仅限记录视口及 stats-only 分区。dist 中唯一 `orchard_final_13` 位于 `legacy_validation_index` 的明确历史说明，不是当前验证索引。
+- **结论**: 所有必需 checkpoint 通过，每个 AC 有独立证据，Spec 可总体关闭。
+- **验证方式**: 全新只读上下文实际运行 Node 15/15、复算三份 manifest 与关键 SHA、核对 dist 入口和最终 browser JSON；未启动服务/仿真、未 arm/飞行、未修改文件。几何/性能细节沿用 R6 未变证据。

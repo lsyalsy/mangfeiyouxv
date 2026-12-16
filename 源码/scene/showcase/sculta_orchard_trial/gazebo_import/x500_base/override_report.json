@@ -1,0 +1,86 @@
+{
+  "source_base_sdf": "/home/mango/PX4-Autopilot/Tools/simulation/gz/models/x500_base/model.sdf",
+  "source_base_sdf_sha256": "f0f04e4314eebde287eea2b0a962e31a9009f1d98470734a8137e888f78c5bf9",
+  "source_x500_sdf": "/home/mango/PX4-Autopilot/Tools/simulation/gz/models/x500/model.sdf",
+  "source_x500_sdf_sha256": "76d8668c9c1a10348f9b7011d892203f319e5051dc8c0eb06c62e52db8e6714e",
+  "output_sdf": "/mnt/d/ExperimentTRAE/芒飞有序/源码/scene/showcase/sculta_orchard_trial/gazebo_import/x500_base/model.sdf",
+  "output_sdf_sha256": "d215f4188ee5686ca6297e2523f43dd01aa7530de2b2658babd0a67eb8375d75",
+  "counts_in_x500_base": {
+    "visual": 1,
+    "collision": 9,
+    "sensor": 3,
+    "inertial": 5,
+    "joint": 4,
+    "link": 5,
+    "plugin": 0
+  },
+  "motor_plugins_in_untouched_parent_x500": 4,
+  "removed_visuals": [
+    {
+      "link": "base_link",
+      "visual": "base_link_visual"
+    },
+    {
+      "link": "base_link",
+      "visual": "5010_motor_base_0"
+    },
+    {
+      "link": "base_link",
+      "visual": "5010_motor_base_1"
+    },
+    {
+      "link": "base_link",
+      "visual": "5010_motor_base_2"
+    },
+    {
+      "link": "base_link",
+      "visual": "5010_motor_base_3"
+    },
+    {
+      "link": "base_link",
+      "visual": "NXP_FMUK66_FRONT"
+    },
+    {
+      "link": "base_link",
+      "visual": "NXP_FMUK66_TOP"
+    },
+    {
+      "link": "base_link",
+      "visual": "RDDRONE_FMUK66_TOP"
+    },
+    {
+      "link": "rotor_0",
+      "visual": "rotor_0_visual"
+    },
+    {
+      "link": "rotor_0",
+      "visual": "rotor_0_visual_motor_bell"
+    },
+    {
+      "link": "rotor_1",
+      "visual": "rotor_1_visual"
+    },
+    {
+      "link": "rotor_1",
+      "visual": "rotor_1_visual_motor_top"
+    },
+    {
+      "link": "rotor_2",
+      "visual": "rotor_2_visual"
+    },
+    {
+      "link": "rotor_2",
+      "visual": "rotor_2_visual_motor_top"
+    },
+    {
+      "link": "rotor_3",
+      "visual": "rotor_3_visual"
+    },
+    {
+      "link": "rotor_3",
+      "visual": "rotor_3_visual_motor_top"
+    }
+  ],
+  "glb_uri": "model://orchard_live/meshes/m300_animated.glb",
+  "inheritance": "project x500_base shadows PX4 x500_base; original x500 includes it and retains four motor plugins; original x500_vision retains odometry"
+}

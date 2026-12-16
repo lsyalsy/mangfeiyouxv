@@ -1,0 +1,20 @@
+{
+  "state": "PUBLISHED_AND_VERIFIED",
+  "tag": "3d-assets-20261215",
+  "release_id": 483362263,
+  "release_url": "https://github.com/lsyalsy/mangfeiyouxv/releases/tag/3d-assets-20261215",
+  "target_commit_at_creation": "d05c9cfb2ea88ab56ff49c4550464caa684cd001",
+  "documentation_fix_commit": "2d10fc0",
+  "asset_count": 7,
+  "archives": 5,
+  "source_files_in_manifest": 538,
+  "all_remote_sizes_and_states_match": true,
+  "checksums_and_manifest_downloaded_back_byte_identical": true,
+  "not_done": [
+    "未重新下载全部 4GB 资产做往返 SHA-256；上传后按 GitHub API 的名称、大小和 uploaded 状态核验",
+    "未上传 showcase 根目录渲染截图、日志、缓存、.blend1、重复岩石副本",
+    "未把数 GB tar 包加入 Git；本地包保留在源码/results/asset_release_20261215/",
+    "未提交其他任务的代码或文档改动"
+  ],
+  "private_repository_note": "匿名 Release 下载返回 404；使用有仓库读取权限的 API 可正常下载，符合私有仓库预期。"
+}
