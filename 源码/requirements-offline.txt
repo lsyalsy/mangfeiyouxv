@@ -2,7 +2,8 @@
 # 建议 Python 3.10~3.12；trae_env Python 3.12 依赖位于 .pydeps/win-cp312。
 # Ubuntu 使用系统 python3-numpy/python3-scipy/python3-pil/python3-yaml，
 # 不要把 Windows 的 .pydeps 目录跨系统复用。
-# 已用 trae_env Python 3.12 与 Anaconda Python 3.14 验证。
+# 已用 trae_env Python 3.12 与 Anaconda Python 3.14 验证；
+# 2026-12-17 在全新 Python 3.12.14 虚拟环境按本清单安装验证。
 numpy>=1.26
 scipy>=1.11
 Pillow>=10.0
@@ -17,3 +18,8 @@ amqtt>=0.11.0b1,<1
 # Ubuntu 也可优先使用系统 gdal-bin + python3-gdal，不必强制 pip 安装。
 rasterio>=1.4
 pyproj>=3.6
+# 性能基线采集与绘图（bench 测试/包络曲线需要；2026-12-17 补齐）。
+psutil>=5.9
+matplotlib>=3.8
+# amqtt 0.11.0b1 仍导入 pkg_resources，setuptools>=81 已移除该模块。
+setuptools>=70,<81
