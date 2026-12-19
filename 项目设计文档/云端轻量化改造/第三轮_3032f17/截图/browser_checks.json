@@ -1,0 +1,166 @@
+{
+  "screenshots": [
+    {
+      "file": "01_login_8787.png",
+      "bytes": 324905
+    },
+    {
+      "file": "01_dashboard_8787.png",
+      "bytes": 229669
+    },
+    {
+      "file": "01_experiments_list_8787.png",
+      "bytes": 210499
+    },
+    {
+      "file": "01_replay_3d_8787.png",
+      "bytes": 210499
+    },
+    {
+      "file": "01_replay_2d_8787.png",
+      "bytes": 192116
+    },
+    {
+      "file": "02_login_80.png",
+      "bytes": 324905
+    },
+    {
+      "file": "02_dashboard_80.png",
+      "bytes": 229657
+    },
+    {
+      "file": "02_experiments_list_80.png",
+      "bytes": 210499
+    },
+    {
+      "file": "02_replay_3d_80.png",
+      "bytes": 210499
+    },
+    {
+      "file": "02_replay_2d_80.png",
+      "bytes": 192116
+    },
+    {
+      "file": "02_orchard3d_80.png",
+      "bytes": 205284
+    }
+  ],
+  "runs": {
+    "80": {
+      "base": "http://8.210.39.250",
+      "checks": {
+        "login": {
+          "text": true,
+          "style": {
+            "display": "grid",
+            "cols": "665.594px 614.391px",
+            "bg": "rgb(244, 246, 243)",
+            "storyBg": "rgba(0, 0, 0, 0)",
+            "storyPad": "42px 46px 30px"
+          }
+        },
+        "dashboard": {
+          "ok": true,
+          "runtime_bar": true
+        },
+        "experiments": {
+          "title": true,
+          "cards": 1,
+          "card_text": "离线实验（非实时） 校验通过 示例数据/非真实实验 · 离线实验（非实时）· 合成路径规划演示 task_id TASK-20261220-PLANNING-001 run_id RUN-20261220-PLANNING-001 algorithm astar_grid_demo seed 20261220 scene demo_synthetic_40m_v1 uav 1 · tree 20 COV 1 TIM 25.6 s PATH_LENGTH_M 64 m +2 来",
+          "marked_demo": true
+        },
+        "detail": {
+          "label": "示例数据/非真实实验 · 离线实验（非实时）· 合成路径规划演示",
+          "banner": "离线实验（非实时） 批处理结果只读展示，不代表实时仿真或实机飞行。 未检测到可用 GPU，已按 CPU 降级执行并记录。 设备：cpu · Python：3.12 · 记录时间：2026-12-20T00:02:00+08:00",
+          "scene_label": "三维轨迹回放",
+          "has_canvas": true,
+          "time_text": "0.0 / 25.6 s",
+          "events_count": 3,
+          "meta": "时长 25.6 s 1 架无人机 · 33 个轨迹点 · 3 个事件 合成演示网格轨迹，z=0；非真实地形、非 PX4 轨迹。"
+        },
+        "replay": {
+          "time_initial": "0.0 / 25.6 s",
+          "time_after_seek5": "5.0 / 25.6 s",
+          "time_after_play": "6.3 / 25.6 s",
+          "play_advanced": true,
+          "time_after_event_jump": "12.8 / 25.6 s",
+          "active_event": "12.8 s PATH_PROGRESS 完成约 50% 路径 EV-0002 · UAV-01",
+          "mode_2d": {
+            "label": "二维地图回放",
+            "map2d": true,
+            "svg": true
+          },
+          "mode_3d_back": "三维轨迹回放"
+        },
+        "orchard": {
+          "wait_s": 4,
+          "state": {
+            "loading": false,
+            "error": null,
+            "canvas": "660x680"
+          }
+        }
+      },
+      "live_orchard": {
+        "total": 42,
+        "non200": []
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    "8787": {
+      "base": "http://8.210.39.250:8787",
+      "checks": {
+        "login": {
+          "text": true,
+          "style": {
+            "display": "grid",
+            "cols": "665.594px 614.391px",
+            "bg": "rgb(244, 246, 243)",
+            "storyBg": "rgba(0, 0, 0, 0)",
+            "storyPad": "42px 46px 30px"
+          }
+        },
+        "dashboard": {
+          "ok": true,
+          "runtime_bar": true
+        },
+        "experiments": {
+          "title": true,
+          "cards": 1,
+          "card_text": "离线实验（非实时） 校验通过 示例数据/非真实实验 · 离线实验（非实时）· 合成路径规划演示 task_id TASK-20261220-PLANNING-001 run_id RUN-20261220-PLANNING-001 algorithm astar_grid_demo seed 20261220 scene demo_synthetic_40m_v1 uav 1 · tree 20 COV 1 TIM 25.6 s PATH_LENGTH_M 64 m +2 来",
+          "marked_demo": true
+        },
+        "detail": {
+          "label": "示例数据/非真实实验 · 离线实验（非实时）· 合成路径规划演示",
+          "banner": "离线实验（非实时） 批处理结果只读展示，不代表实时仿真或实机飞行。 未检测到可用 GPU，已按 CPU 降级执行并记录。 设备：cpu · Python：3.12 · 记录时间：2026-12-20T00:02:00+08:00",
+          "scene_label": "三维轨迹回放",
+          "has_canvas": true,
+          "time_text": "0.0 / 25.6 s",
+          "events_count": 3,
+          "meta": "时长 25.6 s 1 架无人机 · 33 个轨迹点 · 3 个事件 合成演示网格轨迹，z=0；非真实地形、非 PX4 轨迹。"
+        },
+        "replay": {
+          "time_initial": "0.0 / 25.6 s",
+          "time_after_seek5": "5.0 / 25.6 s",
+          "time_after_play": "6.3 / 25.6 s",
+          "play_advanced": true,
+          "time_after_event_jump": "12.8 / 25.6 s",
+          "active_event": "12.8 s PATH_PROGRESS 完成约 50% 路径 EV-0002 · UAV-01",
+          "mode_2d": {
+            "label": "二维地图回放",
+            "map2d": true,
+            "svg": true
+          },
+          "mode_3d_back": "三维轨迹回放"
+        }
+      },
+      "live_orchard": {
+        "total": 1,
+        "non200": []
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  }
+}

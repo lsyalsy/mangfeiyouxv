@@ -1,0 +1,14 @@
+=== 2026-12-20T01:21:28+08:00 外部入口验证（经平台 HTTP 代理） ===
+http://8.210.39.250:8787/                     HTTP 200 size=1061 time=0.150616s
+http://8.210.39.250/                          HTTP 200 size=1061 time=0.088590s
+http://8.210.39.250:8787/api/health           HTTP 200 size=99 time=0.133183s
+http://8.210.39.250/api/health                HTTP 200 size=99 time=0.092123s
+--- new assets gzip/cache via 80 ---
+index-11O1Dtgr.js        code=200 type=text/javascript encoding=gzip cache=MISS
+index-CcXhQeNT.css       code=200 type=text/css encoding=gzip cache=MISS
+--- login page html via both entries ---
+http://8.210.39.250:8787/    assets/index-11O1Dtgr.js assets/index-CcXhQeNT.css 
+http://8.210.39.250/         assets/index-11O1Dtgr.js assets/index-CcXhQeNT.css 
+--- M300 range probe ---
+http://8.210.39.250:8787       code=206 content-range: bytes 0-1023/6395840 cache=
+http://8.210.39.250            code=206 content-range: bytes 0-1023/6395840 cache=HIT
