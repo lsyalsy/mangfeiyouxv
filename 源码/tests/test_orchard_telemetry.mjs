@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, statSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { appendTrackPoint, readScenePose, readFreshScenePose, isLiveStatusStale } from '../platform/src/liveTelemetry.js'
 import { buildCommandBody, buildStartPayload } from '../platform/src/liveCommand.js'
@@ -291,6 +291,20 @@ test('responsive CSS keeps tabs horizontal, tables readable and 3D overlays boun
   assert.match(orchardCss, /\.orchard-stale-mask \{[^}]*top: 82px;/)
   assert.match(orchardCss, /@media \(max-width: 720px\) \{[\s\S]*\.live-orchard-scene \{ height: 480px; min-height: 480px; \}/)
   assert.match(orchardCss, /@media \(max-width: 720px\) \{[\s\S]*\.orchard-offline-mask \{[^}]*left: 14px;[^}]*right: 58px;[^}]*top: auto;[^}]*bottom: 156px;[^}]*transform: none;[^}]*max-width: none;/)
+})
+
+test('optimized M300 model stays under 10 MiB and wires Meshopt decoder', () => {
+  const sceneSource = readFileSync(new URL('../platform/src/components/LiveOrchardScene.jsx', import.meta.url), 'utf8')
+  assert.match(sceneSource, /meshopt_decoder\.module\.js/)
+  assert.match(sceneSource, /setMeshoptDecoder\(MeshoptDecoder\)/)
+  const modelUrl = new URL('../platform/public/live-orchard/m300_animated.glb', import.meta.url)
+  assert.ok(existsSync(modelUrl))
+  const size = statSync(modelUrl).size
+  assert.ok(size < 10 * 1024 * 1024, `m300_animated.glb 应小于 10 MiB，当前 ${size}`)
+  const manifest = JSON.parse(readFileSync(
+    new URL('../platform/public/live-orchard/manifest.json', import.meta.url), 'utf8'))
+  assert.equal(manifest.m300_model_optimization.optimized_bytes, size)
+  assert.match(manifest.m300_model_optimization.original_sha256, /^53eedbc7/)
 })
 
 test('integration counts dedupe same MQTT device across MySQL and runtime lists', () => {

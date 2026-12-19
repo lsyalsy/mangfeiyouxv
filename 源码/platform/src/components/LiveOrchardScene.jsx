@@ -12,7 +12,7 @@ import {
 const ASSET_ROOT = '/live-orchard/'
 const ASSET_BASES = [ASSET_ROOT, '/assets/']
 // 旧版静态服务器曾把缺失资源回退为 index.html 并长缓存；更换 URL 以绕过该缓存。
-const DETAIL_ASSET_VERSION = 'orchard-v5-20261216-independent-visual-review'
+const DETAIL_ASSET_VERSION = 'orchard-v6-20261219-meshopt-gzip'
 const VARIANTS = ['01', '02', '03', '04', '05']
 const GRASS_TEXTURES = {
   map: 'grass_ground_diff_1k.jpg',
@@ -267,10 +267,11 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       import('three'),
       import('three/examples/jsm/controls/OrbitControls.js'),
       import('three/examples/jsm/loaders/GLTFLoader.js'),
+      import('three/examples/jsm/libs/meshopt_decoder.module.js'),
       import('three/examples/jsm/lines/Line2.js'),
       import('three/examples/jsm/lines/LineGeometry.js'),
       import('three/examples/jsm/lines/LineMaterial.js'),
-    ]).then(async ([THREE, { OrbitControls }, { GLTFLoader },
+    ]).then(async ([THREE, { OrbitControls }, { GLTFLoader }, { MeshoptDecoder },
                     { Line2 }, { LineGeometry }, { LineMaterial }]) => {
       if (disposed || !mountRef.current) return
       const container = mountRef.current
@@ -1213,7 +1214,10 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       const disposeDetailedDrones = []
       if (detailedDroneRequested) {
         const detailedUrl = `${ASSET_ROOT}m300_animated.glb?v=${DETAIL_ASSET_VERSION}`
-        new GLTFLoader().loadAsync(detailedUrl).then(gltf => {
+        const detailedLoader = new GLTFLoader()
+        // 优化后的 M300 使用 EXT_meshopt_compression；Three 自带解码器，无需外部 WASM 文件。
+        detailedLoader.setMeshoptDecoder(MeshoptDecoder)
+        detailedLoader.loadAsync(detailedUrl).then(gltf => {
           if (disposed) { disposeObject(gltf.scene); return }
           // Skeleton/动画剪辑可共享；每个 host 克隆场景并创建独立 mixer。
           const hosts = [drone, ...(layout.v3 ? layout.staticTargets.map(item =>

@@ -1766,5 +1766,24 @@
     "verified_tree_kind_count": 9842,
     "evidence": "results/orchard_live/evidence/orchard_v3_scene_binding.json",
     "preview_evidence": "results/orchard_live/evidence/orchard_v3_gazebo_docks.json"
+  },
+  "m300_model_optimization": {
+    "web_path": "m300_animated.glb",
+    "source": "3D资源/无人机_动态/M300_四旋翼_动态.glb（Sketchfab quadcopter_dji_matrice_300_rtk by 19vitali99, CC-BY-4.0）",
+    "source_git_recovery": "4809d02:源码/platform/public/live-orchard/m300_animated.glb",
+    "original_sha256": "53eedbc71c8651ecfdf2fde4c2dba9901549ae028021f8473150673a6214b1d1",
+    "original_bytes": 51660572,
+    "optimized_sha256": "686786754e2d5357d605b303db592d03690ba509c704a43fdc296ce658a8e174",
+    "optimized_bytes": 6395840,
+    "tool": "@gltf-transform/cli 4.5.1",
+    "pipeline": [
+      "dedup",
+      "prune",
+      "weld",
+      "meshopt --level high"
+    ],
+    "textures": "原模型无纹理（inspect: No textures found）；resize 2048 与 WebP 转换不适用，无纹理丢失",
+    "geometry": "节点 54、网格 45、材质 30、动画 4 与 888,380 三角形均保留；顶点 1,360,058 → 1,325,823；KHR_mesh_quantization + EXT_meshopt_compression",
+    "decoder": "three r170 内置 MeshoptDecoder（examples/jsm/libs/meshopt_decoder.module.js），LiveOrchardScene 动态加载并 setMeshoptDecoder；失败时回退程序化低模"
   }
 }

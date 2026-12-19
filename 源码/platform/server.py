@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import gzip
 import hashlib
 import hmac
 import importlib.util
@@ -22,6 +23,7 @@ import threading
 import time
 import traceback
 from collections import Counter
+from email.utils import formatdate, parsedate_to_datetime
 from pathlib import Path
 
 # 允许从 源码/platform 直接运行，也允许测试用 importlib 按文件加载；
@@ -63,6 +65,106 @@ MAX_BODY_BYTES = 1024 * 1024
 SESSION_COOKIE = "mango_session"
 CSRF_COOKIE = "mango_csrf"
 COOKIE_SECURE = False
+
+GZIP_MIN_BYTES = 1024
+COMPRESSIBLE_CONTENT_TYPES = frozenset({
+    "text/html",
+    "text/css",
+    "text/plain",
+    "text/javascript",
+    "application/javascript",
+    "application/json",
+    "application/manifest+json",
+    "application/xml",
+    "text/xml",
+    "image/svg+xml",
+})
+
+
+def is_compressible_type(content_type: str) -> bool:
+    base = (content_type or "").split(";", 1)[0].strip().lower()
+    return base in COMPRESSIBLE_CONTENT_TYPES
+
+
+def accepts_gzip(header: str | None) -> bool:
+    """按 Accept-Encoding 的 q 值判断客户端是否接受 gzip。"""
+    if not header:
+        return False
+    explicit = None
+    wildcard = None
+    for item in header.split(","):
+        parts = [part.strip() for part in item.split(";") if part.strip()]
+        if not parts:
+            continue
+        coding = parts[0].lower()
+        quality = 1.0
+        for param in parts[1:]:
+            key, _, value = param.partition("=")
+            if key.strip().lower() == "q":
+                try:
+                    quality = float(value)
+                except ValueError:
+                    quality = 0.0
+        if coding in {"gzip", "x-gzip"}:
+            explicit = quality > 0
+        elif coding == "*":
+            wildcard = quality > 0
+    if explicit is not None:
+        return explicit
+    return bool(wildcard)
+
+
+def encode_body(body: bytes, content_type: str, accept_encoding: str | None,
+                *, min_bytes: int = GZIP_MIN_BYTES) -> tuple[bytes, bool]:
+    """按内容类型、阈值与 Accept-Encoding 协商 gzip；GLB/图片等已压缩资源保持原样。"""
+    if (len(body) < min_bytes or not is_compressible_type(content_type)
+            or not accepts_gzip(accept_encoding)):
+        return body, False
+    return gzip.compress(body, compresslevel=6, mtime=0), True
+
+
+def etag_matches(header: str | None, etag: str) -> bool:
+    if not header:
+        return False
+    for token in header.split(","):
+        token = token.strip()
+        if token == "*":
+            return True
+        if token.startswith("W/"):
+            token = token[2:].strip()
+        if token == etag:
+            return True
+    return False
+
+
+def parse_range_header(value: str | None, total: int):
+    """解析单区间 bytes Range：返回 (start, end)、None（忽略）或 False（416）。"""
+    if not value:
+        return None
+    raw = value.strip()
+    if not raw.lower().startswith("bytes="):
+        return None
+    spec = raw[6:].strip()
+    if "," in spec:
+        return None
+    first, sep, last = spec.partition("-")
+    if not sep:
+        return False
+    try:
+        if first == "":
+            suffix = int(last)
+            if suffix <= 0 or total <= 0:
+                return False
+            start = max(total - suffix, 0)
+            end = total - 1
+        else:
+            start = int(first)
+            end = int(last) if last else total - 1
+    except ValueError:
+        return False
+    if start < 0 or start >= total or end < start:
+        return False
+    return start, min(end, total - 1)
 
 
 def now_iso() -> str:
@@ -575,8 +677,13 @@ class Handler(BaseHTTPRequestHandler):
 
     def _json(self, status, payload, extra_headers=None, set_cookies=None):
         body = json.dumps(payload, ensure_ascii=False, allow_nan=False).encode("utf-8")
+        content_type = "application/json; charset=utf-8"
+        body, compressed = encode_body(body, content_type, self.headers.get("Accept-Encoding"))
         self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Type", content_type)
+        if compressed:
+            self.send_header("Content-Encoding", "gzip")
+        self.send_header("Vary", "Accept-Encoding")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Cache-Control", "no-store")
         self._cors()
@@ -1090,6 +1197,29 @@ class Handler(BaseHTTPRequestHandler):
             while chunk := handle.read(1024 * 1024):
                 self.wfile.write(chunk)
 
+    def _if_modified_since(self, mtime: float) -> bool:
+        header = self.headers.get("If-Modified-Since")
+        if not header:
+            return False
+        try:
+            since = parsedate_to_datetime(header)
+        except (TypeError, ValueError, IndexError):
+            return False
+        if since is None:
+            return False
+        if since.tzinfo is None:
+            since = since.replace(tzinfo=timezone.utc)
+        return int(mtime) <= int(since.timestamp())
+
+    def _if_range_allows(self, base_etag: str, gzip_etag: str, last_modified: str) -> bool:
+        value = (self.headers.get("If-Range") or "").strip()
+        if not value:
+            return True
+        if value.startswith('"') or value.startswith("W/"):
+            token = value[2:].strip() if value.startswith("W/") else value
+            return token in {base_etag, gzip_etag}
+        return value == last_modified
+
     def _static(self, path):
         if not DIST_DIR.exists():
             return self._json(503, "前端尚未构建。请先在 platform 目录执行 npm run build，或运行 Vite 开发服务。")
@@ -1106,16 +1236,79 @@ class Handler(BaseHTTPRequestHandler):
             file_path = DIST_DIR / "index.html"
         if not file_path.exists():
             return self._error(404, "页面不存在")
-        body = file_path.read_bytes()
-        self.send_response(200)
-        self.send_header("Content-Type", mimetypes.guess_type(file_path.name)[0] or "application/octet-stream")
+        try:
+            stat = file_path.stat()
+        except OSError:
+            return self._error(404, "页面不存在")
+        content_type = mimetypes.guess_type(file_path.name)[0] or "application/octet-stream"
+        compressible = is_compressible_type(content_type)
+        accept_encoding = self.headers.get("Accept-Encoding")
+        would_gzip = (compressible and stat.st_size >= GZIP_MIN_BYTES
+                      and accepts_gzip(accept_encoding))
+        etag_base = f"{stat.st_mtime_ns:x}-{stat.st_size:x}"
+        base_etag = f'"{etag_base}"'
+        gzip_etag = f'"{etag_base}-gzip"'
+        last_modified = formatdate(stat.st_mtime, usegmt=True)
         if file_path.suffix in {".html", ".json"}:
-            self.send_header("Cache-Control", "no-cache")
+            cache_control = "no-cache"
         elif path.startswith("/assets/"):
             # Vite 构建产物带内容哈希，可长期缓存。
-            self.send_header("Cache-Control", "public, max-age=31536000, immutable")
+            cache_control = "public, max-age=31536000, immutable"
         else:
-            self.send_header("Cache-Control", "public, max-age=3600")
+            cache_control = "public, max-age=3600"
+
+        full_etag = gzip_etag if would_gzip else base_etag
+        if_none_match = self.headers.get("If-None-Match")
+        not_modified = (etag_matches(if_none_match, full_etag) if if_none_match is not None
+                        else self._if_modified_since(stat.st_mtime))
+        if not_modified:
+            self.send_response(304)
+            self.send_header("ETag", full_etag)
+            self.send_header("Last-Modified", last_modified)
+            self.send_header("Cache-Control", cache_control)
+            if compressible:
+                self.send_header("Vary", "Accept-Encoding")
+            self.end_headers()
+            return
+
+        range_bounds = None
+        range_header = self.headers.get("Range")
+        if range_header and self._if_range_allows(base_etag, gzip_etag, last_modified):
+            parsed_range = parse_range_header(range_header, stat.st_size)
+            if parsed_range is False:
+                self.send_response(416)
+                self.send_header("Content-Range", f"bytes */{stat.st_size}")
+                self.send_header("Content-Length", "0")
+                self.send_header("Accept-Ranges", "bytes")
+                self.send_header("ETag", base_etag)
+                self.send_header("Last-Modified", last_modified)
+                if compressible:
+                    self.send_header("Vary", "Accept-Encoding")
+                self.end_headers()
+                return
+            range_bounds = parsed_range
+
+        use_gzip = would_gzip and range_bounds is None
+        etag = gzip_etag if use_gzip else base_etag
+        body = file_path.read_bytes()
+        if range_bounds is not None:
+            start, end = range_bounds
+            body = body[start:end + 1]
+            self.send_response(206)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Range", f"bytes {start}-{end}/{stat.st_size}")
+        else:
+            self.send_response(200)
+            self.send_header("Content-Type", content_type)
+        if use_gzip:
+            body = gzip.compress(body, compresslevel=6, mtime=0)
+            self.send_header("Content-Encoding", "gzip")
+        if compressible:
+            self.send_header("Vary", "Accept-Encoding")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("ETag", etag)
+        self.send_header("Last-Modified", last_modified)
+        self.send_header("Cache-Control", cache_control)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
