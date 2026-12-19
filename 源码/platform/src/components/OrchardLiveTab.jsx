@@ -7,6 +7,7 @@ import LiveOrchardScene from './LiveOrchardScene.jsx'
 import { LiveFlightPanel } from './LiveFlightPanel.jsx'
 import { FleetStatusPanel } from './FleetStatusPanel.jsx'
 import { useLiveFlightStream, useOrchardMission, useFleetStatus } from '../orchardTelemetry.js'
+import { useApp, formatNumber } from '../store.jsx'
 import '../orchard-live.css'
 
 function num(value, digits = 2) {
@@ -14,6 +15,8 @@ function num(value, digits = 2) {
 }
 
 export default function OrchardLiveTab({ compact = false }) {
+  const { data } = useApp()
+  const liveTreeCount = data?.live_orchard?.tree_count
   const stream = useLiveFlightStream()
   const { status, track, stale, eventAgeS, streamOnline } = stream
   const { missionData, error: missionError } = useOrchardMission(status?.mission_id || null)
@@ -38,7 +41,7 @@ export default function OrchardLiveTab({ compact = false }) {
     <div className="orchard-live-workspace">
       <Panel className="orchard-live-scene-panel" flush
         title="SITE_03 实时数字果园"
-        subtitle="地形 / 道路 / 4,921 株树与真实 PX4 位姿使用同一 home 局部坐标"
+        subtitle={`地形 / 道路 / ${formatNumber(liveTreeCount)} 株树与真实 PX4 位姿使用同一 home 局部坐标`}
         action={<StatusBadge tone={healthy ? 'green' : connected ? 'orange' : 'neutral'} dot>
           {!connected ? 'SITL 离线' : displayStatus?.localization_fault ? '定位保护触发' : stale ? '遥测过期' : '实时数据正常'}
         </StatusBadge>}>
@@ -57,7 +60,7 @@ export default function OrchardLiveTab({ compact = false }) {
             <div><span>{!connected ? '当前高度（离线）' : stale ? '当前高度（过期）' : '相对 home 高度'}</span><strong data-testid="telemetry-altitude">{num(pose?.up_m)}<small>m</small></strong></div>
             <div><span>三维速度</span><strong>{num(speed)}<small>m/s</small></strong></div>
             <div><span>东向 / 北向</span><strong className="coord">{num(pose?.east_m)} / {num(pose?.north_m)}</strong></div>
-            <div><span>机头 / 航点</span><strong className="coord">{num(pose?.yaw_ned_rad, 3)} rad · {index}/{waypoints.length || 7}</strong></div>
+            <div><span>机头 / 航点</span><strong className="coord">{num(pose?.yaw_ned_rad, 3)} rad · {index}/{waypoints.length || '—'}</strong></div>
           </div>
           <div className="orchard-health-rows">
             <span><Activity size={13} />odom <b className={!connected || stale || !liveStatus?.odom_fresh ? 'warn' : 'ok'}>{!connected ? '离线 / 无当前数据' : liveStatus?.odom_fresh ? `新鲜 ${num(liveStatus.odom_age_s, 2)} s` : '过期 / 等待'}</b></span>
@@ -75,8 +78,8 @@ export default function OrchardLiveTab({ compact = false }) {
         <Panel title={missionData?.mission?.id?.includes('V3') ? '主路完整回归 V3 · 双舱'
             : missionData?.mission?.baseline ? '主路完整回归 V2' : '主路往返航线'}
           subtitle={missionData?.mission?.baseline
-            ? '7 点回归基线，非四区作业航线；网页不能改写坐标'
-            : '服务端批准的 7 个点；网页不能改写坐标'} flush>
+            ? `${waypoints.length || '—'} 点回归基线，非四区作业航线；网页不能改写坐标`
+            : `服务端批准的 ${waypoints.length || '—'} 个点；网页不能改写坐标`} flush>
           <div className="orchard-route-list" data-testid="orchard-route-list">
             {waypoints.map((wp, wpIndex) => {
               const done = ['COMPLETE', 'RTL'].includes(state) || wpIndex < index
@@ -97,7 +100,7 @@ export default function OrchardLiveTab({ compact = false }) {
 
     <div className="orchard-live-notes">
       <Notice tone="warning" title="合成场景与安全边界">
-        4,921 株和 2 倍尺度来自最终 Blender 场景，不是实测果园；未做真实 DEM 配准。树木使用简化树干/树冠碰撞包络，并非高模枝叶碰撞；没有真实避障，航线净空检查也不等于作业安全认证。
+        {formatNumber(liveTreeCount)} 株和 2 倍尺度来自最终 Blender 场景，不是实测果园；未做真实 DEM 配准。树木使用简化树干/树冠碰撞包络，并非高模枝叶碰撞；没有真实避障，航线净空检查也不等于作业安全认证。
       </Notice>
       <Notice tone="info" title="两端展示的区别">
         Gazebo 显示完整果园、x500 动力学和原始三维渲染；本页显示同一 PX4 位姿驱动的轻量实例化场景与累计轨迹，不嵌入 Gazebo 视频。每个控制 run 只允许一次任务，重飞需重启 SITL 栈。

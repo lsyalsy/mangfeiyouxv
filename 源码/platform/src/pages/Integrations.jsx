@@ -58,7 +58,7 @@ export default function Integrations() {
         return <button key={protocol.id} className={`protocol-card ${selected === protocol.id ? 'active' : ''}`} onClick={() => setSelected(protocol.id)}>
         <div className="protocol-card-top"><span className={`protocol-icon tone-${protocol.color}`}><protocol.icon size={21} /></span><StatusBadge tone={protocol.status === 'READY' ? 'green' : protocol.status === 'HISTORICAL' ? 'blue' : 'neutral'} dot>{protocol.status === 'READY' ? (protocol.id === 'MQTT' ? '桥接已连接' : '本机可用') : protocol.status === 'HISTORICAL' ? '有历史验证' : '未运行'}</StatusBadge></div>
         <h2>{protocol.title}</h2><p>{protocol.subtitle}</p>
-        <div className="protocol-card-foot"><span>{registered.filter(d => d.protocol === protocol.id).length} 个登记实例</span><ArrowRight size={15} /></div>
+        <div className="protocol-card-foot"><span>{registered.filter(d => protocol.id === 'ROS2' ? String(d.protocol || '').startsWith('ROS2') : d.protocol === protocol.id).length} 个登记实例</span><ArrowRight size={15} /></div>
       </button>
       })}
     </div>

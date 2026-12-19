@@ -88,12 +88,12 @@ export default function Evaluation() {
             {hasResourceData ? <>
               <BarChart height={245} data={benchmark.map(row => ({ label: row.tier, value: row.cpu_mean_pct, color: '#79a58a' }))} valueSuffix="%" />
               <div className="resource-summary">{benchmark.map(row => <div key={row.tier}><span>{row.tier} 峰值内存</span><strong>{row.mem_peak_mb} MB</strong></div>)}</div>
-            </> : <EmptyState compact icon={BarChart3} title="资源明细缺失" description="summary_table.csv 未随仓库分发，当前降级来源不含 CPU 均值与内存峰值。" />}
+            </> : <EmptyState compact icon={BarChart3} title="资源明细缺失" description="派生 CSV 中 CPU 均值与内存峰值字段留空（源 midterm 历史汇总未提供），不编造数值。" />}
           </Panel>
         </div>
         <Panel title="原始基线记录" subtitle={benchmarkMeta.source ? `来源：${benchmarkMeta.source}` : '结果来自 results/sitl_benchmark/summary_table.csv'} flush>
           <div className="table-wrap"><table className="data-table"><thead><tr><th>档位</th><th>状态</th><th>RTF 均值</th><th>RTF P10</th><th>最低</th><th>时长</th><th>CPU 均值</th><th>内存峰值</th><th>样本</th></tr></thead><tbody>
-            {benchmark.map(row => <tr key={row.tier}><td><strong>{row.tier}</strong></td><td><StatusBadge tone={row.status === 'PASS' ? 'green' : 'neutral'}>{row.status || '—'}</StatusBadge></td><td>{row.rtf_mean ?? '—'}</td><td>{row.rtf_p10 ?? '—'}</td><td>{row.rtf_min ?? '—'}</td><td>{row.elapsed_s != null ? `${row.elapsed_s} s` : '—'}</td><td>{row.cpu_mean_pct != null ? `${row.cpu_mean_pct}%` : '—'}</td><td>{row.mem_peak_mb != null ? `${row.mem_peak_mb} MB` : '—'}</td><td>{row.measured_samples ?? '—'}</td></tr>)}
+            {benchmark.map(row => <tr key={row.tier}><td><strong>{row.tier}</strong></td><td><StatusBadge tone={row.status === 'PASS' ? 'green' : 'neutral'}>{row.status || '—'}</StatusBadge></td><td>{row.rtf_mean != null ? Number(row.rtf_mean).toFixed(3) : '—'}</td><td>{row.rtf_p10 != null ? Number(row.rtf_p10).toFixed(4) : '—'}</td><td>{row.rtf_min != null ? Number(row.rtf_min).toFixed(4) : '—'}</td><td>{row.elapsed_s != null ? `${row.elapsed_s} s` : '—'}</td><td>{row.cpu_mean_pct != null ? `${row.cpu_mean_pct}%` : '—'}</td><td>{row.mem_peak_mb != null ? `${row.mem_peak_mb} MB` : '—'}</td><td>{row.measured_samples ?? '—'}</td></tr>)}
           </tbody></table></div>
         </Panel>
       </>}

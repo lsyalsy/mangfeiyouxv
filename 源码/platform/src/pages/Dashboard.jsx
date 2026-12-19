@@ -19,6 +19,9 @@ export default function Dashboard() {
   const totals = manifest.totals || {}
   const devices = data?.devices || []
   const registered = devices.filter(d => d.origin === 'REGISTERED_MYSQL')
+  const historicalDrones = devices.filter(d => d.type === 'drone' && d.origin === 'HISTORICAL_SITL')
+  const onlineDevices = devices.filter(d => d.status === 'HTTP_REPORTED')
+  const project = data?.project || {}
   const benchmarks = data?.benchmark || []
   const benchmarkMeta = data?.benchmark_meta || {}
   const database = data?.database || {}
@@ -30,6 +33,9 @@ export default function Dashboard() {
   const benchmarkPass = benchmarkReady && benchmarks.every(row => row.status === 'PASS')
   const flight = data?.midterm?.runtime_evidence?.flight
   const reviews = data?.review_count || 0
+  const evidenceSummary = data?.evidence_summary || {}
+  const unitTestCount = evidenceSummary.unit_tests?.count
+  const mqttConnected = data?.mqtt?.connected === true
   const decoyPercent = Number(totals.events) > 0
     ? (Number(totals.truth_counts?.DECOY || 0) / Number(totals.events) * 100).toFixed(1)
     : null
@@ -70,13 +76,13 @@ export default function Dashboard() {
     <div className="metric-strip">
       <div className="metric-item">
         <div className="metric-label"><Database size={15} />事件库 v1</div>
-        <div className="metric-value">{formatNumber(totals.events)}<span>条 / {manifest.group_count || 30} 组</span></div>
+        <div className="metric-value">{formatNumber(totals.events)}<span>条 / {manifest.group_count ?? '—'} 组</span></div>
         <div className="metric-foot"><span className="tiny-dot green" />固定种子与 SHA-256 清单{dbEventCount !== undefined ? ` · MySQL ${formatNumber(dbEventCount)} 条${dbEventCount === totals.events ? '一致' : '待核对'}` : ''}</div>
       </div>
       <div className="metric-item">
         <div className="metric-label"><Plane size={15} />仿真飞行器</div>
-        <div className="metric-value">{devices.filter(d => d.type === 'drone').length}<span>个历史实例</span></div>
-        <div className="metric-foot"><span className="tiny-dot gray" />当前均未连接</div>
+        <div className="metric-value">{historicalDrones.length}<span>个历史实例</span></div>
+        <div className="metric-foot"><span className="tiny-dot gray" />{onlineDevices.length ? `${onlineDevices.length} 台有 HTTP 上报` : '当前均未连接'}</div>
       </div>
       <div className="metric-item">
         <div className="metric-label"><RadioTower size={15} />MySQL 登记设备</div>
@@ -85,8 +91,8 @@ export default function Dashboard() {
       </div>
       <div className="metric-item">
         <div className="metric-label"><FileCheck2 size={15} />离线验收</div>
-        <div className="metric-value">155<span>项单元测试通过</span></div>
-        <div className="metric-foot"><CheckCircle2 size={13} className="text-green" />Windows / WSL 历史报告</div>
+        <div className="metric-value">{formatNumber(unitTestCount)}<span>项单元测试通过</span></div>
+        <div className="metric-foot"><CheckCircle2 size={13} className="text-green" />midterm 历史报告{evidenceSummary.unit_tests?.generated_at ? ` · ${evidenceSummary.unit_tests.generated_at.slice(0, 10)}` : ''}</div>
       </div>
       <div className="metric-item">
         <div className="metric-label"><ClipboardCheck size={15} />事件复核</div>
@@ -105,7 +111,7 @@ export default function Dashboard() {
       >
         <OrchardScene compact />
         <div className="scene-bottom-bar">
-          <div><span>设计规模</span><strong>约 100 亩 / 4,000 株</strong></div>
+          <div><span>设计规模</span><strong>约 {project.design_area_mu ?? '—'} 亩 / {formatNumber(project.design_tree_count)} 株</strong></div>
           <div><span>MySQL 株级入库</span><strong>{dbTreeCount !== undefined ? `${formatNumber(dbTreeCount)} 株${plot?.plot_id ? ` · ${plot.plot_id}` : ''}` : '未导入'}</strong></div>
           <div><span>坐标状态</span><StatusBadge tone="orange">未配准</StatusBadge></div>
           <Button size="sm" onClick={() => navigate('/cockpit')}>查看飞行回放</Button>
@@ -115,11 +121,11 @@ export default function Dashboard() {
       <Panel title="设备与通道" subtitle="历史验证和当前连接分开显示" className="device-overview">
         <div className="connection-summary">
           <div className="connection-ring">
-            <strong>0</strong><span>实时在线</span>
+            <strong>{onlineDevices.length}</strong><span>实时在线</span>
           </div>
           <div className="connection-states">
-            <div><span><i className="tiny-dot gray" />PX4 历史实例</span><strong>3</strong></div>
-            <div><span><i className="tiny-dot blue" />已登记 HTTP 设备</span><strong>{registered.length}</strong></div>
+            <div><span><i className="tiny-dot gray" />PX4 历史实例</span><strong>{historicalDrones.length}</strong></div>
+            <div><span><i className="tiny-dot blue" />已登记 MySQL 设备</span><strong>{registered.length}</strong></div>
             <div><span><i className="tiny-dot green" />平台业务 API</span><strong>正常</strong></div>
           </div>
         </div>
@@ -127,7 +133,7 @@ export default function Dashboard() {
           {[
             ['HTTP JSON', '设备遥测接入', true, '/integrations'],
             ['ROS 2 / DDS', 'PX4 位姿与状态桥接', false, '/integrations'],
-            ['MQTT', 'ESP32 环境量上报', false, '/integrations'],
+            ['MQTT', 'ESP32 环境量上报', mqttConnected, '/integrations'],
             ['MAVLink', '真机 / HITL 预留', false, '/integrations'],
           ].map(([name, desc, ready, to]) => <button key={name} className="channel-row" onClick={() => navigate(to)}>
             <span className={`channel-icon ${ready ? 'ready' : ''}`}><Workflow size={16} /></span>

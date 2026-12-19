@@ -198,7 +198,7 @@ export default function Devices() {
           { label: '位置 / 命名空间', value: selected.location || selected.namespace },
           { label: '系统 ID', value: selected.system_id },
           { label: '最近上报', value: selected.last_seen_at ? formatDate(selected.last_seen_at) : '无' },
-          { label: '累计 HTTP 上报', value: selected.telemetry_count ?? 0 },
+          { label: '累计 HTTP 上报', value: selected.origin === 'HISTORICAL_SITL' ? '—（历史证据）' : (selected.telemetry_count ?? 0) },
         ]} />
 
         {selected.origin === 'HISTORICAL_SITL' ? <>

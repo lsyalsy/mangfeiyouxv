@@ -6,7 +6,7 @@ import {
   ChevronDown, Leaf, Menu, X, Database, Wifi, WifiOff, UserRound,
   ChevronRight, UsersRound, KeyRound, LogOut, ShieldCheck,
 } from 'lucide-react'
-import { api, roleLabels, useApp } from '../store.jsx'
+import { api, roleLabels, useApp, formatNumber } from '../store.jsx'
 import { Button, Field, Input, Modal, StatusBadge } from './UI.jsx'
 
 const navigation = [
@@ -18,7 +18,7 @@ const navigation = [
   { section: '果园与决策', items: [
     { to: '/orchard', label: '数字果园', icon: Map },
     { to: '/routes', label: '航路网与航线', icon: Route },
-    { to: '/events', label: '事件与处方', icon: AlertCircle, badge: '3,676' },
+    { to: '/events', label: '事件与处方', icon: AlertCircle, badgeKey: 'events' },
     { to: '/evaluation', label: '推演与评价', icon: BarChart3 },
   ]},
   { section: '设备与集成', items: [
@@ -51,10 +51,15 @@ export default function Layout() {
   const accountRef = useRef(null)
   const location = useLocation()
   const navigate = useNavigate()
+  const eventTotal = data?.manifest?.totals?.events
   const visibleNav = useMemo(() => navigation.map(group => ({
     ...group,
-    items: group.items.filter(item => !item.adminOnly || isAdmin),
-  })).filter(group => group.items.length), [isAdmin])
+    items: group.items.filter(item => !item.adminOnly || isAdmin).map(item => (
+      item.badgeKey === 'events'
+        ? { ...item, badge: eventTotal != null ? formatNumber(eventTotal) : '' }
+        : item
+    )),
+  })).filter(group => group.items.length), [isAdmin, eventTotal])
   const current = flatNav.find(item => item.end ? location.pathname === '/' : location.pathname.startsWith(item.to))
   const reviewCount = data?.review_count || 0
   const displayName = user?.display_name || user?.username || '已登录用户'
@@ -238,7 +243,7 @@ export default function Layout() {
       <div className="help-grid">
         <section><h3>按角色协作</h3><p>管理员管理用户、角色、启用状态和审计；编辑成员可保存 MySQL 中的任务/航线草稿、复核事件、登记设备并接收 JSON 遥测；查看者只读，处方试算仍可使用。</p></section>
         <section><h3>尚未接通</h3><p>真实无人机控制、果园 RTK/地图、实时视频、MQTT/ROS 2/MAVLink 在线适配、多机协同与自动调度。界面中的按钮不会向后端发送起飞或喷施指令。</p></section>
-        <section><h3>数据口径</h3><p>用户、设备、草稿、复核、遥测和审计写入 MySQL；原始事件与历史证据文件只读。12 株展示模型不是 4000 株正式果园，3676 条事件是注入测试事件，点云 F1=1.0 仅为合成回归。</p></section>
+        <section><h3>数据口径</h3><p>用户、设备、草稿、复核、遥测和审计写入 MySQL；原始事件与历史证据文件只读。{data?.showcase?.display_tree_count ?? '—'} 株展示模型不是 {formatNumber(data?.project?.design_tree_count)} 株正式果园，{formatNumber(data?.manifest?.totals?.events)} 条事件是注入测试事件，点云 F1=1.0 仅为合成回归。</p></section>
         <section><h3>部署边界</h3><p>默认仅监听 <code>127.0.0.1:8787</code>。登录与 CSRF 校验不等同于 HTTPS、公网安全或完整生产运维；开放局域网前需另行确认部署、备份与访问控制。</p></section>
       </div>
     </Modal>

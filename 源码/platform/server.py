@@ -172,13 +172,92 @@ def benchmark_meta():
     }
 
 
+def evidence_summary(handoff, midterm, manifest, benchmark_rows):
+    """汇总页面展示的历史证据数字，全部来自仓库已跟踪的 JSON/CSV，不硬编码。"""
+    unit = midterm.get("unit_tests") or {}
+    summary_text = str(unit.get("summary") or "")
+    unit_match = re.search(r"Ran\s+(\d+)\s+tests", summary_text)
+    unit_count = int(unit_match.group(1)) if unit_match else None
+    stage1 = (midterm.get("runtime_evidence") or {}).get("stage1") or {}
+    if not all(isinstance(stage1.get(key), int) for key in ("pass", "fail", "warn")):
+        verified_text = str((handoff.get("verified") or {}).get("stage1_verify") or "")
+        match = re.search(r"(\d+)\s*PASS\s*/\s*(\d+)\s*FAIL\s*/\s*(\d+)\s*WARN", verified_text)
+        if match:
+            stage1 = {"pass": int(match.group(1)), "fail": int(match.group(2)),
+                      "warn": int(match.group(3))}
+    totals = manifest.get("totals") or {}
+    return {
+        "unit_tests": {
+            "count": unit_count,
+            "passed": unit.get("passed"),
+            "summary": summary_text or None,
+            "generated_at": midterm.get("generated_at"),
+            "source": "源码/results/midterm_offline_status.json#unit_tests",
+        },
+        "stage1": {
+            "pass": stage1.get("pass"),
+            "fail": stage1.get("fail"),
+            "warn": stage1.get("warn"),
+            "source": "源码/results/midterm_offline_status.json#runtime_evidence.stage1",
+        },
+        "events": {
+            "groups": len(manifest.get("groups") or []) or totals.get("groups"),
+            "total": totals.get("events"),
+            "source": "源码/events/out/manifest_v1.json#totals",
+        },
+        "benchmark": {
+            "tiers": len(benchmark_rows or []),
+            "source": "源码/results/sitl_benchmark/summary_table.csv",
+        },
+        "handoff_note": (handoff.get("verified") or {}).get("offline_windows_and_wsl"),
+    }
+
+
+def live_orchard_summary():
+    """读取现有 live-orchard 场景资产的关键计数，供页面显示而不写死 4,921/7 等数字。"""
+    root = PLATFORM_DIR / "public" / "live-orchard"
+    scene_manifest = read_json(root / "manifest.json", {})
+    trees = read_json(root / "tree_instances.json", [])
+    layout = (read_json(root / "drone_layout_v3.json", {})
+              or read_json(root / "drone_layout_v2.json", {})
+              or read_json(root / "drone_layout.json", {}))
+    mission = read_json(
+        SHOWCASE_DIR / "sculta_orchard_trial" / "orchard_mission.json", {}
+    )
+    zones = layout.get("zones") if isinstance(layout, dict) else []
+    drones = layout.get("drones") if isinstance(layout, dict) else []
+    tree_count = len(trees) if isinstance(trees, list) else (
+        (scene_manifest.get("trees") or {}).get("count")
+    )
+    return {
+        "tree_count": tree_count,
+        "zones": len(zones or []),
+        "pads": sum(len(zone.get("pads") or []) for zone in (zones or [])),
+        "drones": len(drones or []),
+        "waypoints": len(mission.get("waypoints_local") or []),
+        "mission_id": mission.get("id"),
+        "status": scene_manifest.get("status"),
+        "sources": {
+            "trees": "源码/platform/public/live-orchard/tree_instances.json",
+            "layout": "源码/platform/public/live-orchard/drone_layout_v3.json",
+            "mission": "源码/scene/showcase/sculta_orchard_trial/orchard_mission.json",
+        },
+    }
+
+
 def historical_devices():
     multi = read_json(
         RESULTS_DIR / "multi_sitl" / "check_3_20261211_112020" / "isolation_summary.json",
         {},
     )
+    midterm = read_json(RESULTS_DIR / "midterm_offline_status.json", {})
+    multi_summary = (midterm.get("runtime_evidence") or {}).get("multi") or {}
+    try:
+        instance_count = int(multi_summary.get("instances") or 0)
+    except (TypeError, ValueError):
+        instance_count = 0
     devices = []
-    for index in range(3):
+    for index in range(instance_count):
         item = (multi.get("instances") or {}).get(str(index), {})
         devices.append({
             "id": f"SITL-PX4-{index + 1:02d}",
@@ -344,6 +423,7 @@ def bootstrap_payload(conn):
     dem = read_json(RESULTS_DIR / "dem_candidate_26p5_101p7" / "mango_terrain_meta.json", {})
     candidate = read_json(SOURCE_DIR / "data" / "dem" / "candidate_area.json", {})
     showcase = read_json(SHOWCASE_DIR / "showcase_manifest.json", {})
+    benchmark_rows = load_benchmark()
     reviews = repository.review_map(conn)
     return {
         "project": {
@@ -363,8 +443,11 @@ def bootstrap_payload(conn):
         },
         "handoff": handoff,
         "midterm": midterm,
-        "benchmark": load_benchmark(),
+        "evidence_summary": evidence_summary(handoff, midterm, manifest, benchmark_rows),
+        "benchmark": benchmark_rows,
         "benchmark_meta": benchmark_meta(),
+        "live_orchard": live_orchard_summary(),
+        "mqtt": live_control.mqtt_status(),
         "database": repository.business_summary(conn),
         "dem": {"meta": dem, "candidate": candidate},
         "showcase": showcase,

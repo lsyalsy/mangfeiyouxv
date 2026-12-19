@@ -111,7 +111,7 @@ export default function Events() {
   }
 
   return (<div className="page">
-    <PageHeader eyebrow="EVENT LIBRARY / v1 只读" title="事件与处方" description={`${bootstrapData?.manifest?.group_count ?? 30} 组、${formatNumber(manifestEventCount ?? 3676)} 条固定种子注入事件。事件坐标尚未与候选 DEM、UTM 和起飞点配准。`} actions={<>
+    <PageHeader eyebrow="EVENT LIBRARY / v1 只读" title="事件与处方" description={`${bootstrapData?.manifest?.group_count ?? '—'} 组、${formatNumber(manifestEventCount)} 条固定种子注入事件。事件坐标尚未与候选 DEM、UTM 和起飞点配准。`} actions={<>
       <Button icon={FlaskConical} onClick={() => setTestOpen(true)}>处方规则试算</Button>
       <Button icon={Download} onClick={exportFiltered}>导出筛选</Button>
     </>} />

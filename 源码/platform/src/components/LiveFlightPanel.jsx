@@ -31,7 +31,8 @@ function number(value, digits = 2) {
 }
 
 export function LiveFlightPanel({ mode = 'empty', stream = null, missionData = null, dock = false }) {
-  const { user, toast } = useApp()
+  const { user, toast, data } = useApp()
+  const liveTreeCount = data?.live_orchard?.tree_count
   const canControl = user?.role === 'EDITOR' || user?.role === 'ADMIN'
   const orchard = mode === 'orchard'
   const [pollingStatus, setPollingStatus] = useState(null)
@@ -238,7 +239,7 @@ export function LiveFlightPanel({ mode = 'empty', stream = null, missionData = n
   return <section className={`live-panel-wrap ${dock ? 'is-docked' : ''}`}>
     <div className={`live-banner ${connected ? 'is-online' : 'is-offline'}`}>
       <div className="live-banner-icon">{connected ? <Wifi size={19} /> : <WifiOff size={19} />}</div>
-      <div><strong>实时 PX4 SITL · {orchard ? 'SITE_03 合成果园' : '空场景'}</strong><span>{orchard ? '4,921 株仅用于合成展示；1 架 x500 真实 SITL 动力学，树木为简化碰撞包络、无真实避障' : '不是果园航线，不是 HITL/真机；指令经认证代理进入 ROS 2 Offboard 网关'}</span></div>
+      <div><strong>实时 PX4 SITL · {orchard ? 'SITE_03 合成果园' : '空场景'}</strong><span>{orchard ? `${liveTreeCount != null ? Number(liveTreeCount).toLocaleString('zh-CN') : '—'} 株仅用于合成展示；1 架 x500 真实 SITL 动力学，树木为简化碰撞包络、无真实避障` : '不是果园航线，不是 HITL/真机；指令经认证代理进入 ROS 2 Offboard 网关'}</span></div>
       <StatusBadge tone={connected ? 'green' : 'neutral'} dot>{connected ? '控制网关已连接' : '控制网关未连接'}</StatusBadge>
       <Button size="sm" variant="ghost" icon={RefreshCw} onClick={loadStatus} loading={loading}>刷新</Button>
     </div>

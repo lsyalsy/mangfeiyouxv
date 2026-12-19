@@ -4,6 +4,7 @@ import {
   Video, VideoOff, Focus,
 } from 'lucide-react'
 import { readFreshScenePose } from '../liveTelemetry.js'
+import { useApp } from '../store.jsx'
 import {
   dronesFromLegacySites, normalizeDroneLayout, rotorSpeedFor,
 } from '../droneLayout.js'
@@ -229,6 +230,8 @@ function disposeObject(root, disposeResources = true) {
  * 初始化只执行一次；SSE 状态通过 ref 进入渲染循环，不重建场景或轨迹。
  */
 export default function LiveOrchardScene({ status, fleet, track, missionData, stale = false }) {
+  const { data } = useApp()
+  const liveOrchard = data?.live_orchard || {}
   const mountRef = useRef(null)
   const runtimeRef = useRef(null)
   const latestRef = useRef({ status, fleet, track, missionData, stale })
@@ -1632,10 +1635,10 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
 
   return <div className="live-orchard-scene" data-testid="live-orchard-scene" data-stale={stale ? 'true' : 'false'}>
     <div className="scene-canvas" ref={mountRef} />
-    {loading && <div className="scene-loading"><LoaderCircle size={20} className="spin" />正在加载地形与 4,921 株实例化芒果树…</div>}
+    {loading && <div className="scene-loading"><LoaderCircle size={20} className="spin" />正在加载地形与实例化芒果树…</div>}
     {error && <div className="scene-error">场景加载失败：{error}</div>}
     <div className="scene-top-left">
-      <span className="scene-label"><i className={stale ? 'stale' : ''} />4,921 株 · 4 区 / 8 独立 PX4 机位</span>
+      <span className="scene-label"><i className={stale ? 'stale' : ''} />{treeCount ? treeCount.toLocaleString() : '…'} 株 · {liveOrchard.zones ?? '—'} 区 / {liveOrchard.drones ?? '—'} 独立 PX4 机位</span>
       <small>合成果园，非真实测绘；未连接机位显示静态占位，飞控在线/预检状态以下方机队面板为准</small>
     </div>
     <div className="live-scene-state" data-testid="live-scene-flight-state">
@@ -1648,7 +1651,7 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       <button title="全园总览（完整约 2 km 地形与道路网）" className={view === 'overview' ? 'active' : ''} onClick={() => changeView('overview')}><Box size={16} /></button>
       <button title="主作业区视角" className={view === 'home' ? 'active' : ''} onClick={() => changeView('home')}><RotateCcw size={16} /></button>
       <button title="机群近景" className={view === 'close' ? 'active' : ''} onClick={() => changeView('close')}><Focus size={16} /></button>
-      <button title="7 点演示航线近景" className={view === 'route' ? 'active' : ''} onClick={() => changeView('route')}><RouteIcon size={16} /></button>
+      <button title={`${liveOrchard.waypoints ?? '—'} 点演示航线近景`} className={view === 'route' ? 'active' : ''} onClick={() => changeView('route')}><RouteIcon size={16} /></button>
       <button title="道路网总览（自动隐藏树冠）" className={view === 'roads' ? 'active' : ''} onClick={() => changeView('roads')}><RouteIcon size={16} /></button>
       <button title="全园俯视" className={view === 'top' ? 'active' : ''} onClick={() => changeView('top')}><Box size={16} /></button>
       {['Z1', 'Z2', 'Z3', 'Z4'].map(zone => (
@@ -1664,9 +1667,9 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       </button>
     </div>
     <div className="live-scene-legend">
-      <span><i className="legend-drone" />4 双舱 / 8 个 M300 PX4 目标机位</span>
+      <span><i className="legend-drone" />{liveOrchard.zones ?? '—'} 双舱 / {liveOrchard.pads ?? '—'} 个 M300 PX4 目标机位</span>
       <span title="Z1 中心维修站、Z2–Z4 电力/通信接口仅为规划预留；充电、干燥、换电和维修均未接入控制">维修/接口：规划未建设</span>
-      <span><i className="legend-route" />7 点演示航线</span>
+      <span><i className="legend-route" />{liveOrchard.waypoints ?? '—'} 点演示航线</span>
       <label><input type="checkbox" checked={layers.trees} onChange={() => toggleLayer('trees')} />树冠</label>
       <label><input type="checkbox" checked={layers.roads} onChange={() => toggleLayer('roads')} />道路</label>
       <label><input type="checkbox" checked={layers.route} onChange={() => toggleLayer('route')} />航线</label>

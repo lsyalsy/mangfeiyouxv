@@ -15,6 +15,7 @@ import '../live.css'
 
 export default function Cockpit() {
   const { data } = useApp()
+  const liveTreeCount = data?.live_orchard?.tree_count
   const navigate = useNavigate()
   const [flight, setFlight] = useState(null)
   const [liveMode, setLiveMode] = useState('orchard')
@@ -82,7 +83,7 @@ export default function Cockpit() {
   const devices = data?.devices?.filter(d => d.type === 'drone') || []
 
   return <div className="page cockpit-page">
-    <PageHeader eyebrow="FLIGHT OPERATIONS / 实时 SITL + 历史回放" title="飞行驾驶舱" description="上方默认显示 4,921 株合成果园的 PX4 实时遥测与受限任务；下方为历史飞行日志回放，两者不会互相发送指令。" actions={<>
+    <PageHeader eyebrow="FLIGHT OPERATIONS / 实时 SITL + 历史回放" title="飞行驾驶舱" description={`上方默认显示 ${formatNumber(liveTreeCount)} 株合成果园的 PX4 实时遥测与受限任务；下方为历史飞行日志回放，两者不会互相发送指令。`} actions={<>
       <StatusBadge tone="blue" dot>实时 / 回放分离</StatusBadge>
       <Button icon={FileText} onClick={() => navigate('/evidence')}>飞行证据</Button>
     </>} />
