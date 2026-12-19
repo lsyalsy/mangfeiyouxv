@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-20",
+  "scope": "本地真实 server.py 路由 + 构建后的前端；MySQL/登录与实时网关探测用演示桩替代，未修改或连接任何远程服务器。",
+  "screenshots_dir": "源码/results/experiment_platform_screenshots",
+  "viewports": [
+    "1366x768",
+    "390x844"
+  ],
+  "states": [
+    "realtime_simulation",
+    "historical_replay",
+    "offline_experiment"
+  ],
+  "cases": [
+    {
+      "state": "realtime",
+      "viewport": "1366x768",
+      "screenshot": "源码/results/experiment_platform_screenshots/realtime_1366x768.png",
+      "sha256": "93eb5dc71204a4b838343a1b0021d6ddcd2f13df823ff74d72a58a0a89b24f24",
+      "url": "http://127.0.0.1:8787/experiments?mode=realtime_simulation",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "realtime_simulation",
+        "detail_mode": "offline_experiment",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "state": "historical_replay",
+      "viewport": "1366x768",
+      "screenshot": "源码/results/experiment_platform_screenshots/historical_replay_1366x768.png",
+      "sha256": "f4f5b9fa5eb851a93855abe422df0c086083ac2733a2f4d92d7f09d009db3004",
+      "url": "http://127.0.0.1:8787/experiments?mode=historical_replay&task=TASK-20261219-REPLAY-001&run=RUN-20261219-REPLAY-001",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "historical_replay",
+        "detail_mode": "historical_replay",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "state": "offline",
+      "viewport": "1366x768",
+      "screenshot": "源码/results/experiment_platform_screenshots/offline_1366x768.png",
+      "sha256": "6a04f50d2ea925e74a31e784ba082cb3af9bd3f64abe712a7724e0e1c337c37e",
+      "url": "http://127.0.0.1:8787/experiments?mode=offline_experiment&task=TASK-20261220-PLANNING-001&run=RUN-20261220-PLANNING-001",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "offline_experiment",
+        "detail_mode": "offline_experiment",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "state": "realtime",
+      "viewport": "390x844",
+      "screenshot": "源码/results/experiment_platform_screenshots/realtime_390x844.png",
+      "sha256": "5b4aea0095fc25f6c5321a0ba9e0501c8fb64bc51e389991e64068decfbfe2e0",
+      "url": "http://127.0.0.1:8787/experiments?mode=realtime_simulation",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "realtime_simulation",
+        "detail_mode": "offline_experiment",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "state": "historical_replay",
+      "viewport": "390x844",
+      "screenshot": "源码/results/experiment_platform_screenshots/historical_replay_390x844.png",
+      "sha256": "667ea1cec35fe6eabe47ac9faf07d2dee5c96842d5cf9d22adcabd27505cfd91",
+      "url": "http://127.0.0.1:8787/experiments?mode=historical_replay&task=TASK-20261219-REPLAY-001&run=RUN-20261219-REPLAY-001",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "historical_replay",
+        "detail_mode": "historical_replay",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "state": "offline",
+      "viewport": "390x844",
+      "screenshot": "源码/results/experiment_platform_screenshots/offline_390x844.png",
+      "sha256": "94a4458959115548ca57d82ff4b92102f1ec811bbc72574817096b02438eb1a3",
+      "url": "http://127.0.0.1:8787/experiments?mode=offline_experiment&task=TASK-20261220-PLANNING-001&run=RUN-20261220-PLANNING-001",
+      "checks": {
+        "mode_bar_visible": true,
+        "runtime_mode": "offline_experiment",
+        "detail_mode": "offline_experiment",
+        "missing_required_text": [],
+        "has_three_canvas": true,
+        "has_2d_map": false,
+        "horizontal_overflow": false,
+        "console_errors": [],
+        "page_errors": []
+      }
+    }
+  ],
+  "interactions": {
+    "replay_play_advanced": true,
+    "replay_time_before": "0.0 / 25.6 s",
+    "replay_time_playing": "0.9 / 25.6 s",
+    "replay_event_seek": "12.8 / 25.6 s",
+    "replay_event_seek_ok": true,
+    "replay_2d_fallback_toggle": true,
+    "mode_switch_realtime": "realtime_simulation",
+    "mode_switch_realtime_degraded_text": true,
+    "mode_switch_offline": "offline_experiment",
+    "mode_switch_offline_text": true,
+    "page_errors": []
+  },
+  "test_results": {
+    "python_unittest": {
+      "command": "cd 源码 && python3 -m unittest tests.test_experiment_format tests.test_experiment_platform tests.test_platform_http_cache tests.test_platform_data_logic",
+      "result": "44 tests OK"
+    },
+    "node_test": {
+      "command": "cd 源码 && node --test tests/test_experiment_ui.mjs",
+      "result": "6 tests pass"
+    },
+    "frontend_build": {
+      "command": "cd 源码/platform && npm run build",
+      "result": "vite build success"
+    }
+  }
+}

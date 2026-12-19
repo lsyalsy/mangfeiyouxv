@@ -14,8 +14,10 @@ import OrchardLiveTab from '../components/OrchardLiveTab.jsx'
 import '../live.css'
 
 export default function Cockpit() {
-  const { data } = useApp()
+  const { data, runtimeMode, runtimeModes } = useApp()
   const liveTreeCount = data?.live_orchard?.tree_count
+  const computeNode = runtimeModes?.compute_node
+  const realtimeDegraded = runtimeMode === 'realtime_simulation' && computeNode && !computeNode.reachable
   const navigate = useNavigate()
   const [flight, setFlight] = useState(null)
   const [liveMode, setLiveMode] = useState('orchard')
@@ -88,6 +90,10 @@ export default function Cockpit() {
       <Button icon={FileText} onClick={() => navigate('/evidence')}>飞行证据</Button>
     </>} />
 
+    {realtimeDegraded && <Notice tone="warning" title="计算节点不可达，实时仿真已降级">
+      {computeNode.notice} 下方实时遥测区保持离线说明，不填充模拟数值；历史回放与离线实验仍可只读查看。
+    </Notice>}
+
     <div className="sub-tabs cockpit-live-switch">
       <button className={liveMode === 'orchard' ? 'active' : ''} onClick={() => setLiveMode('orchard')}><Plane size={15} />果园实时任务</button>
       <button className={liveMode === 'empty' ? 'active' : ''} onClick={() => setLiveMode('empty')}><Radio size={15} />旧空场景控制</button>
@@ -95,7 +101,7 @@ export default function Cockpit() {
     {liveMode === 'orchard' ? <OrchardLiveTab compact /> : <LiveFlightPanel mode="empty" />}
 
     <div className="cockpit-divider" />
-    <div className="cockpit-panel-title"><span>历史飞行回放 · 2026-12-11 square</span><span>只读 ULog / 话题文本</span></div>
+    <div className="cockpit-panel-title"><span>历史回放（非实时）· 2026-12-11 square</span><span>只读 ULog / 话题文本</span></div>
     <div className="cockpit-notice">
       {hasSummary ? <Notice tone="warning" title="这是空场景 square 航线，不是果园作业">
         最大相对 home 高度约 {formatNumber(summary.mission_max_altitude_above_home_z_m, 2)} m（任务段）；AUTO_RTL 先爬升，全程最大高度约 {formatNumber(summary.max_altitude_above_home_z_m, 2)} m，两者不能混写。

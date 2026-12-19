@@ -13,8 +13,10 @@ import { BarChart, DonutChart, LineChart } from '../components/Charts.jsx'
 const categoryColors = { PEST: '#d88445', DISEASE: '#c3a24b', GROWTH: '#76a87b', FOREIGN: '#7b96ad', FIRE: '#c96052' }
 
 export default function Dashboard() {
-  const { data, toast, canWrite } = useApp()
+  const { data, toast, canWrite, runtimeMode, runtimeModes } = useApp()
   const navigate = useNavigate()
+  const computeNode = runtimeModes?.compute_node
+  const realtimeDegraded = runtimeMode === 'realtime_simulation' && computeNode && !computeNode.reachable
   const manifest = data?.manifest || {}
   const totals = manifest.totals || {}
   const devices = data?.devices || []
@@ -72,6 +74,10 @@ export default function Dashboard() {
       可演示场景加载、历史飞行与事件处置；暂不可把事件点直接生成果园航线。
       <button className="text-button" onClick={() => navigate('/evidence')}>查看证据边界<ArrowRight size={13} /></button>
     </Notice>
+
+    {realtimeDegraded && <Notice tone="error" title="计算节点不可达，实时仿真已降级">
+      {computeNode.notice} 当前页面展示已归档证据与离线实验结果；不显示伪造遥测，也不把历史/离线数据标成实时。
+    </Notice>}
 
     <div className="metric-strip">
       <div className="metric-item">

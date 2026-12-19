@@ -63,13 +63,15 @@ python3 源码/experiments/validate_experiment.py TASK_JSON RESULT_DIR \
 
 单元测试：`python3 -m unittest discover -s 源码/tests -p 'test_experiment_format.py'`（在仓库根目录；或在 `源码/` 下运行 `python3 -m unittest tests.test_experiment_format`）。
 
-## 示例结果如何导入平台展示
+## 结果如何导入平台展示
 
-当前平台尚未实现实验导入 API（本次不改服务器）。推荐流程：
+平台（`源码/platform/`）已实现实验导入与只读回放，入口为侧边栏“实验与回放”（`/experiments`）：
 
-1. **校验**：在本地/Colab 导出后用 `validate_experiment.py` 校验，输出 `validation_report.json`。
-2. **归档**：把通过校验的目录放到 `源码/results/experiments/<task_id>/<run_id>/`，作为只读文件证据。
-3. **写入 `metric_result`（可选，当前页面尚未读取）**：把 `metrics.json` 中代码为 `COV/DEP/SEP/DLY/TIM` 的指标，按 `项目设计文档/芒飞有序_数据模型Schema.md` 5A 节的 `metric_result(run_id, metric_code, value, target, unit, pass, evidence_path)` 结构写入 MySQL；其余指标保留在 `metrics.json`。
-4. **页面展示（后续迭代）**：在 `源码/platform/server.py` 增加只读 `/api/experiments` 并在 `/evaluation` 的“对照实验”页签渲染结果摘要；展示时必须读取 `manifest.display_label` 与 `execution_mode`，历史回放显示“历史回放（非实时/只读）”。
+1. **实验包布局**：目录或 zip 根目录包含 `task.json` 与结果文件（`manifest.json`、`metrics.json`、`trajectories.json`、`events.json`、`experiment.log`，可选 `checkpoint/`）；也支持 `task.json` + `result/` 子目录。`/evaluation`“对照实验”页签提供跳转入口。
+2. **导入方式**：页面填写服务器目录，或上传 `.zip` 压缩包；对应 `POST /api/experiments/import`（JSON `{"source_path": "..."}` 或 `multipart/form-data` 的 `file` 字段），需要编辑成员/管理员权限与 CSRF。
+3. **服务端校验与落盘**：复用 `validate_experiment.py` 校验；失败返回具体 `errors` 且不写入归档；通过后归档到 `源码/results/experiments/<task_id>/<run_id>/`，附 `validation_report.json` 与 `import_meta.json`（来源、导入时间、导入用户、清单哈希）。
+4. **只读接口**：`GET /api/experiments`、`GET /api/experiments/<task_id>/<run_id>`、`GET /api/experiments/<task_id>/<run_id>/download/<相对路径>`、`GET /api/runtime-mode`。列表展示 `task_id`、`algorithm`、`random_seed`、`scene_version`、`uav_count` 等任务参数、指标、校验状态与来源；详情提供轨迹回放、时间轴、事件标记与日志。
+5. **运行模式与历史回放标注**：全站顶部模式栏区分“实时仿真 / 历史回放 / 离线实验”。`execution_mode = historical_replay` 的结果强制显示“历史回放（非实时/只读）”及 `replay_notice` / `replay_source`；计算节点不可达时显示降级说明，不生成假遥测。
+6. **MySQL `metric_result`（可选）**：`COV/DEP/SEP/DLY/TIM` 仍保留在 `metrics.json`，页面按“标准指标”标记；当前导入不自动写入 MySQL 表，如需入表可按《低成本混合云部署与弹性算力实施方案.md》§10.2 的参数化 SQL 另行执行。
 
 完整说明、三节点数据交换流程与成本口径见仓库根目录《低成本混合云部署与弹性算力实施方案.md》。

@@ -4,11 +4,13 @@ import {
   LayoutDashboard, Plane, Map, Route, ClipboardList, AlertCircle, Boxes,
   Cable, GitBranch, BarChart3, Settings, Search, Bell, CircleHelp,
   ChevronDown, Leaf, Menu, X, Database, Wifi, WifiOff, UserRound,
-  ChevronRight, UsersRound, KeyRound, LogOut, ShieldCheck,
+  ChevronRight, UsersRound, KeyRound, LogOut, ShieldCheck, FlaskConical,
 } from 'lucide-react'
 import { api, roleLabels, useApp, formatNumber } from '../store.jsx'
 import { tableNeedsScrollHint } from '../responsive.js'
 import { Button, Field, Input, Modal, StatusBadge } from './UI.jsx'
+import RuntimeModeBar from './RuntimeModeBar.jsx'
+import '../experiments.css'
 
 const navigation = [
   { section: '工作台', items: [
@@ -21,6 +23,7 @@ const navigation = [
     { to: '/routes', label: '航路网与航线', icon: Route },
     { to: '/events', label: '事件与处方', icon: AlertCircle, badgeKey: 'events' },
     { to: '/evaluation', label: '推演与评价', icon: BarChart3 },
+    { to: '/experiments', label: '实验与回放', icon: FlaskConical },
   ]},
   { section: '设备与集成', items: [
     { to: '/devices', label: '设备管理', icon: Boxes },
@@ -243,6 +246,7 @@ export default function Layout() {
           <button className="top-icon notification-button" title="事件提示" onClick={() => go('/events')}><Bell size={18} /><i /></button>
         </div>
       </header>
+      <RuntimeModeBar />
       <main className="page-content"><Outlet /></main>
       <footer className="app-footer">
         <span>“芒”飞有序 · 大学生创新创业训练项目原型</span>

@@ -124,6 +124,10 @@ export default function Evaluation() {
     </div>}
 
     {tab === 'experiments' && <div className="experiment-grid">
+      <Panel className="span-2" title="实验导入与历史回放" subtitle="统一实验格式校验后归档；历史回放强制标注“历史回放（非实时/只读）”">
+        <p>在“实验与回放”页可导入符合 schema 的实验结果目录或 zip 压缩包，查看任务参数、指标、校验状态、来源与轨迹回放。下方为尚未执行的三类正式对照实验计划，不与已导入结果混写。</p>
+        <div className="page-actions"><Button variant="primary" icon={FlaskConical} onClick={() => navigate('/experiments')}>打开实验与回放</Button></div>
+      </Panel>
       {[
         ['三方案对照', '人工排班 / 单机定高 / 本方案调度', '3 种航线或调度方案 × 3 类地形 × 30 组事件 × 2 次重复', '尚未执行'],
         ['诱饵与虚喷专项', '反光膜、果袋、枯叶堆、水渍、地膜', '每架次 3–5 个诱饵；记录误喷与复核，而非只看事件覆盖率', '尚未执行'],

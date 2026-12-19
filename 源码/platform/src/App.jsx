@@ -12,6 +12,7 @@ import Missions from './pages/Missions.jsx'
 import Events from './pages/Events.jsx'
 import Orchard from './pages/Orchard.jsx'
 import Evaluation from './pages/Evaluation.jsx'
+import Experiments from './pages/Experiments.jsx'
 import Integrations from './pages/Integrations.jsx'
 import Rules from './pages/Rules.jsx'
 import Evidence from './pages/Evidence.jsx'
@@ -35,6 +36,7 @@ export default function App() {
         <Route path="events" element={<Events />} />
         <Route path="orchard" element={<Orchard />} />
         <Route path="evaluation" element={<Evaluation />} />
+        <Route path="experiments" element={<Experiments />} />
         <Route path="integrations" element={<Integrations />} />
         <Route path="rules" element={<Rules />} />
         <Route path="evidence" element={<Evidence />} />

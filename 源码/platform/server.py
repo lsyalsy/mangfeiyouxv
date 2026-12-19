@@ -48,6 +48,7 @@ except ImportError:
 from webplatform import auth, repository
 from webplatform.db import DatabaseError, MySQLConfig, connect, initialize_schema, mysql_version
 import live_control
+import experiment_store
 from datetime import datetime, timezone
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -62,6 +63,7 @@ EVIDENCE_RUN_DIR = RESULTS_DIR / "sitl_runs" / "flight_square_20261211_042211"
 BENCHMARK_DIR = RESULTS_DIR / "sitl_benchmark"
 
 MAX_BODY_BYTES = 1024 * 1024
+MAX_IMPORT_BYTES = 64 * 1024 * 1024
 SESSION_COOKIE = "mango_session"
 CSRF_COOKIE = "mango_csrf"
 COOKIE_SECURE = False
@@ -518,6 +520,130 @@ def prescription_module():
     return module
 
 
+def runtime_mode_payload():
+    """全站运行模式：实时仿真 / 历史回放 / 离线实验，以及计算节点可达性。"""
+    try:
+        live = live_control.status()
+    except Exception as exc:  # 状态读取失败也必须给出降级说明，而不是空白
+        live = {"connected": False, "error": f"实时状态读取失败：{exc}"}
+    connected = bool(live.get("connected")) and not live.get("status_stale")
+    live_error = None
+    if not connected:
+        live_error = live.get("error") or (
+            "实时状态已过期" if live.get("status_stale") else "控制网关未连接或状态快照缺失"
+        )
+    compute_notice = (
+        "实时仿真计算节点在线，遥测由本机 SITL 控制网关提供。"
+        if connected else
+        "计算节点不可达：实时仿真遥测不可用，页面仅展示降级说明与只读历史/离线证据，不生成假数据。"
+    )
+    experiments = experiment_store.list_experiments()
+    historical_experiments = [
+        item for item in experiments
+        if item.get("execution_mode") == "historical_replay"
+    ]
+    offline_experiments = [
+        item for item in experiments
+        if item.get("execution_mode") == "offline_experiment"
+    ]
+    archived_flight = bool(read_json(EVIDENCE_RUN_DIR / "flight_summary.json", {})) or (
+        EVIDENCE_RUN_DIR / "fmu_out_vehicle_local_position.txt"
+    ).is_file()
+    historical_available = bool(historical_experiments) or archived_flight
+    default_mode = (
+        "realtime_simulation" if connected
+        else "historical_replay" if historical_available
+        else "offline_experiment"
+    )
+    modes = [
+        {
+            "id": "realtime_simulation",
+            "label": "实时仿真",
+            "display_label": "实时仿真",
+            "available": connected,
+            "degraded": not connected,
+            "notice": compute_notice,
+            "counts": {"live_run": 1 if connected else 0},
+        },
+        {
+            "id": "historical_replay",
+            "label": "历史回放",
+            "display_label": "历史回放（非实时）",
+            "available": historical_available,
+            "degraded": False,
+            "notice": "历史回放（非实时/只读）：只回放已归档记录，不下发控制指令，不与实时遥测混流。",
+            "counts": {
+                "experiments": len(historical_experiments),
+                "archived_flight": archived_flight,
+            },
+        },
+        {
+            "id": "offline_experiment",
+            "label": "离线实验",
+            "display_label": "离线实验（非实时）",
+            "available": bool(offline_experiments),
+            "degraded": False,
+            "notice": "离线实验（非实时）：批处理结果只读展示，不代表实时仿真或实机飞行。",
+            "counts": {"experiments": len(offline_experiments)},
+        },
+    ]
+    return {
+        "default_mode": default_mode,
+        "compute_node": {
+            "name": "本地 SITL 计算节点",
+            "reachable": connected,
+            "degraded": not connected,
+            "status": "online" if connected else "unreachable",
+            "transport": live.get("transport"),
+            "cached": bool(live.get("cached")),
+            "status_stale": bool(live.get("status_stale")),
+            "last_run_id": live.get("run_id"),
+            "error": live_error,
+            "notice": compute_notice,
+        },
+        "modes": modes,
+        "experiments_total": len(experiments),
+        "server_time": now_iso(),
+    }
+
+
+def parse_multipart_form(content_type: str, body: bytes):
+    """解析单层 multipart/form-data，返回 (fields, files)。"""
+    match = re.search(r'boundary=(?:"([^"]+)"|([^;]+))', content_type or "", re.I)
+    if not match:
+        raise ValueError("multipart 请求缺少 boundary")
+    boundary = (match.group(1) or match.group(2)).strip().encode("utf-8")
+    fields: dict[str, str] = {}
+    files: dict[str, dict] = {}
+    for chunk in body.split(b"--" + boundary):
+        if not chunk or chunk in (b"--", b"--\r\n"):
+            continue
+        if chunk.startswith(b"\r\n"):
+            chunk = chunk[2:]
+        if chunk.endswith(b"\r\n"):
+            chunk = chunk[:-2]
+        if not chunk or chunk.startswith(b"--"):
+            continue
+        header_blob, separator, data = chunk.partition(b"\r\n\r\n")
+        if not separator:
+            continue
+        disposition = ""
+        for line in header_blob.decode("utf-8", "replace").split("\r\n"):
+            if line.lower().startswith("content-disposition:"):
+                disposition = line.split(":", 1)[1].strip()
+                break
+        name_match = re.search(r'name="([^"]*)"', disposition)
+        if not name_match:
+            continue
+        name = name_match.group(1)
+        file_match = re.search(r'filename="([^"]*)"', disposition)
+        if file_match:
+            files[name] = {"filename": file_match.group(1), "data": data}
+        else:
+            fields[name] = data.decode("utf-8", "replace")
+    return fields, files
+
+
 def bootstrap_payload(conn):
     manifest = load_manifest()
     handoff = read_json(RESULTS_DIR / "wsl_runtime_handoff.json", {})
@@ -549,6 +675,7 @@ def bootstrap_payload(conn):
         "benchmark": benchmark_rows,
         "benchmark_meta": benchmark_meta(),
         "live_orchard": live_orchard_summary(),
+        "runtime_modes": runtime_mode_payload(),
         "mqtt": live_control.mqtt_status(),
         "database": repository.business_summary(conn),
         "dem": {"meta": dem, "candidate": candidate},
@@ -809,6 +936,32 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, live_control.mqtt_telemetry(device_id, limit))
             if path == "/api/events":
                 return self._json(200, events_payload(query, repository.review_map(conn)))
+            if path == "/api/runtime-mode":
+                return self._json(200, runtime_mode_payload())
+            if path == "/api/experiments":
+                mode_filter = query.get("mode", [""])[0].strip()
+                items = experiment_store.list_experiments()
+                if mode_filter:
+                    items = [item for item in items if item.get("execution_mode") == mode_filter]
+                return self._json(200, {
+                    "items": items,
+                    "count": len(items),
+                    "archive_dir": experiment_store.public_archive_dir(),
+                    "mode_labels": experiment_store.MODE_DISPLAY_LABELS,
+                    "notice": "只读展示已通过统一实验格式校验的归档结果；历史回放必须带“历史回放（非实时/只读）”标注。",
+                })
+            if path.startswith("/api/experiments/"):
+                parts = [unquote(part) for part in path.split("/") if part]
+                if len(parts) == 4:
+                    return self._json(
+                        200, experiment_store.get_experiment(parts[2], parts[3])
+                    )
+                if len(parts) >= 6 and parts[4] == "download":
+                    target = experiment_store.resolve_experiment_file(
+                        parts[2], parts[3], "/".join(parts[5:])
+                    )
+                    return self._send_experiment_file(target)
+                return self._error(404, "接口不存在")
             if path == "/api/trees":
                 plot_id = query.get("plot_id", ["P01"])[0]
                 page = max(1, int(query.get("page", ["1"])[0]))
@@ -869,7 +1022,15 @@ class Handler(BaseHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
         conn = None
+        body = {}
         try:
+            if path == "/api/experiments/import":
+                conn = self._open_db()
+                ip = self.client_address[0]
+                user, session = self._auth(
+                    conn, write=True, allowed_roles=auth.WRITE_ROLES
+                )
+                return self._import_experiment(conn, user, ip)
             body = self._read_json()
             if not path.startswith("/api/"):
                 return self._error(404, "接口不存在")
@@ -1051,6 +1212,122 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             if conn is not None:
                 conn.close()
+
+    def _read_raw_body(self, limit: int) -> bytes:
+        try:
+            length = int(self.headers.get("Content-Length", "0") or "0")
+        except ValueError as exc:
+            raise ValueError("Content-Length 非法") from exc
+        if length <= 0:
+            return b""
+        if length > limit:
+            raise ValueError(f"请求体超过 {limit // (1024 * 1024)} MB 限制")
+        return self.rfile.read(length)
+
+    def _audit_experiment_import(self, conn, user, ip, result, detail):
+        try:
+            auth.audit(
+                conn, user=user, action="EXPERIMENT_IMPORT",
+                object_type="EXPERIMENT", object_id=detail.get("object_id"),
+                result=result, ip=ip, detail=detail, commit=True,
+            )
+            conn.commit()
+        except Exception as audit_exc:
+            try:
+                conn.rollback()
+            except Exception:
+                pass
+            print("EXPERIMENT_IMPORT_AUDIT_ERROR", type(audit_exc).__name__)
+
+    def _import_experiment(self, conn, user, ip):
+        content_type = self.headers.get("Content-Type") or ""
+        lower_type = content_type.lower()
+        imported_by = user.get("username")
+        try:
+            if lower_type.startswith("multipart/form-data"):
+                raw = self._read_raw_body(MAX_IMPORT_BYTES)
+                fields, files = parse_multipart_form(content_type, raw)
+                upload = files.get("file") or next(iter(files.values()), None)
+                if upload is not None:
+                    if not upload["filename"].lower().endswith(".zip"):
+                        raise experiment_store.ExperimentImportError("仅支持上传 .zip 实验包")
+                    result = experiment_store.import_zip_bytes(
+                        upload["data"], upload["filename"], imported_by=imported_by
+                    )
+                elif fields.get("source_path"):
+                    result = experiment_store.import_from_directory(
+                        fields["source_path"], imported_by=imported_by
+                    )
+                else:
+                    raise experiment_store.ExperimentImportError(
+                        "请选择 .zip 实验包或填写服务器目录 source_path"
+                    )
+            elif lower_type.startswith("application/zip"):
+                raw = self._read_raw_body(MAX_IMPORT_BYTES)
+                filename = unquote(self.headers.get("X-Filename", "experiment.zip"))
+                result = experiment_store.import_zip_bytes(
+                    raw, filename, imported_by=imported_by
+                )
+            else:
+                body = self._read_json()
+                if body.get("source_path"):
+                    result = experiment_store.import_from_directory(
+                        str(body["source_path"]), imported_by=imported_by
+                    )
+                elif body.get("task_path") and body.get("result_dir"):
+                    result = experiment_store.import_from_paths(
+                        body["task_path"], body["result_dir"], imported_by=imported_by
+                    )
+                else:
+                    raise experiment_store.ExperimentImportError(
+                        "请提供 source_path，或 task_path + result_dir，或上传 zip 压缩包"
+                    )
+        except experiment_store.ExperimentImportError as exc:
+            self._audit_experiment_import(
+                conn, user, ip, "FAILED",
+                {"error": str(exc)[:300], "errors": exc.errors[:20]},
+            )
+            return self._json(exc.status, {
+                "error": str(exc),
+                "errors": exc.errors,
+                "validation": exc.report,
+                "status": exc.status,
+            })
+        except ValueError as exc:
+            self._audit_experiment_import(
+                conn, user, ip, "FAILED", {"error": str(exc)[:300]}
+            )
+            return self._error(400, f"导入请求有误：{exc}")
+        experiment = result["experiment"]
+        self._audit_experiment_import(
+            conn, user, ip, "SUCCESS",
+            {"object_id": f"{experiment['task_id']}/{experiment['run_id']}",
+             "task_id": experiment["task_id"], "run_id": experiment["run_id"],
+             "execution_mode": experiment.get("execution_mode"),
+             "source_type": experiment.get("source", {}).get("type")},
+        )
+        return self._json(201, {
+            "ok": True,
+            "experiment": experiment,
+            "validation": result["validation"],
+            "replaced": result["replaced"],
+        })
+
+    def _send_experiment_file(self, target: Path):
+        content_type = mimetypes.guess_type(target.name)[0] or "application/octet-stream"
+        if target.suffix == ".log":
+            content_type = "text/plain; charset=utf-8"
+        elif target.suffix == ".json":
+            content_type = "application/json; charset=utf-8"
+        body = target.read_bytes()
+        self.send_response(200)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Disposition", f'inline; filename="{target.name}"')
+        self._cors()
+        self.end_headers()
+        self.wfile.write(body)
 
     def _audit_live_auth_failure(self, conn, path, body, ip, exc):
         """CSRF/角色/会话拒绝也留审计；不记录 Token、密码或完整请求体。"""

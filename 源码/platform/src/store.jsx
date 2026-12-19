@@ -1,4 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
+import {
+  isValidRuntimeMode, modeMeta, persistRuntimeMode, readInitialRuntimeMode,
+} from './runtimeMode.js'
 
 const AppContext = createContext(null)
 
@@ -48,6 +51,7 @@ export async function api(path, options = {}) {
       : payload?.error?.message || payload?.message || `请求失败（${response.status}）`
     const error = new Error(message)
     error.status = response.status
+    error.payload = payload
     if (response.status === 401 && path !== '/api/auth/me' && path !== '/api/auth/login' && !path.startsWith('/api/ingest/')) {
       setCsrfToken('')
       unauthorizedHandler?.(error)
@@ -117,6 +121,14 @@ export function AppProvider({ children }) {
   const [error, setError] = useState('')
   const [toasts, setToasts] = useState([])
   const [health, setHealth] = useState(false)
+  const [runtimeMode, setRuntimeModeState] = useState(() => readInitialRuntimeMode(window.location.search))
+  const [runtimeModes, setRuntimeModes] = useState(null)
+
+  const setRuntimeMode = useCallback(mode => {
+    if (!isValidRuntimeMode(mode)) return
+    persistRuntimeMode(mode)
+    setRuntimeModeState(mode)
+  }, [])
 
   const toast = useCallback((message, tone = 'success') => {
     const id = crypto.randomUUID()
@@ -175,6 +187,13 @@ export function AppProvider({ children }) {
     try {
       const payload = await api('/api/bootstrap')
       setData(payload)
+      if (payload.runtime_modes) {
+        setRuntimeModes(payload.runtime_modes)
+        setRuntimeModeState(previous => (
+          previous || (isValidRuntimeMode(payload.runtime_modes.default_mode)
+            ? payload.runtime_modes.default_mode : 'offline_experiment')
+        ))
+      }
       // bootstrap 会随轮询反复执行；相同用户对象必须保持引用稳定，
       // 否则依赖 user 的加载 effect 会形成无限刷新。
       if (payload.current_user) {
@@ -210,6 +229,8 @@ export function AppProvider({ children }) {
       try {
         await api('/api/health')
         setHealth(true)
+        const modePayload = await api('/api/runtime-mode')
+        if (modePayload?.modes) setRuntimeModes(modePayload)
       } catch {
         setHealth(false)
       }
@@ -219,11 +240,19 @@ export function AppProvider({ children }) {
 
   const canWrite = ['EDITOR', 'ADMIN'].includes(user?.role)
   const isAdmin = user?.role === 'ADMIN'
+  const effectiveRuntimeMode = runtimeMode
+    || (isValidRuntimeMode(runtimeModes?.default_mode) ? runtimeModes.default_mode : 'offline_experiment')
+  const activeModeInfo = useMemo(() => {
+    const list = runtimeModes?.modes || []
+    return list.find(item => item.id === effectiveRuntimeMode) || null
+  }, [runtimeModes, effectiveRuntimeMode])
   const value = useMemo(() => ({
     data, loading, error, refresh, toast, health,
     user, authReady, authError, checkSession, login, logout, setUser,
     canWrite, isAdmin,
-  }), [data, loading, error, refresh, toast, health, user, authReady, authError, checkSession, login, logout, canWrite, isAdmin])
+    runtimeMode: effectiveRuntimeMode, runtimeModes, activeModeInfo,
+    setRuntimeMode, modeMeta,
+  }), [data, loading, error, refresh, toast, health, user, authReady, authError, checkSession, login, logout, canWrite, isAdmin, effectiveRuntimeMode, runtimeModes, activeModeInfo, setRuntimeMode])
   return <AppContext.Provider value={value}>
     {children}
     <div className="toast-region" aria-live="polite">
