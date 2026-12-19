@@ -46,10 +46,11 @@ _fleet_cache_lock = threading.RLock()
 _fleet_status_cache: dict[str, dict] = {}
 _wsl_request_win = SOURCE_DIR / "scripts" / "live" / "wsl_http_request.py"
 # wsl.exe 不会自动转换作为 Linux argv 传入的 Windows 绝对路径。
-_wsl_request_path = str(_wsl_request_win)
-if re.match(r"^[A-Za-z]:[\\/]", _wsl_request_path):
-    _drive = _wsl_request_path[0].lower()
-    _relative = _wsl_request_path[3:].replace("\\", "/")
+_wsl_request_path = Path(_wsl_request_win)
+_wsl_request_text = str(_wsl_request_path)
+if re.match(r"^[A-Za-z]:[\\/]", _wsl_request_text):
+    _drive = _wsl_request_text[0].lower()
+    _relative = _wsl_request_text[3:].replace("\\", "/")
     WSL_REQUEST = f"/mnt/{_drive}/{_relative}"
 else:
     WSL_REQUEST = _wsl_request_path.as_posix()
