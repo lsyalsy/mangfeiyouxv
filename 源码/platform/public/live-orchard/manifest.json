@@ -1732,7 +1732,10 @@
     ],
     "environment_selected_mesh_objects": 24,
     "tree_rendering": "five shared glTF variants with InstancedMesh; count remains 4921",
-    "texture_policy": "exported JPEG copies only; source assets unchanged"
+    "texture_policy": "exported JPEG copies only; source assets unchanged",
+    "shared_tree_textures": "textures/mango/*.jpg|png（5 个树变体共用一套贴图，浏览器缓存只拉取 1 次；原内嵌贴图字节未改）",
+    "geometry_compression": "EXT_meshopt_compression + KHR_mesh_quantization（树变体、双舱、M300）；GLTFLoader 统一接 MeshoptDecoder",
+    "first_screen_policy": "总览首屏不请求 grass_near_home.json；切入近景/作业区视角时按需拉取并显示草叶层"
   },
   "gazebo_world": "D:\\ExperimentTRAE\\芒飞有序\\源码\\scene\\showcase\\sculta_orchard_trial\\gazebo_import\\orchard_live.sdf",
   "static_drone_policy": "V3 4 user dual docks/8 PX4 targets; Gazebo contains only UAV_01 x500_live at V3 spawn_z; UAV_02..08 are spawned by fleet scripts; no old pads, transparent stations or uav_display_*; charging/drying/swap not connected",
@@ -1785,5 +1788,34 @@
     "textures": "原模型无纹理（inspect: No textures found）；resize 2048 与 WebP 转换不适用，无纹理丢失",
     "geometry": "节点 54、网格 45、材质 30、动画 4 与 888,380 三角形均保留；顶点 1,360,058 → 1,325,823；KHR_mesh_quantization + EXT_meshopt_compression",
     "decoder": "three r170 内置 MeshoptDecoder（examples/jsm/libs/meshopt_decoder.module.js），LiveOrchardScene 动态加载并 setMeshoptDecoder；失败时回退程序化低模"
+  },
+  "asset_optimization_round2": {
+    "date": "2026-12-20",
+    "baseline_first_load_mib": 23.6,
+    "optimized_first_load_mib": 12.45,
+    "measures": [
+      "4921 株果树确认已使用 InstancedMesh（未改）",
+      "5 个 mango_variant GLB 抽出完全相同的 7 张外部共享贴图 + meshopt 几何压缩",
+      "mangfei_dual_dock_open_optimized.glb：dedup/prune/quantize + EXT_meshopt_compression 3.66→0.97 MiB",
+      "orchard_environment.glb：12 张贴图 2048→1024 / 1024→512 并重编码 JPEG，4.31→1.05 MiB",
+      "grass_near_home.json（约 0.80 MiB gzip）改为非总览视角按需加载",
+      "地形 JSON 压缩后仅 0.17 MiB 且用于首屏地形与相机适配，未分块",
+      "碰撞模型仅在 Gazebo world/独立 chunk 中，网页展示侧不加载碰撞网格"
+    ],
+    "skipped": [
+      "KTX2（需额外转码器与 GPU 格式分支，JPEG 降采样已达标）",
+      "Draco（meshopt 已内置解码器且已完成压缩）",
+      "M300 再减面（79f3807 已 meshopt 压缩，保留几何与 4 段动画）"
+    ],
+    "tool": "gltf-transform 4 + meshoptimizer 0.22 + ffmpeg",
+    "dock_asset_sha256": "5ec34d18583a26366e8c25adbb7fe37edeea6523bba34f55ceb86b9fab816a8a",
+    "tree_variant_glbs": {
+      "mango_variant_01.glb": "0aa5035f0c1037d600d30aebc74a295233ecdd678c0d852e3035eff719eec24c",
+      "mango_variant_02.glb": "5b26183c110b970bb779efa7e4fc5e34dba2d215c8191a7eff033e21dd0a486c",
+      "mango_variant_03.glb": "3e8a1fe0a24ea132c9c11e70f139505fd2185cbb7b6dffb4972ca070a844f05c",
+      "mango_variant_04.glb": "1bf77d35c4624b4a500100e05ecef72c93d275ef5de1aed4635323a73f67358b",
+      "mango_variant_05.glb": "64455c1e6e4219047be51135e45b4c0580203e742c379e4910c47e93736a82c4"
+    },
+    "orchard_environment_sha256": "c0647a2a6113b8b9f8de5cb3aa219ebe775d6f679a879a2bdff79f2300f9aa4d"
   }
 }

@@ -12,7 +12,7 @@ import {
 const ASSET_ROOT = '/live-orchard/'
 const ASSET_BASES = [ASSET_ROOT, '/assets/']
 // 旧版静态服务器曾把缺失资源回退为 index.html 并长缓存；更换 URL 以绕过该缓存。
-const DETAIL_ASSET_VERSION = 'orchard-v6-20261219-meshopt-gzip'
+const DETAIL_ASSET_VERSION = 'orchard-v7-20261220-shared-tex-meshopt'
 const VARIANTS = ['01', '02', '03', '04', '05']
 const GRASS_TEXTURES = {
   map: 'grass_ground_diff_1k.jpg',
@@ -386,7 +386,10 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       // 新 paths_v3/v2 已包含主路、支路与停机坪连接路；保留旧 GLB 道路会共面闪烁。
       const legacyRoadMaterials = new Set()
       const loader = new GLTFLoader()
-      const environment = await loader.loadAsync(`${ASSET_ROOT}orchard_environment.glb`)
+      // 树变体使用 EXT_meshopt_compression + 外部共享贴图；GLTFLoader 需先接好解码器。
+      loader.setMeshoptDecoder(MeshoptDecoder)
+      const environment = await loader.loadAsync(
+        `${ASSET_ROOT}orchard_environment.glb?v=${DETAIL_ASSET_VERSION}`)
       if (disposed) { disposeObject(environment.scene); return }
       environment.scene.traverse(obj => {
         if (!obj.isMesh) return
@@ -622,8 +625,16 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       const quaternion = new THREE.Quaternion()
       const scale = new THREE.Vector3()
       const euler = new THREE.Euler()
+      // 5 个变体共用同一套外部贴图；先加载 01 号变体让 7 张贴图进入 HTTP 缓存，
+      // 其余变体再并行加载，避免冷启动时并发重复拉取共享贴图。
+      const variantGltfs = new Map()
+      variantGltfs.set(VARIANTS[0], await loader.loadAsync(
+        `${ASSET_ROOT}mango_variant_${VARIANTS[0]}.glb?v=${DETAIL_ASSET_VERSION}`))
+      const restGltfs = await Promise.all(VARIANTS.slice(1).map(variant => loader.loadAsync(
+        `${ASSET_ROOT}mango_variant_${variant}.glb?v=${DETAIL_ASSET_VERSION}`)))
+      restGltfs.forEach((gltf, index) => variantGltfs.set(VARIANTS[index + 1], gltf))
       await Promise.all(VARIANTS.map(async (variant, index) => {
-        const gltf = await loader.loadAsync(`${ASSET_ROOT}mango_variant_${variant}.glb`)
+        const gltf = variantGltfs.get(variant)
         const sourceMeshes = []
         gltf.scene.traverse(obj => { if (obj.isMesh) sourceMeshes.push(obj) })
         if (!sourceMeshes.length) throw new Error(`树木变体 ${variant} 没有网格`)
@@ -631,6 +642,18 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
         for (const sourceMesh of sourceMeshes) {
           // 一个 glTF mesh 可能拆成树干/枝叶等多个 primitive，必须全部实例化。
           sourceMesh.updateWorldMatrix(true, false)
+          // meshopt/KHR_mesh_quantization 的 POSITION 是归一化 Int16；applyMatrix4 只能写浮点，
+          // 必须先把量化坐标还原成 Float32，否则会被截断成错误树形。
+          const positionAttr = sourceMesh.geometry.getAttribute('position')
+          if (positionAttr?.normalized) {
+            const positions = new Float32Array(positionAttr.count * 3)
+            for (let vertex = 0; vertex < positionAttr.count; vertex += 1) {
+              positions[vertex * 3] = positionAttr.getX(vertex)
+              positions[vertex * 3 + 1] = positionAttr.getY(vertex)
+              positions[vertex * 3 + 2] = positionAttr.getZ(vertex)
+            }
+            sourceMesh.geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
+          }
           sourceMesh.geometry.applyMatrix4(sourceMesh.matrixWorld)
           if (disposed) return
           const materialName = Array.isArray(sourceMesh.material)
@@ -935,24 +958,32 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
         return grass
       }
       let grassLayer = null
-      loadGrassOverlay().then(grass => {
-        if (disposed) {
-          disposeObject(grass)
-          return
-        }
-        if (fullTerrain) {
-          // v2 完整地形已提供连续草材质；旧 82m 圆网格只保留草叶，隐藏圆边界。
-          grass.children.forEach(child => {
-            if (!child.isInstancedMesh) child.visible = false
-          })
-        }
-        scene.add(grass)
-        grassLayer = grass
-        grass.visible = !overviewView
-        container.dataset.grassOverlay = 'loaded'
-      }).catch(() => {
-        if (!disposed) container.dataset.grassOverlay = 'unavailable'
-      })
+      let grassRequested = false
+      const ensureGrassOverlay = () => {
+        if (grassRequested || disposed) return
+        grassRequested = true
+        container.dataset.grassOverlay = 'loading'
+        loadGrassOverlay().then(grass => {
+          if (disposed) {
+            disposeObject(grass)
+            return
+          }
+          if (fullTerrain) {
+            // v2 完整地形已提供连续草材质；旧 82m 圆网格只保留草叶，隐藏圆边界。
+            grass.children.forEach(child => {
+              if (!child.isInstancedMesh) child.visible = false
+            })
+          }
+          scene.add(grass)
+          grassLayer = grass
+          grass.visible = !overviewView
+          container.dataset.grassOverlay = 'loaded'
+        }).catch(() => {
+          if (!disposed) container.dataset.grassOverlay = 'unavailable'
+        })
+      }
+      // 总览首屏不拉近景草叶 JSON；切入非总览视角时由 ensureGrassOverlay 按需加载。
+      container.dataset.grassOverlay = 'deferred'
 
       // 新清单缺失/损坏时 layout=null，继续显示旧 4 个 site。
       if (disposed) {
@@ -1067,7 +1098,9 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
       scene.add(infrastructure)
       if (layout.v3) {
         const dockUrl = `${ASSET_ROOT}${layout.dockAsset?.asset || 'mangfei_dual_dock_open_optimized.glb'}?v=${DETAIL_ASSET_VERSION}`
-        new GLTFLoader().loadAsync(dockUrl).then(gltf => {
+        const dockLoader = new GLTFLoader()
+        dockLoader.setMeshoptDecoder(MeshoptDecoder)
+        dockLoader.loadAsync(dockUrl).then(gltf => {
           if (disposed) { disposeObject(gltf.scene); return }
           const template = gltf.scene
           template.traverse(obj => {
@@ -1462,6 +1495,7 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
           setViewMode('overview')
           setQuality('smooth')
         }
+        if (!overviewView) ensureGrassOverlay()
         controls.update()
         if (frame % 2 === 0) {
           const width = container.clientWidth || 800
@@ -1537,6 +1571,7 @@ export default function LiveOrchardScene({ status, fleet, track, missionData, st
         overviewView = mode === 'overview' || mode === 'roads' || mode === 'top'
         zoneFocusView = String(mode).startsWith('zone:')
         setQuality(overviewView ? 'smooth' : 'high')
+        if (!overviewView) ensureGrassOverlay()
         if (mode === 'overview' || mode === 'roads') {
           camera.position.copy(overviewTarget).addScaledVector(overviewDirection, overviewFitDistance)
           controls.target.copy(overviewTarget)

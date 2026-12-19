@@ -1,0 +1,394 @@
+{
+  "schema": "mango-3d-perf-round2-v1",
+  "date": "2026-12-20",
+  "git_base": "79f3807",
+  "measurement": {
+    "harness": "headless Google Chrome 157.0.8103.38 (--headless=new, SwiftShader software WebGL), fresh profile per run, cold cache; Node 22 CDP Network.total bytes; local mock static server mirroring server.py gzip/cache-control",
+    "route": "/orchard (默认“三维场景”页签, OrchardLiveTab -> LiveOrchardScene)",
+    "viewports": [
+      "1366x768 dpr=1 desktop",
+      "390x844 dpr=1 mobile"
+    ],
+    "scene_ready_definition": "treeCount=4921 且完整地形/4 双舱/M300 精细模型加载完成且 loading 遮罩消失；优化版总览首屏 grassOverlay=deferred（不请求 grass_near_home.json）",
+    "baseline_ready_ms_runs": {
+      "1366x768": [
+        2921,
+        2940,
+        2842
+      ],
+      "390x844": [
+        2193,
+        2108,
+        2242
+      ]
+    },
+    "optimized_ready_ms_runs": {
+      "1366x768": [
+        4714,
+        2619,
+        2686
+      ],
+      "390x844": [
+        1996,
+        3355,
+        2037
+      ]
+    },
+    "note": "localhost+SwiftShader 下就绪时间主要受 CPU 解码/软件光栅波动影响；场景传输量从 23.603 MiB 降到 12.447 MiB（-47.3%），首次加载体积目标 <20 MiB 已达成。"
+  },
+  "before": {
+    "total_bytes": 24749347,
+    "total_mib": 23.603,
+    "ready_ms_median": {
+      "1366x768": 2921,
+      "390x844": 2193
+    },
+    "ready_ms_single": {
+      "1366x768": 2918,
+      "390x844": 2145
+    },
+    "requests_count": 91,
+    "top_assets": [
+      {
+        "url": "/live-orchard/m300_animated.glb?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 6396027,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/orchard_environment.glb",
+        "bytes": 4516871,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mangfei_dual_dock_open_optimized.glb?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 3834495,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mango_variant_03.glb",
+        "bytes": 1363403,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mango_variant_01.glb",
+        "bytes": 1354391,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/grass_ground_nor_gl_1k.jpg?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 1310696,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mango_variant_02.glb",
+        "bytes": 1148047,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mango_variant_04.glb",
+        "bytes": 1135779,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mango_variant_05.glb",
+        "bytes": 1072619,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/grass_near_home.json?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 839271,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/paths_v4.json?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 361619,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/grass_ground_rough_1k.jpg?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 328369,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/grass_ground_diff_1k.jpg?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 302186,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/tree_instances.json",
+        "bytes": 212883,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/terrain_full.json?v=orchard-v6-20261219-meshopt-gzip",
+        "bytes": 178904,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/assets/three-BtCAaDxU.js",
+        "bytes": 176495,
+        "content_encoding": "gzip"
+      }
+    ]
+  },
+  "after": {
+    "total_bytes": 13051600,
+    "total_mib": 12.447,
+    "saved_bytes": 11697747,
+    "reduction_percent": 47.26,
+    "ready_ms_median": {
+      "1366x768": 2686,
+      "390x844": 2037
+    },
+    "ready_ms_single": {
+      "1366x768": 2948,
+      "390x844": 3362
+    },
+    "requests_count": 93,
+    "top_assets": [
+      {
+        "url": "/live-orchard/m300_animated.glb?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 6396027,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/grass_ground_nor_gl_1k.jpg?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 1310696,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/orchard_environment.glb?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 1104327,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/mangfei_dual_dock_open_optimized.glb?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 1012755,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/textures/mango/bark_normal.jpg",
+        "bytes": 425642,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/paths_v4.json?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 361619,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/grass_ground_rough_1k.jpg?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 328369,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/grass_ground_diff_1k.jpg?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 302186,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/textures/mango/bark_albedo.jpg",
+        "bytes": 280031,
+        "content_encoding": ""
+      },
+      {
+        "url": "/live-orchard/tree_instances.json",
+        "bytes": 212883,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/terrain_full.json?v=orchard-v7-20261220-shared-tex-meshopt",
+        "bytes": 178904,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/assets/three-BtCAaDxU.js",
+        "bytes": 176495,
+        "content_encoding": "gzip"
+      },
+      {
+        "url": "/live-orchard/textures/mango/foliage_albedo.png",
+        "bytes": 133735,
+        "content_encoding": ""
+      }
+    ],
+    "dataset_1366": {
+      "treeCount": "4921",
+      "renderedTreeCount": "4921",
+      "fullTerrainTriangles": "4284",
+      "dualDockLoaded": "user_glb_4_instances",
+      "dualDockCount": "4",
+      "detailedDrone": "m300_loaded_8",
+      "grassOverlay": "deferred",
+      "overviewTreePoints": "4921"
+    },
+    "grass_on_demand": {
+      "initial_overview_requests_grass_json": false,
+      "fastclose_click_extra_bytes": 843572,
+      "fastclose_grass_ready_after_click_ms": 303,
+      "note": "点击“机群近景”后按需请求 grass_near_home.json(gzip) 并显示草叶层；带完整树的软件渲染下主线程阻塞使该计时变长，fastclose 隐藏树/无人机后测得 303 ms"
+    }
+  },
+  "asset_sizes": [
+    {
+      "file": "mango_variant_01.glb",
+      "before": 1354204,
+      "after": 69004
+    },
+    {
+      "file": "mango_variant_02.glb",
+      "before": 1147860,
+      "after": 52584
+    },
+    {
+      "file": "mango_variant_03.glb",
+      "before": 1363216,
+      "after": 70144
+    },
+    {
+      "file": "mango_variant_04.glb",
+      "before": 1135592,
+      "after": 68540
+    },
+    {
+      "file": "mango_variant_05.glb",
+      "before": 1072432,
+      "after": 50432
+    },
+    {
+      "file": "textures/mango/* (7 shared images, 新增)",
+      "before": 0,
+      "after": 1136341
+    },
+    {
+      "file": "orchard_environment.glb",
+      "before": 4516684,
+      "after": 1104140
+    },
+    {
+      "file": "mangfei_dual_dock_open_optimized.glb",
+      "before": 3834308,
+      "after": 1012568
+    },
+    {
+      "file": "m300_animated.glb",
+      "before": 6395840,
+      "after": 6395840,
+      "note": "上一轮 79f3807 已 meshopt 压缩，本轮未改"
+    },
+    {
+      "file": "grass_near_home.json (gzip)",
+      "before": 839271,
+      "after": 0,
+      "note": "总览首屏不加载；进入非总览视角后按需 0.80 MiB"
+    }
+  ],
+  "measures": [
+    {
+      "id": "trees_instancing",
+      "status": "verified_already",
+      "detail": "4,921 株已按 5 个共享变体使用 THREE.InstancedMesh（每变体按 primitive 实例化，树冠两层），渲染计数 dataset.treeCount/renderedTreeCount=4921；无需改造"
+    },
+    {
+      "id": "tree_glb",
+      "status": "implemented",
+      "detail": "5 个变体抽出完全相同的 7 张贴图（字节哈希一致，无损）到 textures/mango/ 由浏览器缓存共享一次；几何用 gltf-transform meshopt(medium) 压缩；JS 侧 GLTFLoader 统一 setMeshoptDecoder，并在 applyMatrix4 前把 KHR_mesh_quantization 的归一化 Int16 POSITION 还原为 Float32"
+    },
+    {
+      "id": "environment_glb",
+      "status": "implemented",
+      "detail": "12 张贴图降采样 2048→1024 / 1024→512 并 JPEG q3 重编码（4.31→1.05 MiB）；几何仅 5,209 顶点未再压缩"
+    },
+    {
+      "id": "dock_glb",
+      "status": "implemented",
+      "detail": "mangfei_dual_dock_open_optimized.glb dedup/prune/quantize + EXT_meshopt_compression（3.66→0.97 MiB）；dock loader 接 MeshoptDecoder；drone_layout_v3.json sha256 同步更新"
+    },
+    {
+      "id": "grass_json_textures",
+      "status": "partially_implemented",
+      "detail": "grass_near_home.json 改为切入非总览视角后按需加载（首屏省 0.80 MiB gzip）；草地 3 张贴图同时被首屏地形材质使用，不能后置，保留首屏加载"
+    },
+    {
+      "id": "terrain_json_chunking",
+      "status": "skipped",
+      "detail": "terrain_full.json gzip 后仅 178,904 B (0.17 MiB)，且首屏用于完整地形网格与相机适配；分块收益极小并会引入接缝/相机适配复杂度，跳过"
+    },
+    {
+      "id": "ktx2",
+      "status": "skipped",
+      "detail": "需要 KTX2Loader + basis transcoder WASM，并增加 GPU 格式兼容分支；现有 JPEG 贴图降采样+共享已达标，收益/风险不划算"
+    },
+    {
+      "id": "draco",
+      "status": "skipped",
+      "detail": "Three MeshoptDecoder 已接入且 meshopt 与现有管线一致；Draco 需额外外部解码器，压缩率无优势"
+    },
+    {
+      "id": "collision_separation",
+      "status": "verified_already",
+      "detail": "网页仅加载 live-orchard 展示 GLB/JSON；碰撞网格（206,682 三角形、178 个 96m chunk）只存在于 Gazebo world/manifest 记录，不在 public/live-orchard，也未在 LiveOrchardScene 中引用，展示侧不加载碰撞网格"
+    },
+    {
+      "id": "m300",
+      "status": "verified_already",
+      "detail": "79f3807 已对 M300 做 meshopt high 压缩（51.66MB→6.10 MiB）并保留 888,380 三角形与 4 段动画；本轮不再减面以保持近景外观"
+    }
+  ],
+  "visual_checks": {
+    "1366x768_overview": {
+      "ssim": 0.999911,
+      "psnr_db": 62.36
+    },
+    "390x844_overview": {
+      "ssim": 0.999992,
+      "psnr_db": 78.67
+    },
+    "1366x768_close_trees": {
+      "ssim": 0.999669,
+      "psnr_db": 54.15
+    },
+    "1366x768_zone_dock": {
+      "ssim": 0.999953,
+      "psnr_db": 56.68
+    },
+    "1366x768_fastclose_env": {
+      "ssim": 0.999995
+    },
+    "note": "所有对比图均为同一 headless Chrome 配置、同一离线 SITL 状态（connected=false）下截图；close/zone 图隐藏无人机层以避免 SwiftShader 渲染 8×888k 三角形卡死（M300 本轮未改）。"
+  },
+  "screenshots": {
+    "before_1366x768": "源码/results/3d_perf_round2/before_1366x768.png",
+    "after_1366x768": "源码/results/3d_perf_round2/after_1366x768.png",
+    "before_390x844": "源码/results/3d_perf_round2/before_390x844.png",
+    "after_390x844": "源码/results/3d_perf_round2/after_390x844.png",
+    "before_1366x768_close": "源码/results/3d_perf_round2/before_1366x768_close.png",
+    "after_1366x768_close": "源码/results/3d_perf_round2/after_1366x768_close.png",
+    "before_1366x768_zone": "源码/results/3d_perf_round2/before_1366x768_zone.png",
+    "after_1366x768_zone": "源码/results/3d_perf_round2/after_1366x768_zone.png"
+  },
+  "post_rebase": {
+    "note": "本分支变基到 push 前的最新 origin/main（747ec89，其他任务新增实验导入/运行模式条）后重新构建并复测；3D 场景仍正常加载，总传输量含新增前端 JS 约 +14~34 KB，仍 <20 MiB。",
+    "remote_main": "747ec89",
+    "1366x768": {
+      "total_bytes": 13066330,
+      "total_mib": 12.461,
+      "ready_at_ms": 4958,
+      "error": null,
+      "dataset_tree_count": "4921",
+      "grass_overlay": "deferred"
+    },
+    "390x844": {
+      "total_bytes": 13087263,
+      "total_mib": 12.481,
+      "ready_at_ms": 1971,
+      "error": null,
+      "dataset_tree_count": "4921",
+      "grass_overlay": "deferred"
+    },
+    "screenshots": [
+      "源码/results/3d_perf_round2/after_rebased_main_1366x768.png",
+      "源码/results/3d_perf_round2/after_rebased_main_390x844.png"
+    ]
+  }
+}
