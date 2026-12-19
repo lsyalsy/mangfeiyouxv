@@ -2,7 +2,7 @@
 
 > 用途：为后续接手的 Agent（含 AI 编码/文档助手）与人提供一次性可读的项目全貌、硬约束与文档口径，避免重复翻阅 docx。
 > 维护：项目结构或口径变化时同步更新本文件；细节以《芒飞有序_技术方案.docx》为准。
-> 最后更新：2026-12-15（新增本机测试登录读取约定；正式 MySQL 与迁移状态见第 14 节，历史正文保留当时决策语境）
+> 最后更新：2026-12-20（回写低成本混合云上线状态与实验平台：线上 commit 3032f17、部署路径 `/opt/mango-orchard/app`、80/8787 双入口、3D 首载实测 12.45 MiB、监控/回滚与未完成项见第 15 节；历史正文保留当时决策语境）
 
 ---
 
@@ -19,7 +19,8 @@
 | 经费 | 2.0 万元（不采购无人机整机） |
 | 交付底线 | 软件在环（Gazebo + PX4 SITL）为主线，硬件在环（一块 Pixhawk + 基础传感器）本期实施，实机不做 |
 | 场景规模 | 约 100 亩、约 4000 株（3300~5500），单株粒度 |
-| 评价指标 | 覆盖、沉积、最小间隔（碰撞）、任务时延、作业时间（原“四项指标”口径待与技术方案统一） |
+| 线上运行 | 阿里云 ECS 2 核 4 GB；线上 commit `3032f17`；部署路径 `/opt/mango-orchard/app`；80/8787 双入口（Nginx gzip + 缓存、4 GB swap、日志限额、systemd 限制、每 5 分钟监控）；3D 页首载实测 12.45 MiB；HTTPS 缺域名未配置（详见第 15 节） |
+| 评价指标 | 覆盖、沉积、最小间隔（碰撞）、任务时延、作业时间（其中 COV/DEP/DLY/TIM 四类口径待定，SEP 按 5 m 冲突阈值已实现） |
 | 结题成果 | 学科竞赛 + 学术论文 + 攀西芒果园落地应用（三项齐备） |
 | 前期成果 | 2026 年四川省大学生低空技术创新挑战赛省级一等奖 |
 
@@ -247,6 +248,9 @@ DEM 源：ALOS PALSAR RTC 12.5 m（优先）／Copernicus GLO-30、ALOS AW3D30�
 | `项目设计文档/Word/芒飞有序_项目规划书.docx` | 叙述性内容最全：主线、创新点 4 条、进度、预期成果、图 1；无修订说明/变化表/红色标注；**已删“团队分工”整节（待立项后确认），风险节顺延为十一、表 7**；封面与表 1 已填负责人、成员、双导师、学院新名。2026-12-14 已同步 suspected_spray15 技术要点，仅 document.xml 变化，OOXML 校验通过；未完成逐页渲染，PDF 未同步 |
 | `项目设计文档/图/` | 图资产：`技术路线图.drawio`（源文件）、`技术路线图.png`（带图内标题原图）、`技术路线图_嵌入版.png`（嵌入三份文档用，已裁标题）、`数据实体关系图.drawio`（七域 17 实体 ER 卡片）、`数据实体关系图.png`（同版式渲染，已裁标题，供 Word 嵌入） |
 | `项目设计文档/芒飞有序_数据模型Schema.md` | **数据模型（2026-11-15）**：17 个实体、SQLite 10 表 DDL（已跑通并验证 CHECK）、事件库/航路图/调度方案三套 JSON、ID 编码、五类指标代码（COV/DEP/SEP/DLY/TIM）；与申报书研究内容 5 项、技术方案章节做了映射 |
+| `低成本混合云部署与弹性算力实施方案.md` | 2026-12-20 落地并回写（v1.1）：三节点分工、2C4G 预算（非实测）、3D 首载实测 12.45 MiB、Nginx gzip/缓存、4 GB swap、日志限额、systemd 限制、每 5 分钟监控、80/8787 双入口、实验导入与三模式、未完成项（§9.3） |
+| `源码/experiments/`、`notebooks/colab/` | 统一实验格式（6 份 schema、校验脚本、20 项单测、示例任务/结果）与 7 个可独立运行 Colab 笔记本（无 GPU 自动 CPU 降级；02 只做 Gazebo 能力探测；06 标准化导出）；平台已接入 `/experiments` 与 `/api/experiments/import` |
+| `项目设计文档/芒飞有序_指标口径缺口说明.md` | 2026-12-19：COV/DEP/DLY/TIM 四类指标公式/阈值/输入数据缺口清单（SEP 已按 5 m 冲突阈值实现），未定前不计算、不填模拟值 |
 | `AGENTS.md`（项目根目录） | 工作区常驻规则：画图默认 draw.io、archify 仅用于成品页/可分享交付；文档口径与归档约定 |
 | `源码/` | 阶段一工程代码包（2026-12-04）：事件库 v1（30 组/3676 条，含 manifest 与校验报告）、ROS 2 注入器（time/pose/manual）、DEM→Gazebo heightmap 管线与场景校验、S0~S5 性能基线套件、WSL2/ROS 2 Jazzy/PX4 安装与阶段一验收脚本；用法见 `源码/README.md` |
 | `源码/scene/showcase/` | 2026-12-11 新增程序化静态展示样地：34×28 m、12 株展示树、CC0 草地/土壤/树皮材质、停机坪与示意四旋翼；含可复现 Blender 脚本、BLEND（贴图已打包）、GLB（贴图内嵌）和 1800×1400 渲染图。**非真实 DEM、非真实果园复刻、未连接 Gazebo/PX4/ROS，不属于正式 4000 株场景或株级属性表** |
@@ -318,3 +322,42 @@ DEM 源：ALOS PALSAR RTC 12.5 m（优先）／Copernicus GLO-30、ALOS AW3D30�
 | 2026-12-11 | WSL Ubuntu-24.04 已导入 `D:\WSL\Ubuntu-24.04`；ROS 2 Jazzy、Gazebo Harmonic 8.16.0、PX4 v1.15.2、px4_msgs v1.15.2、uXRCE Agent 2.4.2 打通。ext4 工作区为 `/home/mango/mango_ros_ws` 与 `/home/mango/PX4-Autopilot`。单机四航点/RTL/落地/disarm、空中控制器重启、注入器 time/pose 有实测；S0/S1/S2 各 300 s 静态 RTF PASS；双机/三机命名空间、DDS/MAVLink 端口和只读桥接隔离 PASS，多机起飞/协同未验证。详见 `源码/results/wsl_runtime_handoff.json` 与 `midterm_offline_status.json` |
 | 2026-12-11 | 阶段一收尾：统一报告只由实际证据驱动，DEM 元数据/结构检查、ULog+COMPLETE、三机 sysid/桥接样本、benchmark clock/completed/有效样本均有负向测试；Windows/WSL 最终 155 tests OK。性能口径改为“无 Arm 请求的无头静态采集，未直接观测 arming”，不得写“已核实未解锁”或外推飞行/GUI RTF。README/项目记忆/ROS 包描述已同步；正式 Word 与哈希清单中登记的同名副本（含旧版存档）均未覆盖，权威报送版和疑似旧句同步仍待用户确认。真实样地/坐标配准、HITL、点云/图库、多机飞行与 S3—S5 不解除 |
 | 2026-12-13 | 正式 MySQL 3306 已完成空库初始化：`MySQL80` Running、8.0.44；`mango_orchard` 原不存在，现 21 表、16 外键、21 主键、10 唯一键校验通过；`mango_app`@`localhost` 仅 DML，密码随机生成并仅存入被忽略且 ACL 限当前用户的 `源码/platform/mysql.env.local.cmd`；Web `admin` 已创建。8787 健康检查、真实登录、用户/审计/bootstrap、退出及会话撤销 PASS。root 密码通过本机 UAC+GUI 重置；密码不得进入对话/argv/报告。**同日后续：正式 SQLite 迁移已完成，plot=1/tree=4000/event=3676，差异 0、源哈希不变、重跑 ALREADY_MIGRATED；迁移前备份恢复新库 PASS，迁移后备份完成但第二次恢复未执行；正式 MQTT persist_mysql 及独立 18831 Broker→桥接→3306 的 QoS1 重复消息 E2E 均 PASS 并清理（故障 outbox 时序/真实 ESP32 未测），10 页面真实登录浏览无控制台错误；events/out 30 组校验通过（153 条既定诱饵误判 WARN）**。未导入 Token/飞行会话/MQTT spool。Word 正式副本疑似在 `项目设计文档/Word/`，根目录仍有旧主线文件，尚未移动；新版规划书/技术方案“疑似不改喷量”与 suspected_spray15 冲突，待用户确认权威副本后再改，不得擅覆盖。当前状态以 `.trae/specs/mysql-multiuser-platform/formal_db_blocked.md` 为准，历史 review/tasks 中“当时 blocked/未验证”不改写 |
+| 2026-12-20 | 低成本混合云方案落地与线上回写：线上 commit `3032f17`，部署路径 `/opt/mango-orchard/app`，80/8787 双入口，Nginx gzip/缓存、4 GB swap、日志限额、systemd 限制、每 5 分钟监控；3D 页首载实测 12.45 MiB（替代 23.6 MiB 口径）；平台实验导入与三模式页面落地，示例标注见第 15 节；仍未完成：Colab GPU 未验、Gazebo GPU 不可用、HTTPS 缺域名、COV/DEP/DLY/TIM 四类指标口径待定、两个证据文件缺失 |
+
+---
+
+## 15 线上部署与实验平台状态（2026-12-20 回写）
+
+> 本节只记录回写时的线上事实与未完成项；不修改代码或服务器。旧版“未部署/待验收”表述在不涉及本节的历史正文中保留当时语境，当前口径以本节与《低成本混合云部署与弹性算力实施方案.md》v1.1 为准。
+
+### 15.1 线上运行信息
+
+| 项 | 当前值 |
+|---|---|
+| 线上 commit | `3032f17`（完整 `3032f17dd0888675d19ce03647f106c8a2f4526e`） |
+| 部署路径 | `/opt/mango-orchard/app` |
+| 入口 | **80 / 8787 双入口**（80 经 Nginx；8787 为平台服务入口）；当前为 HTTP，HTTPS 缺域名未配置 |
+| Nginx | gzip 压缩 + 静态缓存已启用 |
+| 内存/进程 | 4 GiB swap 已配置；systemd 资源限制；日志限额/轮转；均以线上配置为准 |
+| 监控 | 每 5 分钟监控（服务健康/资源状态记录；告警渠道与阈值以线上配置为准） |
+| 3D 页资源体积 | **首载实测 12.45 MiB**（替代原 23.6 MiB 估算口径）；当前仓库 `public/live-orchard` 约 31 MiB（含历史版本），`dist` 既有口径约 16.6 MB；Gazebo/网格/大型 3D 资源不上 ECS |
+| 回滚方式 | 在 `/opt/mango-orchard/app` 回退到上一已验证 commit（当前线上 `3032f17`），重启 systemd 托管的平台服务并重载 Nginx；数据库/数据变更须先备份再按备份恢复，**不随代码回滚自动回退**；具体服务名与命令以线上 unit 配置为准；回滚后复验 80/8787、3D 首载、`/api/health`、`/experiments` 与监控日志 |
+
+### 15.2 实验平台与示例实验标注
+
+- 平台已落地：`/experiments`“实验与回放”页面；`POST /api/experiments/import`（服务器目录或 `.zip`，需编辑者/管理员 + CSRF）；校验通过后归档到 `源码/results/experiments/<task_id>/<run_id>/`（含 `validation_report.json`、`import_meta.json`）；只读接口 `GET /api/experiments`、详情、下载与 `GET /api/runtime-mode`。
+- 三种运行模式：顶部模式栏区分“实时仿真 / 历史回放 / 离线实验”；历史回放强制显示“历史回放（非实时/只读）”与 `replay_notice`/`replay_source`，只读不下发控制指令，不与实时遥测混流；计算节点不可达时显示降级说明，不生成假遥测。
+- 示例实验标注：
+  - 离线示例 `TASK-20261220-PLANNING-001 / RUN-20261220-PLANNING-001`：`execution_mode=offline_experiment`、`data_scope=synthetic_demo`、`degraded_to_cpu=true`，显示“离线实验（非实时）· 合成路径规划演示”；仅格式/流程演示，不代表真实果园、飞行或识别精度。
+  - 历史回放示例 `TASK-20261219-REPLAY-001 / RUN-20261219-REPLAY-001`：`execution_mode=historical_replay`、`is_historical_replay=true`，强制显示“历史回放（非实时/只读）”。
+- 验证证据：`源码/results/experiment_platform_verification_20261220.json`（本地真实 `server.py` 路由 + 构建前端；MySQL/登录/实时网关用演示桩替代，未连接远程服务器；6 组视口/状态通过；44 项 Python 单测 OK、6 项 Node 测试通过、Vite 构建成功）。
+
+### 15.3 仍未完成项（不得写成已完成）
+
+| 项 | 状态与边界 | 后续动作 |
+|---|---|---|
+| Colab 真实 GPU | **未验**：7 个笔记本已在本地无 GPU 环境通过（CPU 自动降级、导出与校验），但未在真实 Colab GPU 会话运行 | 用 Google 账号运行 00/02/03/06，记录 GPU 型号、降级状态、耗时与导出校验 |
+| Gazebo GPU | **不可用**：02 号探测结论为不可用（无可用 GPU/Gazebo GPU 渲染路径），不承诺云端跑 Gazebo | 实时仿真继续以本地 RTX 4060 + WSL 为兜底；不在 ECS/Colab 强推 Gazebo |
+| HTTPS | **缺域名**：当前 80/8787 仅 HTTP，未配置 TLS 证书 | 域名与证书到位后配 Nginx TLS、HTTP→HTTPS 跳转与安全 Cookie；在此之前不把公网 HTTP 当生产安全形态 |
+| 四类指标口径 | **待定**：`COV` 覆盖、`DEP` 沉积、`DLY` 任务时延、`TIM` 作业时间的公式/阈值/子指标存储未定；`SEP` 最小间隔已按 5 m 冲突阈值实现 | 按 `项目设计文档/芒飞有序_指标口径缺口说明.md` 逐项确认后再计算，禁止先填模拟“实测值”或写入 `metric_result` |
+| 两个证据文件缺失 | `源码/results/orchard_live/evidence/orchard_v2_tree_audit.json` 与 `源码/results/orchard_live/evidence/display_rotor_samples_final_r3_bound.json` 缺失，导致 `test_collision_guard` 1 项错误、Node 遥测测试 1 项失败（见 `云端运行交接.md` §10.3/§11） | 从本机完整包补齐约 12.5 MB 证据目录后重跑相关测试；云端不生成占位 JSON |
