@@ -1,0 +1,12 @@
+[Unit]
+Description=Sample Mango Orchard resource/health every 5 minutes
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=5min
+AccuracySec=30s
+Persistent=true
+Unit=mango-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,111 @@
+{
+  "screenshots": [
+    {
+      "file": "01_login_8787.png",
+      "bytes": 86859
+    },
+    {
+      "file": "01_dashboard_8787.png",
+      "bytes": 223077
+    },
+    {
+      "file": "01_orchard3d_8787.png",
+      "bytes": 238446
+    },
+    {
+      "file": "02_login_80.png",
+      "bytes": 86859
+    },
+    {
+      "file": "02_dashboard_80.png",
+      "bytes": 223078
+    },
+    {
+      "file": "02_orchard3d_80.png",
+      "bytes": 238495
+    }
+  ],
+  "runs": {
+    "80": {
+      "base": "http://8.210.39.250",
+      "checks": {
+        "login_text": true,
+        "login_stylesheets": 1,
+        "dashboard_ok": true,
+        "scene_wait_s": 58,
+        "scene_state": {
+          "loading": false,
+          "error": null,
+          "canvas": "660x680",
+          "datasets": null
+        }
+      },
+      "live_orchard": {
+        "total": 17,
+        "non200": [],
+        "urls": [
+          "/scene-assets/orchard_overview.webp [200]",
+          "/live-orchard/drone_layout_v3.json [200]",
+          "/live-orchard/paths_v4.json [200]",
+          "/live-orchard/orchard_environment.glb [200]",
+          "/live-orchard/terrain_full.json [200]",
+          "/live-orchard/grass_ground_diff_1k.jpg [200]",
+          "/live-orchard/grass_ground_nor_gl_1k.jpg [200]",
+          "/live-orchard/grass_ground_rough_1k.jpg [200]",
+          "/live-orchard/tree_instances.json [200]",
+          "/live-orchard/mango_variant_01.glb [200]",
+          "/live-orchard/mango_variant_03.glb [200]",
+          "/live-orchard/mango_variant_02.glb [200]",
+          "/live-orchard/mango_variant_04.glb [200]",
+          "/live-orchard/mango_variant_05.glb [200]",
+          "/live-orchard/grass_near_home.json [200]",
+          "/live-orchard/mangfei_dual_dock_open_optimized.glb [200]",
+          "/live-orchard/m300_animated.glb [200]"
+        ]
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    "8787": {
+      "base": "http://8.210.39.250:8787",
+      "checks": {
+        "login_text": true,
+        "login_stylesheets": 1,
+        "dashboard_ok": true,
+        "scene_wait_s": 4,
+        "scene_state": {
+          "loading": false,
+          "error": null,
+          "canvas": "660x680",
+          "datasets": null
+        }
+      },
+      "live_orchard": {
+        "total": 17,
+        "non200": [],
+        "urls": [
+          "/scene-assets/orchard_overview.webp [200]",
+          "/live-orchard/drone_layout_v3.json [200]",
+          "/live-orchard/paths_v4.json [200]",
+          "/live-orchard/orchard_environment.glb [200]",
+          "/live-orchard/terrain_full.json [200]",
+          "/live-orchard/grass_ground_diff_1k.jpg [200]",
+          "/live-orchard/grass_ground_nor_gl_1k.jpg [200]",
+          "/live-orchard/grass_ground_rough_1k.jpg [200]",
+          "/live-orchard/tree_instances.json [200]",
+          "/live-orchard/mango_variant_01.glb [200]",
+          "/live-orchard/mango_variant_02.glb [200]",
+          "/live-orchard/mango_variant_03.glb [200]",
+          "/live-orchard/mango_variant_04.glb [200]",
+          "/live-orchard/mango_variant_05.glb [200]",
+          "/live-orchard/grass_near_home.json [200]",
+          "/live-orchard/mangfei_dual_dock_open_optimized.glb [200]",
+          "/live-orchard/m300_animated.glb [200]"
+        ]
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  },
+  "errors": []
+}

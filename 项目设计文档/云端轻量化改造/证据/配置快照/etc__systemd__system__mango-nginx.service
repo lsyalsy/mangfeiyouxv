@@ -1,0 +1,17 @@
+[Unit]
+Description=Mango Orchard standalone nginx gateway (port 80)
+After=network.target mango-orchard.service
+Wants=mango-orchard.service
+
+[Service]
+Type=simple
+ExecStartPre=/usr/sbin/nginx -t -q -c /etc/mango-orchard/nginx-standalone.conf
+ExecStart=/usr/sbin/nginx -c /etc/mango-orchard/nginx-standalone.conf -g 'daemon off;'
+ExecReload=/bin/kill -s HUP $MAINPID
+Restart=always
+RestartSec=2
+MemoryMax=64M
+LimitNOFILE=4096
+
+[Install]
+WantedBy=multi-user.target

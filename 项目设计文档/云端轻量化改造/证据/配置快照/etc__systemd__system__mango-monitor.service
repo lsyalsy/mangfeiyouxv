@@ -1,0 +1,10 @@
+[Unit]
+Description=Mango Orchard lightweight resource/health monitor
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/mango-monitor.sh
+User=root
+Nice=10
+MemoryMax=32M
