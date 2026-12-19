@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mangfeiyouxv.local/experiments/schema/trajectories.schema.json",
+  "title": "芒飞有序 · 实验结果轨迹 trajectories.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "run_id",
+    "coordinate_frame",
+    "unit",
+    "trajectories"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "coordinate_frame": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "坐标系说明，如 local_enu / synthetic_grid"
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 16,
+      "description": "坐标单位，默认 m"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "trajectories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["uav_id", "points"],
+        "properties": {
+          "uav_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["t", "x", "y", "z"],
+              "properties": {
+                "t": {"type": "number"},
+                "x": {"type": "number"},
+                "y": {"type": "number"},
+                "z": {"type": "number"},
+                "yaw": {"type": "number"},
+                "vx": {"type": "number"},
+                "vy": {"type": "number"},
+                "vz": {"type": "number"},
+                "phase": {"type": "string", "maxLength": 64}
+              }
+            }
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+[2026-12-20T00:00:00+08:00] INFO  experiment start task_id=TASK-20261220-PLANNING-001 run_id=RUN-20261220-PLANNING-001
+[2026-12-20T00:00:00+08:00] WARN  未检测到可用 GPU：已自动降级为 CPU 模式，任务继续执行
+[2026-12-20T00:00:01+08:00] INFO  scene=demo_synthetic_40m_v1 grid=21x21 cell=2.0m obstacles=93 seed=20261220
+[2026-12-20T00:00:01+08:00] INFO  algorithm=astar_grid_demo reached=True path_points=33 length_m=64.0
+[2026-12-20T00:00:02+08:00] INFO  experiment completed (synthetic demo, not a real orchard result)

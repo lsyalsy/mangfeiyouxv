@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-20261220-PLANNING-001",
+  "task_type": "path_planning",
+  "scene_version": "demo_synthetic_40m_v1",
+  "tree_count": 20,
+  "uav_count": 1,
+  "algorithm": "astar_grid_demo",
+  "random_seed": 20261220,
+  "execution_mode": "offline_experiment",
+  "created_at": "2026-12-20T00:00:00+08:00",
+  "notes": "合成 40m×40m 演示地块的 A* 路径规划示例，仅用于格式与校验演示，不是真实果园结果。",
+  "parameters": {
+    "grid_size": 21,
+    "cell_size_m": 2.0,
+    "obstacle_ratio": 0.18,
+    "speed_mps": 2.5
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "checkpoint_id": "CKPT-20261220-PLANNING-001",
+  "created_at": "2026-12-20T00:00:02+08:00",
+  "framework": "none (json algorithm state)",
+  "step": 33,
+  "metrics": {
+    "path_length_m": 64.0,
+    "goal_reached": 1.0
+  },
+  "note": "可选 checkpoint 示例；非模型权重，仅演示目录与哈希校验。",
+  "files": [
+    {
+      "path": "state.json",
+      "bytes": 214,
+      "sha256": "4bc8add4577f43ac68a73c2db36088de0a6c8514a0bb43901ed2182a6cbe2b21"
+    }
+  ]
+}

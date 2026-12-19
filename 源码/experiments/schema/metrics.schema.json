@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mangfeiyouxv.local/experiments/schema/metrics.schema.json",
+  "title": "芒飞有序 · 实验结果指标 metrics.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "run_id",
+    "device",
+    "degraded_to_cpu",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "device": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64,
+      "description": "实际执行设备，如 cpu / cuda:0"
+    },
+    "degraded_to_cpu": {
+      "type": "boolean",
+      "description": "是否因无可用 GPU 而自动降级到 CPU"
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "name", "value", "unit", "scope"],
+        "properties": {
+          "code": {
+            "type": "string",
+            "pattern": "^[A-Z][A-Z0-9_]{1,31}$",
+            "description": "指标代码；COV/DEP/SEP/DLY/TIM 可映射平台 metric_result"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "value": {
+            "type": "number",
+            "description": "数值；无值不得写 0 冒充，应明确记录为缺失或改用事件说明"
+          },
+          "unit": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 32
+          },
+          "target": {
+            "type": "number"
+          },
+          "pass": {
+            "type": "boolean"
+          },
+          "scope": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "指标适用范围，如 synthetic_demo / measured / probe / simulation"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          }
+        }
+      }
+    }
+  }
+}

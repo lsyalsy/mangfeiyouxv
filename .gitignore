@@ -91,3 +91,6 @@ __pycache__/
 /源码/platform/web.test-login.local.json
 /源码/platform/runtime/control_token
 /源码/platform/runtime/mqtt_sim_token
+
+# ===== 统一实验格式示例：结果集必需 experiment.log（覆盖全局 *.log 忽略） =====
+!/源码/experiments/examples/sample_result/experiment.log

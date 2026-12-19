@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mangfeiyouxv.local/experiments/schema/task.schema.json",
+  "title": "芒飞有序 · 实验任务配置 task.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "task_id",
+    "task_type",
+    "scene_version",
+    "tree_count",
+    "uav_count",
+    "algorithm",
+    "random_seed",
+    "execution_mode"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0",
+      "description": "任务配置格式版本"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$",
+      "description": "任务唯一标识"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "terrain_processing",
+        "gazebo_gpu_test",
+        "perception_training",
+        "path_planning",
+        "multi_uav_optimization",
+        "result_export",
+        "inspection",
+        "spray",
+        "transport"
+      ],
+      "description": "实验/任务类型"
+    },
+    "scene_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "场景版本标识；未确认样地不得写成已确认真实地块"
+    },
+    "tree_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1000000,
+      "description": "场景株数"
+    },
+    "uav_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 64,
+      "description": "参与无人机数量"
+    },
+    "algorithm": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "description": "算法或方法标识"
+    },
+    "random_seed": {
+      "type": "integer",
+      "description": "随机种子（复现必需）"
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "realtime_simulation",
+        "historical_replay",
+        "offline_experiment"
+      ],
+      "description": "运行模式：实时仿真 / 历史回放 / 离线实验"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "创建时间（ISO 8601）"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "备注与边界说明"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "算法参数（自由对象，建议全部可序列化且固定种子）"
+    }
+  }
+}

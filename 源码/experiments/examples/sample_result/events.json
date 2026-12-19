@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-20261220-PLANNING-001",
+  "run_id": "RUN-20261220-PLANNING-001",
+  "note": "演示事件，不代表真实果园作业。",
+  "events": [
+    {
+      "event_id": "EV-0001",
+      "t": 0.0,
+      "type": "PLAN_START",
+      "uav_id": "UAV-01",
+      "message": "A* 规划开始（合成演示）",
+      "data": {
+        "seed": 20261220,
+        "grid": "21x21"
+      }
+    },
+    {
+      "event_id": "EV-0002",
+      "t": 12.8,
+      "type": "PATH_PROGRESS",
+      "uav_id": "UAV-01",
+      "message": "完成约 50% 路径",
+      "data": {
+        "progress": 0.5
+      }
+    },
+    {
+      "event_id": "EV-0003",
+      "t": 25.6,
+      "type": "GOAL_REACHED",
+      "uav_id": "UAV-01",
+      "severity": 1,
+      "message": "到达目标点（合成演示）",
+      "data": {
+        "path_length_m": 64.0
+      }
+    }
+  ]
+}

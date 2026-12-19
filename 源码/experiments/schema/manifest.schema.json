@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mangfeiyouxv.local/experiments/schema/manifest.schema.json",
+  "title": "芒飞有序 · 实验结果清单 manifest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "task_id",
+    "run_id",
+    "execution_mode",
+    "is_historical_replay",
+    "display_label",
+    "status",
+    "created_at",
+    "environment",
+    "files"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "task_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "run_id": {
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 96,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{2,95}$"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "terrain_processing",
+        "gazebo_gpu_test",
+        "perception_training",
+        "path_planning",
+        "multi_uav_optimization",
+        "result_export",
+        "inspection",
+        "spray",
+        "transport"
+      ]
+    },
+    "execution_mode": {
+      "type": "string",
+      "enum": [
+        "realtime_simulation",
+        "historical_replay",
+        "offline_experiment"
+      ]
+    },
+    "is_historical_replay": {
+      "type": "boolean",
+      "description": "是否为历史回放；历史回放必须为 true 并带明确标注"
+    },
+    "display_label": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120,
+      "description": "展示标签；历史回放必须包含“历史回放”"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["completed", "partial", "failed"]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "data_scope": {
+      "type": "string",
+      "enum": ["synthetic_demo", "real_data", "simulation", "mixed", "not_applicable"],
+      "description": "数据范围声明，防止把合成/演示结果写成真实精度"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": true,
+      "required": [
+        "platform",
+        "python_version",
+        "device",
+        "gpu_available",
+        "degraded_to_cpu"
+      ],
+      "properties": {
+        "platform": {"type": "string", "minLength": 1},
+        "python_version": {"type": "string", "minLength": 1},
+        "device": {"type": "string", "minLength": 1},
+        "gpu_available": {"type": "boolean"},
+        "degraded_to_cpu": {"type": "boolean"},
+        "gpu_name": {"type": "string"},
+        "packages": {"type": "object"},
+        "notes": {"type": "string"}
+      }
+    },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["path", "bytes", "sha256"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 512},
+          "bytes": {"type": "integer", "minimum": 0},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    },
+    "result_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metrics_count", "trajectory_count", "event_count"],
+      "properties": {
+        "metrics_count": {"type": "integer", "minimum": 0},
+        "trajectory_count": {"type": "integer", "minimum": 0},
+        "event_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "replay_source": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512,
+      "description": "历史回放的数据来源（bag/ULog/结果目录或其摘要）"
+    },
+    "replay_notice": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 500,
+      "description": "历史回放提示，必须包含“非实时”和“只读”"
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"execution_mode": {"const": "historical_replay"}},
+        "required": ["execution_mode"]
+      },
+      "then": {
+        "properties": {
+          "is_historical_replay": {"const": true},
+          "display_label": {"type": "string", "pattern": "历史回放"},
+          "replay_notice": {"type": "string", "pattern": "非实时"},
+          "replay_source": {"type": "string", "minLength": 1}
+        },
+        "required": ["replay_notice", "replay_source"]
+      },
+      "else": {
+        "properties": {
+          "is_historical_replay": {"const": false},
+          "replay_source": {"type": "string"},
+          "replay_notice": {"type": "string"}
+        }
+      }
+    }
+  ]
+}

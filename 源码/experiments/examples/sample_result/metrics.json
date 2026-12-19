@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-20261220-PLANNING-001",
+  "run_id": "RUN-20261220-PLANNING-001",
+  "generated_at": "2026-12-20T00:02:00+08:00",
+  "device": "cpu",
+  "degraded_to_cpu": true,
+  "metrics": [
+    {
+      "code": "COV",
+      "name": "覆盖率（合成演示）",
+      "value": 1.0,
+      "target": 1.0,
+      "unit": "ratio",
+      "pass": true,
+      "scope": "synthetic_demo",
+      "note": "合成演示网格，不代表真实果园覆盖率"
+    },
+    {
+      "code": "TIM",
+      "name": "作业时间（合成演示）",
+      "value": 25.6,
+      "target": 12.0,
+      "unit": "s",
+      "pass": true,
+      "scope": "synthetic_demo",
+      "note": "按 2.5 m/s 匀速估算，不是飞行实测"
+    },
+    {
+      "code": "PATH_LENGTH_M",
+      "name": "路径长度",
+      "value": 64.0,
+      "unit": "m",
+      "scope": "synthetic_demo",
+      "note": "A* 4 邻域折线长度"
+    },
+    {
+      "code": "PLANNING_TIME_S",
+      "name": "规划耗时",
+      "value": 0.012,
+      "unit": "s",
+      "scope": "synthetic_demo",
+      "note": "示例记录值，非正式性能基准"
+    },
+    {
+      "code": "GOAL_REACHED",
+      "name": "到达终点",
+      "value": 1.0,
+      "unit": "bool",
+      "pass": true,
+      "scope": "synthetic_demo",
+      "note": "1=到达"
+    }
+  ]
+}

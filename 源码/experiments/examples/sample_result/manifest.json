@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "task_id": "TASK-20261220-PLANNING-001",
+  "run_id": "RUN-20261220-PLANNING-001",
+  "task_type": "path_planning",
+  "execution_mode": "offline_experiment",
+  "is_historical_replay": false,
+  "display_label": "离线实验（非实时）· 合成路径规划演示",
+  "status": "completed",
+  "created_at": "2026-12-20T00:02:00+08:00",
+  "data_scope": "synthetic_demo",
+  "environment": {
+    "platform": "local-demo-generated (compatible with Colab/Linux CPU)",
+    "python_version": "3.12",
+    "device": "cpu",
+    "gpu_available": false,
+    "degraded_to_cpu": true,
+    "notes": "示例结果由确定性合成演示生成；无 GPU 时按 CPU 降级口径记录。"
+  },
+  "result_summary": {
+    "metrics_count": 5,
+    "trajectory_count": 1,
+    "event_count": 3
+  },
+  "files": [
+    {
+      "path": "metrics.json",
+      "bytes": 1335,
+      "sha256": "7f62d35293681024a729ad57628b5877e1d7147c867900edc2f54788414dae4e"
+    },
+    {
+      "path": "trajectories.json",
+      "bytes": 4706,
+      "sha256": "428ad85e02b5880869db6e17434a7e74825bc0d91ed43094a5fe927cc1a0b183"
+    },
+    {
+      "path": "events.json",
+      "bytes": 880,
+      "sha256": "ae0a647faabc18f0dd0ea321f1dc3521c94493f558b375029ca619d8a77b9d5f"
+    },
+    {
+      "path": "experiment.log",
+      "bytes": 540,
+      "sha256": "de11bf18ebb25d1182b2e9e3cc8e1a049efe7836a183f4be699b7bf3704535b8"
+    },
+    {
+      "path": "checkpoint/checkpoint.json",
+      "bytes": 508,
+      "sha256": "d6515b06d936cc4a98dc20e2164448353b7dbd13eee0f0bcb45bacad4cea0ccd"
+    },
+    {
+      "path": "checkpoint/state.json",
+      "bytes": 214,
+      "sha256": "4bc8add4577f43ac68a73c2db36088de0a6c8514a0bb43901ed2182a6cbe2b21"
+    }
+  ],
+  "notes": "示例结果，仅用于验证统一实验格式与平台导入说明，不代表真实果园、飞行或识别精度。"
+}

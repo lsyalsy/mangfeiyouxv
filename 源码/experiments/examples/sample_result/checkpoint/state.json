@@ -1,0 +1,8 @@
+{
+  "algorithm": "astar_grid_demo",
+  "seed": 20261220,
+  "best_cost_m": 64.0,
+  "waypoint_count": 33,
+  "status": "complete",
+  "note": "可选 checkpoint 示例：保存算法状态摘要，可复算路径。"
+}
