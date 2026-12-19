@@ -1,0 +1,178 @@
+{
+  "screenshots": [
+    {
+      "file": "01_login_8787.png",
+      "bytes": 86859
+    },
+    {
+      "file": "01_dashboard_8787.png",
+      "bytes": 230384
+    },
+    {
+      "file": "01_experiments_8787.png",
+      "bytes": 152140
+    },
+    {
+      "file": "01_orchard3d_8787.png",
+      "bytes": 206004
+    },
+    {
+      "file": "02_login_80.png",
+      "bytes": 86859
+    },
+    {
+      "file": "02_dashboard_80.png",
+      "bytes": 230395
+    },
+    {
+      "file": "02_experiments_80.png",
+      "bytes": 152140
+    },
+    {
+      "file": "02_orchard3d_80.png",
+      "bytes": 206004
+    }
+  ],
+  "runs": {
+    "80": {
+      "base": "http://8.210.39.250",
+      "checks": {
+        "login_text": true,
+        "dashboard_ok": true,
+        "runtime_bar": true,
+        "mode_buttons": "[\"实时仿真\\n无数据\",\"历史回放\\n无数据\",\"离线实验\\n无数据\"]",
+        "runtime_status": "离线实验（非实时）\n离线实验（非实时）：批处理结果只读展示，不代表实时仿真或实机飞行。",
+        "experiments_title": true,
+        "experiments_import_ui": true,
+        "experiments_body": "芒飞有序\nMANGO ORCHARD OS\n攀西芒果园 · 候选样地\nP01 / 约 100 亩设计场景\n工作台\n运行总览\n飞行驾驶舱\n任务中心\n果园与决策\n数字果园\n航路网与航线\n事件与处方\n推演与评价\n实验与回放\n设备与集成\n设备管理\n接入中心\n规则链\n系统\n证据与复现\n用户与审计\n平台设置\nMySQL 中心库\n业务记录共享 · 历史证据只读\n项目管理员\n管理员\n芒飞有序\n实验与回放\n搜索设备、功能…\nCtrl K\n本机服务正常\n当前运行模式\n实时仿真\n无数据\n历史回放\n无数据\n离线实验\n无数据\n离线实验（非实时）\n离线实验（非实时）\n离线实验（非实时）：批处理结果只读展示，不代表实时仿真或实机飞行。\nEXPERIMENTS / 历史回放与离线实验\n实验与回放\n\n统一实验格式校验后归档；列表展示任务参数、指标、校验状态与来源，历史回放强制标注“历史回放（非实时）”，与实时仿真分离。\n\n0 条实验 · 回放 0 / 离线 0\n刷新列表\n导入实验结果\n\n服务端复用 validate_experiment.py 校验后落盘归档\n\n服务器目录\n上传压缩包\n服务器上的实验包目录*\n需含 ta",
+        "experiments_cards": 0,
+        "scene_wait_s": 53,
+        "scene_state": {
+          "loading": false,
+          "error": null,
+          "canvas": "660x680"
+        }
+      },
+      "live_orchard": {
+        "total": 42,
+        "non200": [],
+        "urls": [
+          "/scene-assets/orchard_overview.webp [200]",
+          "/live-orchard/drone_layout_v3.json [200]",
+          "/live-orchard/paths_v4.json [200]",
+          "/live-orchard/orchard_environment.glb [200]",
+          "/live-orchard/terrain_full.json [200]",
+          "/live-orchard/grass_ground_diff_1k.jpg [200]",
+          "/live-orchard/grass_ground_nor_gl_1k.jpg [200]",
+          "/live-orchard/grass_ground_rough_1k.jpg [200]",
+          "/live-orchard/tree_instances.json [200]",
+          "/live-orchard/mango_variant_01.glb [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/fruit_albedo.jpg [200]",
+          "/live-orchard/textures/mango/fruit_orm.jpg [200]",
+          "/live-orchard/textures/mango/fruit_normal.jpg [200]",
+          "/live-orchard/mango_variant_02.glb [200]",
+          "/live-orchard/mango_variant_03.glb [200]",
+          "/live-orchard/mango_variant_04.glb [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/fruit_albedo.jpg [200]",
+          "/live-orchard/textures/mango/fruit_orm.jpg [200]",
+          "/live-orchard/mango_variant_05.glb [200]",
+          "/live-orchard/textures/mango/fruit_normal.jpg [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/mangfei_dual_dock_open_optimized.glb [200]",
+          "/live-orchard/m300_animated.glb [200]"
+        ]
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    },
+    "8787": {
+      "base": "http://8.210.39.250:8787",
+      "checks": {
+        "login_text": true,
+        "dashboard_ok": true,
+        "runtime_bar": true,
+        "mode_buttons": "[\"实时仿真\\n无数据\",\"历史回放\\n无数据\",\"离线实验\\n无数据\"]",
+        "runtime_status": "离线实验（非实时）\n离线实验（非实时）：批处理结果只读展示，不代表实时仿真或实机飞行。",
+        "experiments_title": true,
+        "experiments_import_ui": true,
+        "experiments_body": "芒飞有序\nMANGO ORCHARD OS\n攀西芒果园 · 候选样地\nP01 / 约 100 亩设计场景\n工作台\n运行总览\n飞行驾驶舱\n任务中心\n果园与决策\n数字果园\n航路网与航线\n事件与处方\n推演与评价\n实验与回放\n设备与集成\n设备管理\n接入中心\n规则链\n系统\n证据与复现\n用户与审计\n平台设置\nMySQL 中心库\n业务记录共享 · 历史证据只读\n项目管理员\n管理员\n芒飞有序\n实验与回放\n搜索设备、功能…\nCtrl K\n本机服务正常\n当前运行模式\n实时仿真\n无数据\n历史回放\n无数据\n离线实验\n无数据\n离线实验（非实时）\n离线实验（非实时）\n离线实验（非实时）：批处理结果只读展示，不代表实时仿真或实机飞行。\nEXPERIMENTS / 历史回放与离线实验\n实验与回放\n\n统一实验格式校验后归档；列表展示任务参数、指标、校验状态与来源，历史回放强制标注“历史回放（非实时）”，与实时仿真分离。\n\n0 条实验 · 回放 0 / 离线 0\n刷新列表\n导入实验结果\n\n服务端复用 validate_experiment.py 校验后落盘归档\n\n服务器目录\n上传压缩包\n服务器上的实验包目录*\n需含 ta",
+        "experiments_cards": 0,
+        "scene_wait_s": 2,
+        "scene_state": {
+          "loading": false,
+          "error": null,
+          "canvas": "660x680"
+        }
+      },
+      "live_orchard": {
+        "total": 42,
+        "non200": [],
+        "urls": [
+          "/scene-assets/orchard_overview.webp [200]",
+          "/live-orchard/drone_layout_v3.json [200]",
+          "/live-orchard/paths_v4.json [200]",
+          "/live-orchard/orchard_environment.glb [200]",
+          "/live-orchard/terrain_full.json [200]",
+          "/live-orchard/grass_ground_diff_1k.jpg [200]",
+          "/live-orchard/grass_ground_nor_gl_1k.jpg [200]",
+          "/live-orchard/grass_ground_rough_1k.jpg [200]",
+          "/live-orchard/tree_instances.json [200]",
+          "/live-orchard/mango_variant_01.glb [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/fruit_albedo.jpg [200]",
+          "/live-orchard/textures/mango/fruit_orm.jpg [200]",
+          "/live-orchard/textures/mango/fruit_normal.jpg [200]",
+          "/live-orchard/mango_variant_02.glb [200]",
+          "/live-orchard/mango_variant_03.glb [200]",
+          "/live-orchard/mango_variant_04.glb [200]",
+          "/live-orchard/mango_variant_05.glb [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/fruit_albedo.jpg [200]",
+          "/live-orchard/textures/mango/fruit_orm.jpg [200]",
+          "/live-orchard/textures/mango/fruit_normal.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/textures/mango/bark_albedo.jpg [200]",
+          "/live-orchard/textures/mango/bark_orm.jpg [200]",
+          "/live-orchard/textures/mango/bark_normal.jpg [200]",
+          "/live-orchard/textures/mango/foliage_albedo.png [200]",
+          "/live-orchard/mangfei_dual_dock_open_optimized.glb [200]",
+          "/live-orchard/m300_animated.glb [200]"
+        ]
+      },
+      "consoleErrors": [],
+      "failedRequests": []
+    }
+  }
+}

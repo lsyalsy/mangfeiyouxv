@@ -1,0 +1,23 @@
+=== 2026-12-20T01:12:35+08:00 外部入口验证（经平台 HTTP 代理） ===
+http://8.210.39.250:8787/                     HTTP 200 size=1061 time=0.171714s
+http://8.210.39.250/                          HTTP 200 size=1061 time=0.088531s
+http://8.210.39.250:8787/api/health           HTTP 200 size=99 time=0.136599s
+http://8.210.39.250/api/health                HTTP 200 size=99 time=0.657067s
+--- gzip/cache via 80 ---
+HTTP/1.1 200 OK
+vary: Accept-Encoding
+cache-control: public, max-age=31536000, immutable
+x-cache-status: HIT
+content-encoding: gzip
+--- 3D asset probes (Range 0-1023) ---
+http://8.210.39.250:8787 /live-orchard/orchard_environment.glb                code=206 content-range: bytes 0-1023/1104140 cache=
+http://8.210.39.250:8787 /live-orchard/mango_variant_01.glb                   code=206 content-range: bytes 0-1023/69004 cache=
+http://8.210.39.250:8787 /live-orchard/mangfei_dual_dock_open_optimized.glb   code=206 content-range: bytes 0-1023/1012568 cache=
+http://8.210.39.250:8787 /live-orchard/m300_animated.glb                      code=206 content-range: bytes 0-1023/6395840 cache=
+http://8.210.39.250 /live-orchard/orchard_environment.glb                code=206 content-range: bytes 0-1023/1104140 cache=MISS
+http://8.210.39.250 /live-orchard/mango_variant_01.glb                   code=206 content-range: bytes 0-1023/69004 cache=MISS
+http://8.210.39.250 /live-orchard/mangfei_dual_dock_open_optimized.glb   code=206 content-range: bytes 0-1023/1012568 cache=MISS
+http://8.210.39.250 /live-orchard/m300_animated.glb                      code=206 content-range: bytes 0-1023/6395840 cache=MISS
+--- small textures/json full download via 80 ---
+/live-orchard/textures/mango/bark_normal.jpg         HTTP 200 size=425463
+/live-orchard/tree_instances.json                    HTTP 200 size=473244
