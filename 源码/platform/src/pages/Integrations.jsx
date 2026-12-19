@@ -5,6 +5,7 @@ import {
   ShieldCheck, ArrowRight, CircleOff, Activity, Database, KeyRound,
 } from 'lucide-react'
 import { api, useApp } from '../store.jsx'
+import { countProtocolDevices, dedupeDevices } from '../integrationCounts.js'
 import { PageHeader, Panel, Button, StatusBadge, Notice, Field, Input, Select, KeyValue } from '../components/UI.jsx'
 
 const protocols = [
@@ -32,7 +33,7 @@ export default function Integrations() {
     config: `mqtt://${mqtt?.broker || '127.0.0.1:18830'}\ntopic: ${mqtt?.subscription || 'mango/sites/P01/devices/+/telemetry'}\nstatus: ${mqtt?.connected ? 'bridge_connected' : 'bridge_disconnected'}`,
   }
   const protocolView = selected === 'MQTT' ? mqttProtocol : active
-  const registered = [...(data?.devices || []), ...(mqtt?.devices || [])]
+  const registered = dedupeDevices([...(data?.devices || []), ...(mqtt?.devices || [])])
   useEffect(() => {
     let alive = true
     const load = () => api('/api/live/mqtt').then(result => { if (alive) setMqtt(result) }).catch(() => {})
@@ -58,7 +59,7 @@ export default function Integrations() {
         return <button key={protocol.id} className={`protocol-card ${selected === protocol.id ? 'active' : ''}`} onClick={() => setSelected(protocol.id)}>
         <div className="protocol-card-top"><span className={`protocol-icon tone-${protocol.color}`}><protocol.icon size={21} /></span><StatusBadge tone={protocol.status === 'READY' ? 'green' : protocol.status === 'HISTORICAL' ? 'blue' : 'neutral'} dot>{protocol.status === 'READY' ? (protocol.id === 'MQTT' ? '桥接已连接' : '本机可用') : protocol.status === 'HISTORICAL' ? '有历史验证' : '未运行'}</StatusBadge></div>
         <h2>{protocol.title}</h2><p>{protocol.subtitle}</p>
-        <div className="protocol-card-foot"><span>{registered.filter(d => protocol.id === 'ROS2' ? String(d.protocol || '').startsWith('ROS2') : d.protocol === protocol.id).length} 个登记实例</span><ArrowRight size={15} /></div>
+        <div className="protocol-card-foot"><span>{countProtocolDevices(registered, protocol.id)} 个登记实例</span><ArrowRight size={15} /></div>
       </button>
       })}
     </div>

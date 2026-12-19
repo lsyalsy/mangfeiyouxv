@@ -4,6 +4,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { appendTrackPoint, readScenePose, readFreshScenePose, isLiveStatusStale } from '../platform/src/liveTelemetry.js'
 import { buildCommandBody, buildStartPayload } from '../platform/src/liveCommand.js'
+import { countProtocolDevices, dedupeDevices } from '../platform/src/integrationCounts.js'
 import {
   blenderToThree, dronesFromLegacySites, normalizeDroneLayout, rotorSpeedFor,
 } from '../platform/src/droneLayout.js'
@@ -266,4 +267,34 @@ test('rotor animation keeps displays turning and speeds up armed/live drones', (
     > rotorSpeedFor({ armed: false }, true))
   assert.ok(rotorSpeedFor({ armed: true, landed: false }, true)
     > rotorSpeedFor({ armed: true, landed: true }, true))
+})
+
+test('integration counts dedupe same MQTT device across MySQL and runtime lists', () => {
+  const mysqlDevice = {
+    id: 'MQTT-SIM-01', name: '模拟果园环境节点 01', protocol: 'MQTT',
+    origin: 'REGISTERED_MYSQL', location: '本机模拟；非真实样地',
+  }
+  const runtimeDevice = {
+    id: 'MQTT-SIM-01', name: '模拟果园环境节点 01', protocol: 'MQTT',
+    origin: 'MQTT_SIMULATED', location: '本机模拟；非真实样地',
+  }
+  assert.equal(dedupeDevices([mysqlDevice, runtimeDevice]).length, 1)
+  assert.equal(countProtocolDevices([mysqlDevice, runtimeDevice], 'MQTT'), 1)
+  // 不同来源 ID 不同但名称+主机/位置一致时仍按同一设备去重
+  const mysqlDifferentId = { ...mysqlDevice, id: 'DEV-20261219-ABCDEF' }
+  assert.equal(countProtocolDevices([mysqlDifferentId, runtimeDevice], 'MQTT'), 1)
+  // 名称+主机不同或设备确实不同时不能误合并
+  assert.equal(countProtocolDevices([
+    { id: 'MQTT-A', name: '模拟节点', protocol: 'MQTT', location: 'host-a' },
+    { id: 'MQTT-B', name: '模拟节点', protocol: 'MQTT', location: 'host-b' },
+  ], 'MQTT'), 2)
+  // HTTP / ROS 2 同样按统一 ID 去重
+  assert.equal(countProtocolDevices([
+    { id: 'DEV-HTTP-1', name: 'HTTP 节点', protocol: 'HTTP' },
+    { id: 'DEV-HTTP-1', name: 'HTTP 节点', protocol: 'HTTP' },
+  ], 'HTTP'), 1)
+  assert.equal(countProtocolDevices([
+    { id: 'SITL-PX4-01', name: 'PX4 仿真机 01', protocol: 'ROS2 / uXRCE-DDS' },
+    { id: 'SITL-PX4-01', name: 'PX4 仿真机 01', protocol: 'ROS2' },
+  ], 'ROS2'), 1)
 })
