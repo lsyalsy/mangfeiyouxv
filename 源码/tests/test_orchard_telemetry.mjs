@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url'
 import { appendTrackPoint, readScenePose, readFreshScenePose, isLiveStatusStale } from '../platform/src/liveTelemetry.js'
 import { buildCommandBody, buildStartPayload } from '../platform/src/liveCommand.js'
 import { countProtocolDevices, dedupeDevices } from '../platform/src/integrationCounts.js'
+import { tableNeedsScrollHint } from '../platform/src/responsive.js'
 import {
   blenderToThree, dronesFromLegacySites, normalizeDroneLayout, rotorSpeedFor,
 } from '../platform/src/droneLayout.js'
@@ -267,6 +268,29 @@ test('rotor animation keeps displays turning and speeds up armed/live drones', (
     > rotorSpeedFor({ armed: false }, true))
   assert.ok(rotorSpeedFor({ armed: true, landed: false }, true)
     > rotorSpeedFor({ armed: true, landed: true }, true))
+})
+
+test('table scroll hint only appears when content exceeds container', () => {
+  assert.equal(tableNeedsScrollHint(801, 358), true)
+  assert.equal(tableNeedsScrollHint(358, 358), false)
+  assert.equal(tableNeedsScrollHint(359, 358), false)
+  assert.equal(tableNeedsScrollHint(360, 358), true)
+})
+
+test('responsive CSS keeps tabs horizontal, tables readable and 3D overlays bounded on mobile', () => {
+  const styles = readFileSync(new URL('../platform/src/styles.css', import.meta.url), 'utf8')
+  const orchardCss = readFileSync(new URL('../platform/src/orchard-live.css', import.meta.url), 'utf8')
+  assert.match(styles, /\.summary-tabs, \.sub-tabs \{[^}]*overflow-x: auto;[^}]*flex-wrap: nowrap;/)
+  assert.match(styles, /\.summary-tabs button, \.sub-tabs button \{[^}]*flex: 0 0 auto;[^}]*white-space: nowrap;/)
+  assert.match(styles, /\.metric-foot \{[^}]*white-space: normal;[^}]*overflow: visible;/)
+  assert.match(styles, /@media \(max-width: 820px\) \{[\s\S]*\.table-wrap\.is-scrollable::before/)
+  assert.match(styles, /@media \(max-width: 600px\) \{[\s\S]*\.data-table th, \.data-table td \{ padding: 9px 10px; white-space: nowrap; \}/)
+  // 离线/陈旧遮罩与三维场景放在同一层叠容器内，避免按页面初始包含块错位或盖住面板标题。
+  assert.match(orchardCss, /\.orchard-scene-stack \{ position: relative; \}/)
+  assert.match(orchardCss, /\.orchard-offline-mask \{[^}]*top: 82px;/)
+  assert.match(orchardCss, /\.orchard-stale-mask \{[^}]*top: 82px;/)
+  assert.match(orchardCss, /@media \(max-width: 720px\) \{[\s\S]*\.live-orchard-scene \{ height: 480px; min-height: 480px; \}/)
+  assert.match(orchardCss, /@media \(max-width: 720px\) \{[\s\S]*\.orchard-offline-mask \{[^}]*left: 14px;[^}]*right: 58px;[^}]*top: auto;[^}]*bottom: 156px;[^}]*transform: none;[^}]*max-width: none;/)
 })
 
 test('integration counts dedupe same MQTT device across MySQL and runtime lists', () => {

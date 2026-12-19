@@ -7,6 +7,7 @@ import {
   ChevronRight, UsersRound, KeyRound, LogOut, ShieldCheck,
 } from 'lucide-react'
 import { api, roleLabels, useApp, formatNumber } from '../store.jsx'
+import { tableNeedsScrollHint } from '../responsive.js'
 import { Button, Field, Input, Modal, StatusBadge } from './UI.jsx'
 
 const navigation = [
@@ -68,6 +69,26 @@ export default function Layout() {
     setAccountOpen(false)
     setMobileOpen(false)
     setSearchOpen(false)
+  }, [location.pathname])
+
+  useEffect(() => {
+    const root = document.querySelector('.page-content')
+    if (!root) return undefined
+    const markScrollableTables = () => {
+      root.querySelectorAll('.table-wrap').forEach(wrap => {
+        wrap.classList.toggle('is-scrollable', tableNeedsScrollHint(wrap.scrollWidth, wrap.clientWidth))
+      })
+    }
+    markScrollableTables()
+    const observer = new MutationObserver(markScrollableTables)
+    observer.observe(root, { childList: true, subtree: true })
+    window.addEventListener('resize', markScrollableTables)
+    const timer = setTimeout(markScrollableTables, 300)
+    return () => {
+      observer.disconnect()
+      window.removeEventListener('resize', markScrollableTables)
+      clearTimeout(timer)
+    }
   }, [location.pathname])
 
   useEffect(() => {

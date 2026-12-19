@@ -2,6 +2,7 @@
 .orchard-live-workspace { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(330px, .85fr); gap: 14px; align-items: start; }
 .orchard-live-scene-panel { min-width: 0; overflow: hidden; }
 .orchard-live-scene-panel .panel-body { padding: 0; }
+.orchard-scene-stack { position: relative; }
 .live-orchard-scene { position: relative; height: 680px; min-height: 520px; overflow: hidden; background: #dfe9e4; }
 .live-orchard-scene canvas { display: block; width: 100%; height: 100%; }
 .scene-drone-labels { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
@@ -22,10 +23,10 @@
 .scene-tools > button.scene-quality { font-size: 9px; font-weight: 700; letter-spacing: -.2px; }
 .legend-drone { width: 7px; height: 7px; background: #e7832f; transform: rotate(45deg); }
 .legend-route { width: 14px; height: 2px; border-top: 2px dashed #d77b2d; }
-.orchard-offline-mask { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 330px); padding: 8px 12px; border: 1px solid #e2d7c3; border-radius: 8px; background: rgba(255,252,245,.92); color: #88714c; box-shadow: 0 6px 20px rgba(45,50,40,.1); pointer-events: none; }
+.orchard-offline-mask { position: absolute; left: 50%; top: 82px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 330px); padding: 8px 12px; border: 1px solid #e2d7c3; border-radius: 8px; background: rgba(255,252,245,.92); color: #88714c; box-shadow: 0 6px 20px rgba(45,50,40,.1); pointer-events: none; }
 .orchard-offline-mask strong { display: block; font-size: 11px; }
 .orchard-offline-mask span { display: block; margin-top: 2px; font-size: 9px; color: #9a8b71; }
-.orchard-stale-mask { position: absolute; left: 50%; top: 18px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 5px; background: #fff3df; color: #9b6528; font-size: 10px; white-space: nowrap; }
+.orchard-stale-mask { position: absolute; left: 50%; top: 82px; transform: translateX(-50%); z-index: 5; display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 5px; background: #fff3df; color: #9b6528; font-size: 10px; white-space: nowrap; }
 .orchard-live-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .orchard-live-side .live-panel-wrap { gap: 10px; margin: 0; }
 .orchard-live-side .live-banner { padding: 9px 11px; }
@@ -104,11 +105,16 @@
 }
 @media (max-width: 720px) {
   .fleet-drone-grid { grid-template-columns: 1fr; }
-  .live-orchard-scene { height: 480px; }
+  .live-orchard-scene { height: 480px; min-height: 480px; }
   .orchard-live-side { display: flex; }
-  .live-scene-state { top: 82px; }
+  .live-orchard-scene .scene-top-left { right: 58px; }
+  .live-orchard-scene .scene-top-left small { display: none; }
+  .live-orchard-scene .scene-label { white-space: normal; line-height: 1.35; }
+  .live-scene-state { top: 72px; }
   .orchard-stale-mask { top: auto; bottom: 62px; white-space: normal; width: 80%; }
-  .orchard-offline-mask { bottom: 100px; }
+  .orchard-offline-mask { left: 14px; right: 58px; top: auto; bottom: 156px; transform: none; max-width: none; padding: 7px 10px; align-items: flex-start; }
+  .orchard-offline-mask strong { font-size: 10px; }
+  .orchard-offline-mask span { font-size: 8.5px; }
   .live-scene-legend { left: 14px; right: auto; bottom: 52px; }
   .scene-compass { display: none; }
 }

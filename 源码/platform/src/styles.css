@@ -218,7 +218,7 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
 .metric-label svg { color: #8c9b90; }
 .metric-value { font-size: 25px; font-weight: 600; line-height: 1.3; letter-spacing: -.8px; color: #283b2f; margin-top: 7px; font-variant-numeric: tabular-nums; }
 .metric-value > span { font-size: 10.5px; font-weight: 400; color: #8b958e; letter-spacing: 0; margin-left: 7px; }
-.metric-foot { display: flex; align-items: center; gap: 5px; color: #8b958e; font-size: 10px; margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.metric-foot { display: flex; align-items: flex-start; gap: 5px; color: #8b958e; font-size: 10px; margin-top: 4px; white-space: normal; overflow: visible; line-height: 1.45; }
 .compact-metrics { grid-template-columns: repeat(4, 1fr); }
 
 /* Dashboard */
@@ -326,8 +326,9 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
 .pagination { display: flex; align-items: center; gap: 12px; font-size: 10.5px; color: var(--muted); }.pagination > div { display: flex; gap: 3px; }
 .page-size-select { width: 100px; min-height: 29px; padding: 4px 25px 4px 8px; font-size: 10.5px; }
 .table-loading { position: absolute; inset: 40px 0 0; background: rgba(255,255,255,.7); display: grid; place-items: center; font-size: 12px; color: var(--green); backdrop-filter: blur(1px); }
-.summary-tabs, .sub-tabs { display: flex; align-items: center; gap: 5px; margin-bottom: 15px; border-bottom: 1px solid var(--line); }
-.summary-tabs button, .sub-tabs button { display: flex; align-items: center; gap: 7px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #7a867e; padding: 9px 13px 10px; font-size: 11.5px; margin-bottom: -1px; }
+.summary-tabs, .sub-tabs { display: flex; align-items: center; gap: 5px; margin-bottom: 15px; border-bottom: 1px solid var(--line); overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; max-width: 100%; }
+.summary-tabs::-webkit-scrollbar, .sub-tabs::-webkit-scrollbar { display: none; }
+.summary-tabs button, .sub-tabs button { display: flex; align-items: center; gap: 7px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #7a867e; padding: 9px 13px 10px; font-size: 11.5px; margin-bottom: -1px; flex: 0 0 auto; white-space: nowrap; }
 .summary-tabs button span { background: #e9eeea; color: #87928a; border-radius: 4px; font-size: 9px; padding: 0 5px; line-height: 17px; }
 .summary-tabs button.active, .sub-tabs button.active { color: var(--green); border-bottom-color: var(--green); font-weight: 600; }
 .summary-tabs button.active span { background: var(--green-soft); color: var(--green); }
@@ -489,6 +490,9 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
   .main-shell { margin-left: 0; min-width: 0; }
   .sidebar { transform: translateX(-100%); transition: transform .22s; }.sidebar.mobile-open { transform: translateX(0); }.mobile-scrim { display: block; position: fixed; inset: 0; z-index: 35; background: rgba(30,43,34,.3); }.mobile-close, .mobile-menu, .mobile-account { display: grid; place-items: center; }.mobile-close { margin-left: auto; color: var(--muted); }.brand { padding-right: 12px; }.topbar { height: 55px; padding: 0 15px; }.breadcrumb > span, .breadcrumb > svg { display: none; }.global-search { width: 34px; padding: 0; justify-content: center; border: 0; background: transparent; }.global-search span, .global-search kbd { display: none; }.connection-pill span { display: none; }.topbar-right { gap: 5px; }.page-content { padding: 17px 15px 25px; }.app-footer { padding: 10px 15px; flex-direction: column; gap: 3px; }
   .page-header { flex-direction: column; gap: 12px; }.page-actions { padding-top: 0; flex-wrap: wrap; }.page-header h1 { font-size: 20px; }.page-header p { font-size: 11.5px; }
+  .summary-tabs button, .sub-tabs button { padding: 8px 10px 9px; font-size: 11px; }
+  .table-wrap { -webkit-overflow-scrolling: touch; }
+  .table-wrap.is-scrollable::before { content: "← 左右滑动查看完整表格 →"; position: sticky; left: 0; display: block; width: max-content; max-width: 100%; padding: 5px 12px; background: #f5f8f4; color: #87958b; font-size: 9.5px; border-bottom: 1px solid var(--line); z-index: 2; }
   .metric-strip { grid-template-columns: repeat(2, 1fr); }.metric-item:nth-child(3)::before { display: none; }.metric-item:nth-child(3) { border-top: 1px solid var(--line); }.metric-item:nth-child(4) { border-top: 1px solid var(--line); }.metric-item:last-child { grid-column: span 2; }.compact-metrics { grid-template-columns: 1fr 1fr; }
   .dashboard-secondary-grid { grid-template-columns: 1fr; }.dashboard-secondary-grid > .panel:last-child { grid-column: auto; }.verified-list { grid-template-columns: 1fr; }.scene-compact { height: 310px; }.scene-bottom-bar { grid-template-columns: 1fr 1fr; }.scene-bottom-bar > .button { grid-column: span 2; }.scene-bottom-bar strong { white-space: normal; }
   .event-category-grid { grid-template-columns: repeat(2, 1fr); }.event-group-strip > div { max-width: calc(100vw - 150px); }.table-toolbar { align-items: stretch; }.search-input { max-width: none; min-width: 100%; flex-basis: 100%; }.table-toolbar .select { flex: 1; min-width: 105px; }.toolbar-count { display: none; }
@@ -496,6 +500,12 @@ code, pre, .mono { font-family: "Cascadia Code", Consolas, "SFMono-Regular", mon
   .route-layout { grid-template-columns: 1fr; }.route-library { max-height: 260px; overflow-y: auto; }.waypoint-editor { grid-column: auto; display: block; }.route-settings { border-left: 0; border-top: 1px solid var(--line); }.route-canvas { min-height: 300px; }.route-canvas-toolbar { flex-wrap: wrap; }.route-canvas-toolbar > .button { margin-left: 0; }
   .orchard-side { grid-template-columns: 1fr; }.orchard-main-scene .orchard-scene { height: 400px; }.donut-block { justify-content: center; }
   .metric-matrix, .experiment-grid, .rule-template-grid, .blocked-grid { grid-template-columns: 1fr; }.experiment-grid .span-2 { grid-column: auto; }.reproduce-three { grid-template-columns: 1fr; }.evidence-item-main { flex-wrap: wrap; }.evidence-item-main > .button { margin-left: 55px; }.evidence-summary { grid-template-columns: 1fr 1fr; }.protocol-grid { grid-template-columns: 1fr 1fr; }.rule-inspector, .settings-side { grid-template-columns: 1fr; }.help-grid { grid-template-columns: 1fr; }.modal-backdrop { padding: 12px; }.modal { max-height: calc(100vh - 24px); }.form-grid { grid-template-columns: 1fr; }.form-grid .span-2, .span-2 { grid-column: auto; }.node-types { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .data-table th, .data-table td { padding: 9px 10px; white-space: nowrap; }
+  .data-table td .scope-text { white-space: normal; display: inline-block; min-width: 120px; max-width: 200px; }
+  .data-table td .command-cell { white-space: normal; word-break: break-all; }
+  .device-name-cell { min-width: 150px; }
 }
 @media (max-width: 520px) {
   .brand-text strong { font-size: 17px; }.page-actions .button { flex: 1; }.page-actions { width: 100%; }.metric-value { font-size: 21px; }.metric-value > span { display: inline; }.metric-foot { min-height: 0; }.event-category-grid { grid-template-columns: 1fr 1fr; }.event-category-card { padding: 10px; gap: 7px; }.event-cat-icon { width: 30px; height: 30px; }.event-category-card small { font-size: 8px; }.protocol-grid { grid-template-columns: 1fr; }.connection-summary { flex-direction: column; }.device-overview { display: block; }.device-overview .panel-header { display: block; }.scene-mode-switch button { padding: 4px 6px; font-size: 9px; }.scene-compact { height: 270px; }.scene-scale { max-width: 160px; }.scene-scale small { display: none; }.flight-instruments { grid-template-columns: repeat(3, 1fr); row-gap: 8px; }.flight-instruments > div:nth-child(3) { border: 0; }.flight-instruments > div:nth-child(n+4) { padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }.cockpit-flight-overlay { display: none; }.cockpit-scene-wrap, .cockpit-scene-wrap .orchard-scene { min-height: 370px; }.evidence-summary { grid-template-columns: 1fr; }.key-value-2 { grid-template-columns: 1fr; }.rx-result > div { width: 100%; margin-bottom: 10px; }.three-columns { grid-template-columns: 1fr 1fr 1fr; }.chart-legend { display: none; }.app-footer { font-size: 8.5px; }

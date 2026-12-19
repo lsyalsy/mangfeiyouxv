@@ -45,12 +45,14 @@ export default function OrchardLiveTab({ compact = false }) {
         action={<StatusBadge tone={healthy ? 'green' : connected ? 'orange' : 'neutral'} dot>
           {!connected ? 'SITL 离线' : displayStatus?.localization_fault ? '定位保护触发' : stale ? '遥测过期' : '实时数据正常'}
         </StatusBadge>}>
-        <LiveOrchardScene status={displayStatus} fleet={fleet} track={track} missionData={missionData} stale={stale} />
-        {!connected && <div className="orchard-offline-mask">
-          <WifiOff size={18} />
-          <div><strong>等待果园 SITL 控制栈</strong><span>运行 start_orchard_sitl.sh；打开网页不会自动解锁或起飞。</span></div>
-        </div>}
-        {connected && stale && <div className="orchard-stale-mask"><Clock3 size={15} />状态陈旧，禁止据此起飞；RTL 前请确认链路与飞机实际状态。</div>}
+        <div className="orchard-scene-stack">
+          <LiveOrchardScene status={displayStatus} fleet={fleet} track={track} missionData={missionData} stale={stale} />
+          {!connected && <div className="orchard-offline-mask">
+            <WifiOff size={18} />
+            <div><strong>等待果园 SITL 控制栈</strong><span>运行 start_orchard_sitl.sh；打开网页不会自动解锁或起飞。</span></div>
+          </div>}
+          {connected && stale && <div className="orchard-stale-mask"><Clock3 size={15} />状态陈旧，禁止据此起飞；RTL 前请确认链路与飞机实际状态。</div>}
+        </div>
       </Panel>
 
       <aside className="orchard-live-side">
