@@ -112,13 +112,27 @@ def load_benchmark():
         with path.open(encoding="utf-8-sig", newline="") as handle:
             rows = list(csv.DictReader(handle))
         for row in rows:
-            for key in ("rtf_mean", "rtf_p10", "rtf_min", "cpu_mean_pct",
-                        "mem_peak_mb", "elapsed_s"):
-                if row.get(key):
-                    try:
-                        row[key] = float(row[key])
-                    except ValueError:
-                        pass
+            for key in ("rtf_mean", "rtf_p10", "rtf_min", "duration_s",
+                        "cpu_mean_pct", "mem_peak_mb", "elapsed_s"):
+                raw = row.get(key)
+                if raw is None or str(raw).strip() == "":
+                    row[key] = None
+                    continue
+                try:
+                    row[key] = float(raw)
+                except (TypeError, ValueError):
+                    pass
+            samples = row.get("measured_samples")
+            if samples is None or str(samples).strip() == "":
+                row["measured_samples"] = None
+            else:
+                try:
+                    row["measured_samples"] = int(float(samples))
+                except (TypeError, ValueError):
+                    pass
+            arm_flag = row.get("arm_requests_sent_by_driver")
+            if isinstance(arm_flag, str) and arm_flag.strip().lower() in {"true", "false"}:
+                row["arm_requests_sent_by_driver"] = arm_flag.strip().lower() == "true"
         return rows
     except FileNotFoundError:
         return _benchmark_fallback_rows()
@@ -127,12 +141,19 @@ def load_benchmark():
 def benchmark_meta():
     path = BENCHMARK_DIR / "summary_table.csv"
     if path.is_file():
+        rows = load_benchmark()
+        missing_fields = [
+            field for field in ("rtf_min", "cpu_mean_pct", "mem_peak_mb")
+            if rows and all(row.get(field) is None for row in rows)
+        ]
         return {
             "source": "源码/results/sitl_benchmark/summary_table.csv",
             "degraded": False,
+            "derived": True,
+            "derivation_note": "源码/results/sitl_benchmark/README.md",
             "missing_files": [],
-            "missing_fields": [],
-            "note": "CSV 原始基线记录",
+            "missing_fields": missing_fields,
+            "note": "读取派生 CSV（源：midterm_offline_status.json#runtime_evidence.benchmark）；空白字段保持缺失，不编造。",
         }
     if _benchmark_fallback_rows():
         return {

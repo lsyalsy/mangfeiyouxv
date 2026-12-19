@@ -69,7 +69,7 @@ export default function Evaluation() {
     </div>
 
     {tab === 'benchmark' && <>
-      {benchmarkMeta.degraded && <Notice tone="warning" title="性能基线原始 CSV 缺失，已降级展示">
+      {(benchmarkMeta.degraded || (benchmarkMeta.missing_fields || []).length > 0) && <Notice tone={benchmarkMeta.degraded ? 'warning' : 'info'} title={benchmarkMeta.degraded ? '性能基线原始 CSV 缺失，已降级展示' : '性能基线读取派生 CSV，部分字段留空'}>
         {benchmarkMeta.note} 当前来源：{benchmarkMeta.source || '无'}；缺失字段：{(benchmarkMeta.missing_fields || []).join('、') || '—'}。不从其他来源编造数值。
       </Notice>}
       {!rows.length ? <EmptyState icon={BarChart3} title="性能基线证据缺失" description="未找到 results/sitl_benchmark/summary_table.csv 或历史汇总，不绘制推算曲线。" /> : <>

@@ -1,0 +1,4 @@
+tier,status,rtf_mean,rtf_p10,rtf_min,duration_s,elapsed_s,measured_samples,cpu_mean_pct,mem_peak_mb,scope,arm_requests_sent_by_driver,arming_state_evidence
+S0,PASS,1.0,0.9998,,300.0,300.0,280,,,STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE,false,"NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+S1,PASS,1.0,0.9998,,300.0,300.0,280,,,STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE,false,"NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
+S2,PASS,1.0,0.9997,,300.0,300.0,280,,,STATIC_NO_ARM_COMMAND_HEADLESS_SITL; NOT_FLIGHT_OR_FULL_MISSION_PERFORMANCE,false,"NOT_DIRECTLY_OBSERVED; fresh PX4, no offboard/arm node or arm command launched by benchmark driver"
