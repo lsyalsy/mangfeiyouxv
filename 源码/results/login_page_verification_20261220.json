@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-20",
+  "issue": "登录页缺少组件级样式：Login.jsx 引用的 login-* 类名在现有 CSS 中均无规则（仅 login-error 存在），导致裸 HTML 观感。",
+  "fix": "新增 源码/platform/src/login.css 并在 Login.jsx 显式导入；复用 styles.css 主题 tokens，补齐桌面双栏与 820px 以下移动端布局。",
+  "scope": "本地构建后的前端 + 真实 server.py 静态服务；认证会话解析为未登录，未修改或连接任何远程服务器。",
+  "cases": [
+    {
+      "viewport": "1366x768",
+      "screenshot": "源码/results/login_page_screenshots/login_1366x768.png",
+      "sha256": "1d765ff820d936b5ed4dc0bf8349b715e5872b060d6f1f62f1b9e6f521be8a9e",
+      "checks": {
+        "hasCard": true,
+        "pageDisplay": "grid",
+        "pageBackground": "rgb(244, 246, 243)",
+        "cardBackground": "rgb(255, 255, 255)",
+        "cardRadius": "14px",
+        "cardRect": {
+          "x": 828,
+          "y": 165,
+          "width": 420,
+          "height": 410
+        },
+        "storyDisplay": "flex",
+        "storyRect": {
+          "x": 0,
+          "y": 0,
+          "width": 710,
+          "height": 768
+        },
+        "overflowX": false,
+        "scrollWidth": 1366,
+        "innerWidth": 1366,
+        "scrollHeight": 768,
+        "innerHeight": 768,
+        "console_errors": [],
+        "page_errors": []
+      }
+    },
+    {
+      "viewport": "390x844",
+      "screenshot": "源码/results/login_page_screenshots/login_390x844.png",
+      "sha256": "7a8d3308897add3cfe65b1e72ffa0468f206744085d27ceb4fd4bb16de98fe9c",
+      "checks": {
+        "hasCard": true,
+        "pageDisplay": "grid",
+        "pageBackground": "rgb(244, 246, 243)",
+        "cardBackground": "rgb(255, 255, 255)",
+        "cardRadius": "13px",
+        "cardRect": {
+          "x": 14,
+          "y": 184,
+          "width": 362,
+          "height": 451
+        },
+        "storyDisplay": "none",
+        "storyRect": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "overflowX": false,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "scrollHeight": 844,
+        "innerHeight": 844,
+        "console_errors": [],
+        "page_errors": []
+      }
+    }
+  ],
+  "regression_test": {
+    "command": "cd 源码 && node --test tests/test_login_styles.mjs",
+    "result": "4 tests pass",
+    "checks": [
+      "Login.jsx 显式导入 login.css，main.jsx 加载 styles.css tokens",
+      "Login.jsx 所有 login-* 类名均有 CSS 规则",
+      "login.css 使用的主题 tokens 均在 styles.css 定义且含移动端适配",
+      "构建产物 CSS 包含登录页关键选择器与主题 tokens"
+    ]
+  }
+}

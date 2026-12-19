@@ -5,6 +5,7 @@ import {
 } from 'lucide-react'
 import { useApp } from '../store.jsx'
 import { Button, Input, Notice } from '../components/UI.jsx'
+import '../login.css'
 
 export default function Login() {
   const { login, authError, checkSession } = useApp()
