@@ -20,8 +20,19 @@ export default function Dashboard() {
   const devices = data?.devices || []
   const registered = devices.filter(d => d.origin === 'REGISTERED_MYSQL')
   const benchmarks = data?.benchmark || []
+  const benchmarkMeta = data?.benchmark_meta || {}
+  const database = data?.database || {}
+  const dbCounts = database.counts || {}
+  const dbEventCount = dbCounts.event
+  const dbTreeCount = dbCounts.tree
+  const plot = (database.plots || [])[0]
+  const benchmarkReady = benchmarks.length > 0
+  const benchmarkPass = benchmarkReady && benchmarks.every(row => row.status === 'PASS')
   const flight = data?.midterm?.runtime_evidence?.flight
   const reviews = data?.review_count || 0
+  const decoyPercent = Number(totals.events) > 0
+    ? (Number(totals.truth_counts?.DECOY || 0) / Number(totals.events) * 100).toFixed(1)
+    : null
 
   const eventData = useMemo(() => Object.entries(totals.category_counts || {}).map(([key, value]) => ({
     label: categoryLabels[key] || key, value, color: categoryColors[key],
@@ -60,7 +71,7 @@ export default function Dashboard() {
       <div className="metric-item">
         <div className="metric-label"><Database size={15} />事件库 v1</div>
         <div className="metric-value">{formatNumber(totals.events)}<span>条 / {manifest.group_count || 30} 组</span></div>
-        <div className="metric-foot"><span className="tiny-dot green" />固定种子与 SHA-256 清单</div>
+        <div className="metric-foot"><span className="tiny-dot green" />固定种子与 SHA-256 清单{dbEventCount !== undefined ? ` · MySQL ${formatNumber(dbEventCount)} 条${dbEventCount === totals.events ? '一致' : '待核对'}` : ''}</div>
       </div>
       <div className="metric-item">
         <div className="metric-label"><Plane size={15} />仿真飞行器</div>
@@ -88,14 +99,14 @@ export default function Dashboard() {
       <Panel
         className="scene-panel"
         title="果园数字孪生"
-        subtitle="展示模型与正式 4000 株场景分离；未连接实时仿真"
+        subtitle="预览图由现有三维场景云端重渲染；MySQL 株级属性表与展示模型分开管理"
         action={<Button size="sm" variant="ghost" onClick={() => navigate('/orchard')}>进入果园<ArrowUpRight size={14} /></Button>}
         flush
       >
         <OrchardScene compact />
         <div className="scene-bottom-bar">
           <div><span>设计规模</span><strong>约 100 亩 / 4,000 株</strong></div>
-          <div><span>当前展示</span><strong>12 株 · 34 × 28 m</strong></div>
+          <div><span>MySQL 株级入库</span><strong>{dbTreeCount !== undefined ? `${formatNumber(dbTreeCount)} 株${plot?.plot_id ? ` · ${plot.plot_id}` : ''}` : '未导入'}</strong></div>
           <div><span>坐标状态</span><StatusBadge tone="orange">未配准</StatusBadge></div>
           <Button size="sm" onClick={() => navigate('/cockpit')}>查看飞行回放</Button>
         </div>
@@ -129,8 +140,8 @@ export default function Dashboard() {
     </div>
 
     <div className="dashboard-secondary-grid">
-      <Panel title="S0–S2 性能基线" subtitle="300 秒静态、无头、无 Arm 请求；不是飞行或相机任务 RTF" action={<StatusBadge tone="green">PASS</StatusBadge>}>
-        <LineChart
+      <Panel title="S0–S2 性能基线" subtitle={benchmarkMeta.degraded ? 'summary_table.csv 缺失，降级读取历史汇总；仅限静态无头基线' : '300 秒静态、无头、无 Arm 请求；不是飞行或相机任务 RTF'} action={<StatusBadge tone={benchmarkReady ? (benchmarkPass ? 'green' : 'neutral') : 'neutral'}>{benchmarkReady ? (benchmarkPass ? 'PASS' : '待核对') : '数据缺失'}</StatusBadge>}>
+        {benchmarkReady ? <LineChart
           height={190}
           unit=""
           yMin={0.998}
@@ -141,8 +152,8 @@ export default function Dashboard() {
             { name: 'RTF P10', data: benchmarks.map(row => row.rtf_p10), color: '#d99545' },
           ]}
           formatValue={value => Number(value).toFixed(4)}
-        />
-        <div className="panel-inline-note"><ShieldCheck size={14} />目标 RTF ≥ 0.9；arming 状态未直接观测，不能写成“已核实未解锁”。</div>
+        /> : <EmptyState compact title="性能基线证据缺失" description="未找到 results/sitl_benchmark/summary_table.csv 或历史汇总，不绘制推算曲线。" />}
+        <div className="panel-inline-note"><ShieldCheck size={14} />目标 RTF ≥ 0.9；arming 状态未直接观测，不能写成“已核实未解锁”。{benchmarkMeta.degraded && benchmarkMeta.source ? ` 来源：${benchmarkMeta.source}` : ''}</div>
       </Panel>
 
       <Panel title="事件库构成" subtitle="v1 / 30 组固定种子；不是实拍识别结果" action={<button className="text-button" onClick={() => navigate('/events')}>打开事件库<ArrowRight size={13} /></button>}>
@@ -150,7 +161,7 @@ export default function Dashboard() {
         <div className="event-truth-row">
           <span><i className="tiny-dot green" />REAL <strong>{formatNumber(totals.truth_counts?.REAL)}</strong></span>
           <span><i className="tiny-dot orange" />DECOY <strong>{formatNumber(totals.truth_counts?.DECOY)}</strong></span>
-          <span className="muted">诱饵占 40.4%</span>
+          <span className="muted">诱饵占 {decoyPercent !== null ? `${decoyPercent}%` : '—'}</span>
         </div>
       </Panel>
 

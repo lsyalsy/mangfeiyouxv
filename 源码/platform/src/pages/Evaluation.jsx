@@ -40,8 +40,12 @@ export default function Evaluation() {
   const navigate = useNavigate()
   const [tab, setTab] = useState('benchmark')
   const benchmark = data?.benchmark || []
+  const benchmarkMeta = data?.benchmark_meta || {}
   const pointcloud = data?.midterm?.runtime_evidence?.pointcloud
   const rows = benchmark
+  const hasResourceData = rows.some(row => row.cpu_mean_pct !== null && row.cpu_mean_pct !== undefined
+    && row.mem_peak_mb !== null && row.mem_peak_mb !== undefined)
+  const benchmarkPass = rows.length > 0 && rows.every(row => row.status === 'PASS')
 
   const exportBenchmark = () => {
     downloadCsv('mango-sitl-benchmark-evidence.csv', rows.map(row => ({
@@ -65,27 +69,34 @@ export default function Evaluation() {
     </div>
 
     {tab === 'benchmark' && <>
-      <div className="metric-strip">
-        {benchmark.map(row => <div className="metric-item" key={row.tier}><div className="metric-label"><span className={`tier-badge tier-${row.tier}`}>{row.tier}</span>{row.tier === 'S0' ? '空地形' : row.tier === 'S1' ? '1000 株' : '4000 株'}</div><div className="metric-value">{Number(row.rtf_mean).toFixed(3)}<span>RTF 均值</span></div><div className="metric-foot"><CheckCircle2 size={13} className="text-green" />P10 {Number(row.rtf_p10).toFixed(4)} · {row.duration_s} s</div></div>)}
-        <div className="metric-item"><div className="metric-label"><Clock3 size={15} />有效样本</div><div className="metric-value">{benchmark[0]?.measured_samples || 280}<span>点 / 每档</span></div><div className="metric-foot">clock_seen / completed / valid</div></div>
-      </div>
-      <div className="evaluation-grid">
-        <Panel title="RTF 均值与 P10" subtitle="纵轴范围放大以显示差异；目标 ≥0.9" action={<StatusBadge tone="green">PASS</StatusBadge>}>
-          <LineChart height={245} labels={benchmark.map(r => r.tier)} yMin={0.998} yMax={1.001} series={[
-            { name: 'RTF 均值', data: benchmark.map(r => r.rtf_mean), color: '#39785b' },
-            { name: 'RTF P10', data: benchmark.map(r => r.rtf_p10), color: '#d99545' },
-          ]} formatValue={v => Number(v).toFixed(4)} />
+      {benchmarkMeta.degraded && <Notice tone="warning" title="性能基线原始 CSV 缺失，已降级展示">
+        {benchmarkMeta.note} 当前来源：{benchmarkMeta.source || '无'}；缺失字段：{(benchmarkMeta.missing_fields || []).join('、') || '—'}。不从其他来源编造数值。
+      </Notice>}
+      {!rows.length ? <EmptyState icon={BarChart3} title="性能基线证据缺失" description="未找到 results/sitl_benchmark/summary_table.csv 或历史汇总，不绘制推算曲线。" /> : <>
+        <div className="metric-strip">
+          {benchmark.map(row => <div className="metric-item" key={row.tier}><div className="metric-label"><span className={`tier-badge tier-${row.tier}`}>{row.tier}</span>{row.tier === 'S0' ? '空地形' : row.tier === 'S1' ? '1000 株' : '4000 株'}</div><div className="metric-value">{Number(row.rtf_mean).toFixed(3)}<span>RTF 均值</span></div><div className="metric-foot"><CheckCircle2 size={13} className="text-green" />P10 {Number(row.rtf_p10).toFixed(4)} · {row.duration_s} s</div></div>)}
+          <div className="metric-item"><div className="metric-label"><Clock3 size={15} />有效样本</div><div className="metric-value">{benchmark[0]?.measured_samples ?? '—'}<span>点 / 每档</span></div><div className="metric-foot">clock_seen / completed / valid</div></div>
+        </div>
+        <div className="evaluation-grid">
+          <Panel title="RTF 均值与 P10" subtitle="纵轴范围放大以显示差异；目标 ≥0.9" action={<StatusBadge tone={benchmarkPass ? 'green' : 'neutral'}>{benchmarkPass ? 'PASS' : '待核对'}</StatusBadge>}>
+            <LineChart height={245} labels={benchmark.map(r => r.tier)} yMin={0.998} yMax={1.001} series={[
+              { name: 'RTF 均值', data: benchmark.map(r => r.rtf_mean), color: '#39785b' },
+              { name: 'RTF P10', data: benchmark.map(r => r.rtf_p10), color: '#d99545' },
+            ]} formatValue={v => Number(v).toFixed(4)} />
+          </Panel>
+          <Panel title="资源占用" subtitle={hasResourceData ? '历史采集值；不是当前实时 CPU / 内存' : 'CPU / 内存明细缺失，不展示推算值'}>
+            {hasResourceData ? <>
+              <BarChart height={245} data={benchmark.map(row => ({ label: row.tier, value: row.cpu_mean_pct, color: '#79a58a' }))} valueSuffix="%" />
+              <div className="resource-summary">{benchmark.map(row => <div key={row.tier}><span>{row.tier} 峰值内存</span><strong>{row.mem_peak_mb} MB</strong></div>)}</div>
+            </> : <EmptyState compact icon={BarChart3} title="资源明细缺失" description="summary_table.csv 未随仓库分发，当前降级来源不含 CPU 均值与内存峰值。" />}
+          </Panel>
+        </div>
+        <Panel title="原始基线记录" subtitle={benchmarkMeta.source ? `来源：${benchmarkMeta.source}` : '结果来自 results/sitl_benchmark/summary_table.csv'} flush>
+          <div className="table-wrap"><table className="data-table"><thead><tr><th>档位</th><th>状态</th><th>RTF 均值</th><th>RTF P10</th><th>最低</th><th>时长</th><th>CPU 均值</th><th>内存峰值</th><th>样本</th></tr></thead><tbody>
+            {benchmark.map(row => <tr key={row.tier}><td><strong>{row.tier}</strong></td><td><StatusBadge tone={row.status === 'PASS' ? 'green' : 'neutral'}>{row.status || '—'}</StatusBadge></td><td>{row.rtf_mean ?? '—'}</td><td>{row.rtf_p10 ?? '—'}</td><td>{row.rtf_min ?? '—'}</td><td>{row.elapsed_s != null ? `${row.elapsed_s} s` : '—'}</td><td>{row.cpu_mean_pct != null ? `${row.cpu_mean_pct}%` : '—'}</td><td>{row.mem_peak_mb != null ? `${row.mem_peak_mb} MB` : '—'}</td><td>{row.measured_samples ?? '—'}</td></tr>)}
+          </tbody></table></div>
         </Panel>
-        <Panel title="资源占用" subtitle="历史采集值；不是当前实时 CPU / 内存">
-          <BarChart height={245} data={benchmark.map(row => ({ label: row.tier, value: row.cpu_mean_pct, color: '#79a58a' }))} valueSuffix="%" />
-          <div className="resource-summary">{benchmark.map(row => <div key={row.tier}><span>{row.tier} 峰值内存</span><strong>{row.mem_peak_mb} MB</strong></div>)}</div>
-        </Panel>
-      </div>
-      <Panel title="原始基线记录" subtitle="结果来自 results/sitl_benchmark/summary_table.csv" flush>
-        <div className="table-wrap"><table className="data-table"><thead><tr><th>档位</th><th>状态</th><th>RTF 均值</th><th>RTF P10</th><th>最低</th><th>时长</th><th>CPU 均值</th><th>内存峰值</th><th>样本</th></tr></thead><tbody>
-          {benchmark.map(row => <tr key={row.tier}><td><strong>{row.tier}</strong></td><td><StatusBadge tone="green">{row.status}</StatusBadge></td><td>{row.rtf_mean}</td><td>{row.rtf_p10}</td><td>{row.rtf_min}</td><td>{row.elapsed_s} s</td><td>{row.cpu_mean_pct}%</td><td>{row.mem_peak_mb} MB</td><td>{row.measured_samples}</td></tr>)}
-        </tbody></table></div>
-      </Panel>
+      </>}
     </>}
 
     {tab === 'metrics' && <div className="metric-matrix">{metricGroups.map(group => <Panel key={group.group} title={group.group} flush>

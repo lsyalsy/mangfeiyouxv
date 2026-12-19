@@ -80,6 +80,32 @@ def load_manifest():
     return read_json(EVENTS_DIR / "manifest_v1.json", {})
 
 
+def _benchmark_fallback_rows():
+    """summary_table.csv 未随仓库分发时，降级读取已跟踪的历史汇总，不编造缺失字段。"""
+    midterm = read_json(RESULTS_DIR / "midterm_offline_status.json", {})
+    bench = (midterm.get("runtime_evidence") or {}).get("benchmark") or {}
+    rows = []
+    for tier in sorted(bench):
+        row = bench.get(tier) or {}
+        rows.append({
+            "tier": tier,
+            "status": row.get("status"),
+            "rtf_mean": row.get("rtf_mean"),
+            "rtf_p10": row.get("rtf_p10"),
+            "rtf_min": None,
+            "duration_s": row.get("duration_s"),
+            "elapsed_s": row.get("elapsed_s"),
+            "measured_samples": row.get("measured_samples"),
+            "cpu_mean_pct": None,
+            "mem_peak_mb": None,
+            "scope": row.get("scope"),
+            "arm_requests_sent_by_driver": row.get("arm_requests_sent_by_driver"),
+            "arming_state_evidence": row.get("arming_state_evidence"),
+            "source": "midterm_offline_status.json#runtime_evidence.benchmark",
+        })
+    return rows
+
+
 def load_benchmark():
     path = BENCHMARK_DIR / "summary_table.csv"
     try:
@@ -95,7 +121,34 @@ def load_benchmark():
                         pass
         return rows
     except FileNotFoundError:
-        return []
+        return _benchmark_fallback_rows()
+
+
+def benchmark_meta():
+    path = BENCHMARK_DIR / "summary_table.csv"
+    if path.is_file():
+        return {
+            "source": "源码/results/sitl_benchmark/summary_table.csv",
+            "degraded": False,
+            "missing_files": [],
+            "missing_fields": [],
+            "note": "CSV 原始基线记录",
+        }
+    if _benchmark_fallback_rows():
+        return {
+            "source": "源码/results/midterm_offline_status.json#runtime_evidence.benchmark",
+            "degraded": True,
+            "missing_files": ["源码/results/sitl_benchmark/summary_table.csv"],
+            "missing_fields": ["rtf_min", "cpu_mean_pct", "mem_peak_mb"],
+            "note": "summary_table.csv 未随仓库分发；降级读取已跟踪的历史汇总，缺失明细不编造。",
+        }
+    return {
+        "source": None,
+        "degraded": True,
+        "missing_files": ["源码/results/sitl_benchmark/summary_table.csv"],
+        "missing_fields": ["rtf_min", "cpu_mean_pct", "mem_peak_mb"],
+        "note": "性能基线证据缺失，未展示推算数据。",
+    }
 
 
 def historical_devices():
@@ -290,6 +343,8 @@ def bootstrap_payload(conn):
         "handoff": handoff,
         "midterm": midterm,
         "benchmark": load_benchmark(),
+        "benchmark_meta": benchmark_meta(),
+        "database": repository.business_summary(conn),
         "dem": {"meta": dem, "candidate": candidate},
         "showcase": showcase,
         "devices": historical_devices() + repository.list_devices(conn),
@@ -543,6 +598,13 @@ class Handler(BaseHTTPRequestHandler):
                 return self._json(200, live_control.mqtt_telemetry(device_id, limit))
             if path == "/api/events":
                 return self._json(200, events_payload(query, repository.review_map(conn)))
+            if path == "/api/trees":
+                plot_id = query.get("plot_id", ["P01"])[0]
+                page = max(1, int(query.get("page", ["1"])[0]))
+                page_size = min(200, max(1, int(query.get("pageSize", ["25"])[0])))
+                search = query.get("q", [""])[0].strip()[:60]
+                return self._json(200, repository.list_trees(
+                    conn, plot_id=plot_id, page=page, page_size=page_size, search=search))
             if path == "/api/missions":
                 return self._json(200, mission_payload(conn))
             if path == "/api/routes":
@@ -567,6 +629,7 @@ class Handler(BaseHTTPRequestHandler):
                     "handoff": read_json(RESULTS_DIR / "wsl_runtime_handoff.json", {}),
                     "midterm": read_json(RESULTS_DIR / "midterm_offline_status.json", {}),
                     "benchmark": load_benchmark(),
+                    "benchmark_meta": benchmark_meta(),
                     "flight_summary": read_json(EVIDENCE_RUN_DIR / "flight_summary.json", {}),
                 })
             return self._error(404, "接口不存在")
@@ -907,7 +970,7 @@ class Handler(BaseHTTPRequestHandler):
         })
 
     def _scene_asset(self, filename):
-        if not re.fullmatch(r"[\w\-. ()]+\.(?:png|jpg|jpeg|glb)", filename, re.I):
+        if not re.fullmatch(r"[\w\-. ()]+\.(?:png|jpg|jpeg|webp|glb)", filename, re.I):
             return self._error(400, "不支持的场景资源")
         path = (SHOWCASE_DIR / filename).resolve()
         if path.parent != SHOWCASE_DIR.resolve() or not path.is_file():

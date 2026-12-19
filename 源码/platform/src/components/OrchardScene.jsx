@@ -85,7 +85,7 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
         setLoading(false)
       }, undefined, () => {
         if (disposed) return
-        setError('GLB 加载失败，已切换为渲染图')
+        setError('GLB 未随仓库分发，已保留云端重新渲染图（非原始证据）')
         setMode('image')
         setLoading(false)
       })
@@ -169,13 +169,14 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
   return <div className={`orchard-scene ${compact ? 'scene-compact' : ''}`}>
     <div className="scene-canvas" ref={mountRef} />
     {mode === 'image' && <picture>
-      <source srcSet="/scene-assets/orchard_overview.webp?v=polished-1" type="image/webp" />
-      <img className="scene-poster" src="/scene-assets/orchard_overview_fallback.jpg?v=polished-1" alt="12 株芒果树局部展示场景优化渲染图，非真实果园测绘" />
+      <source srcSet="/scene-assets/orchard_overview.webp?v=cloud-rerender-20261219" type="image/webp" />
+      <img className="scene-poster" src="/scene-assets/orchard_overview_fallback.jpg?v=cloud-rerender-20261219" alt="云端重新渲染的果园三维场景示意，非原始展示证据，非真实测绘" />
     </picture>}
     <div className="scene-vignette" aria-hidden="true" />
     <div className="scene-top-left">
-      <span className="scene-label"><i />{showFlight ? 'SITL 历史轨迹 · 独立坐标' : '局部展示场景 · 12 株'}</span>
-      {!showFlight && <span className="scene-sublabel">34 × 28 m 样地 · 非真实测绘</span>}
+      <span className="scene-label"><i />{showFlight ? 'SITL 历史轨迹 · 独立坐标' : (mode === 'image' ? '云端重新渲染示意' : '局部展示场景 · 12 株')}</span>
+      {!showFlight && <span className="scene-sublabel">{mode === 'image' ? '由现有三维场景截取 · 非原始证据 / 非真实测绘' : '34 × 28 m 样地 · 非真实测绘'}</span>}
+      {showFlight && mode === 'image' && <span className="scene-sublabel">底图为云端重新渲染 · 非原始证据</span>}
     </div>
     <div className="scene-mode-switch">
       <button className={mode === 'image' ? 'active' : ''} onClick={() => setMode('image')}><ImageIcon size={14} />渲染图</button>
@@ -197,7 +198,7 @@ export default function OrchardScene({ compact = false, showFlight = false, trac
         </div>}
       </div>
     </div>
-    <div className="scene-scale"><span>{showFlight ? '独立轨迹坐标视图' : '12 株展示样地'}</span><small>{showFlight ? '不与真实果园坐标叠合' : '非 UTM / 未与起飞点配准'}</small></div>
+    <div className="scene-scale"><span>{showFlight ? '独立轨迹坐标视图' : (mode === 'image' ? '云端重新渲染示意' : '12 株展示样地')}</span><small>{showFlight ? '不与真实果园坐标叠合' : (mode === 'image' ? '非原始展示证据' : '非 UTM / 未与起飞点配准')}</small></div>
     <div className="scene-compass" aria-hidden="true"><span>N</span><i /></div>
   </div>
 }

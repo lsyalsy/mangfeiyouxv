@@ -1,11 +1,11 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import {
   TreePine, Map as MapIcon, Database, Box, Layers, Mountain,
   Crosshair, FileWarning, CheckCircle2, ArrowRight, Search, Download,
 } from 'lucide-react'
-import { useApp, downloadJson } from '../store.jsx'
-import { PageHeader, Panel, Button, StatusBadge, Notice, KeyValue } from '../components/UI.jsx'
+import { api, useApp, downloadJson, formatNumber } from '../store.jsx'
+import { PageHeader, Panel, Button, StatusBadge, Notice, KeyValue, EmptyState, Pagination, Input } from '../components/UI.jsx'
 import OrchardLiveTab from '../components/OrchardLiveTab.jsx'
 import { BarChart } from '../components/Charts.jsx'
 
@@ -17,6 +17,36 @@ export default function Orchard() {
   const candidate = data?.dem?.candidate || {}
   const showcase = data?.showcase || {}
   const trees = showcase.trees || []
+  const database = data?.database || {}
+  const dbCounts = database.counts || {}
+  const plot = (database.plots || [])[0] || {}
+  const activePlotId = plot.plot_id || 'P01'
+  const dbTreeCount = dbCounts.tree
+  const [treePage, setTreePage] = useState(1)
+  const [treeSearch, setTreeSearch] = useState('')
+  const [treeData, setTreeData] = useState(null)
+  const [treeLoading, setTreeLoading] = useState(false)
+  const [treeError, setTreeError] = useState('')
+
+  useEffect(() => {
+    if (tab !== 'trees') return undefined
+    let alive = true
+    setTreeLoading(true)
+    setTreeError('')
+    const timer = setTimeout(async () => {
+      try {
+        const params = new URLSearchParams({ plot_id: activePlotId, page: treePage, pageSize: 20 })
+        if (treeSearch.trim()) params.set('q', treeSearch.trim())
+        const result = await api(`/api/trees?${params}`)
+        if (alive) setTreeData(result)
+      } catch (err) {
+        if (alive) setTreeError(err.message || '株级数据读取失败')
+      } finally {
+        if (alive) setTreeLoading(false)
+      }
+    }, 250)
+    return () => { alive = false; clearTimeout(timer) }
+  }, [tab, treePage, treeSearch, activePlotId])
 
   const exportTreeIndex = () => {
     downloadJson('mango-showcase-tree-index.json', {
@@ -37,7 +67,7 @@ export default function Orchard() {
       <div className="metric-item"><div className="metric-label"><TreePine size={15} />设计规模</div><div className="metric-value">4,000<span>株 / 约 100 亩</span></div><div className="metric-foot">3,300–5,500 株设计范围</div></div>
       <div className="metric-item"><div className="metric-label"><Box size={15} /> live 果园实例</div><div className="metric-value">4,921<span>株</span></div><div className="metric-foot">唯一树 ID · 统一 2 倍尺度</div></div>
       <div className="metric-item"><div className="metric-label"><Mountain size={15} />候选 DEM</div><div className="metric-value">235 × 280<span>m</span></div><div className="metric-foot">约 98.7 亩 · 边界未确认</div></div>
-      <div className="metric-item"><div className="metric-label"><Database size={15} />株级语义</div><div className="metric-value">ID<span>独立属性 / 可寻址</span></div><div className="metric-foot">正式真实属性表尚未接入</div></div>
+      <div className="metric-item"><div className="metric-label"><Database size={15} />MySQL 株级入库</div><div className="metric-value">{dbTreeCount !== undefined ? formatNumber(dbTreeCount) : '—'}<span>株</span></div><div className="metric-foot">{plot.plot_id ? `地块 ${plot.plot_id} · ${plot.data_origin || '—'} · 名义 ${plot.area_mu ?? '—'} 亩` : '尚未导入 MySQL'}</div></div>
     </div>
 
     <div className="sub-tabs">
@@ -75,22 +105,35 @@ export default function Orchard() {
         </div>
       </Panel>
       <Panel title="高程与坡度（候选窗口）" subtitle="只描述该公开 DEM 窗口，不外推为真实果园条件">
-        <BarChart horizontal height={170} data={[
-          { label: '最低高程', value: dem.elevation_m?.min || 1245.77, color: '#87a98d' },
-          { label: '最高高程', value: dem.elevation_m?.max || 1357.46, color: '#d4a45d' },
-          { label: '平均坡度 ×5', value: (dem.slope_deg?.mean || 23.67) * 5, color: '#7898b0' },
-          { label: '最大坡度 ×5', value: (dem.slope_deg?.max || 43.78) * 5, color: '#c8795f' },
-        ]} valueSuffix="" />
-        <p className="chart-footnote">高程单位 m；坡度项为便于同图显示乘以 5，实际数值见左侧字段。台地阶坎参数仍需现场或可靠资料核对。</p>
+        {dem.elevation_m && dem.slope_deg ? <>
+          <BarChart horizontal height={170} data={[
+            { label: '最低高程', value: dem.elevation_m.min, color: '#87a98d' },
+            { label: '最高高程', value: dem.elevation_m.max, color: '#d4a45d' },
+            { label: '平均坡度 ×5', value: dem.slope_deg.mean * 5, color: '#7898b0' },
+            { label: '最大坡度 ×5', value: dem.slope_deg.max * 5, color: '#c8795f' },
+          ]} valueSuffix="" />
+          <p className="chart-footnote">高程单位 m；坡度项为便于同图显示乘以 5，实际数值见左侧字段。台地阶坎参数仍需现场或可靠资料核对。</p>
+        </> : <EmptyState compact icon={Mountain} title="DEM 元数据缺失" description="results/dem_candidate_26p5_101p7/mango_terrain_meta.json 未随仓库分发，不展示默认高程/坡度数值。" />}
       </Panel>
     </div>}
 
-    {tab === 'trees' && <Panel flush title="展示场景株级索引" subtitle="SHOW-T 仅用于模型展示；正式字段应包含 tree_id、xyz、row/col、h/crown/volume、lad/density、health、variety/age">
-      <div className="table-wrap"><table className="data-table"><thead><tr><th>展示 ID</th><th>X / m</th><th>Y / m</th><th>Z / m</th><th>模型变体</th><th>坐标性质</th></tr></thead><tbody>
-        {trees.map(tree => <tr key={tree.display_id}><td><strong className="table-primary">{tree.display_id}</strong></td><td>{tree.x_m}</td><td>{tree.y_m}</td><td>{tree.z_m}</td><td>variant {tree.variant}</td><td><span className="scope-text">仅展示位置，不是真实树位或正式属性表</span></td></tr>)}
-      </tbody></table></div>
-      <div className="table-footer"><span className="muted small">共 {trees.length} 条展示记录。平台没有把它们复制成 4000 条“真实树木”。</span><Button size="sm" onClick={() => navigate('/events')}>查看事件如何按 tree_id 关联<ArrowRight size={14} /></Button></div>
-    </Panel>}
+    {tab === 'trees' && <>
+      <Panel flush title="MySQL 株级属性表" subtitle={plot.plot_id ? `地块 ${plot.plot_id} · ${plot.name || ''} · 入库 ${formatNumber(treeData?.total ?? dbTreeCount ?? 0)} 株 · 来源 ${plot.data_origin || '—'}` : 'MySQL 尚未导入地块数据'} action={<div className="search-input"><Search size={15} /><Input value={treeSearch} onChange={event => { setTreeSearch(event.target.value); setTreePage(1) }} placeholder="搜索 tree_id / block_id" /></div>}>
+        {treeError && <Notice tone="warning" title="株级数据读取失败">{treeError}</Notice>}
+        {treeLoading && !treeData ? <EmptyState compact title="正在读取 MySQL 株级属性…" /> : (treeData?.items?.length ? <>
+          <div className="table-wrap"><table className="data-table"><thead><tr><th>tree_id</th><th>行 / 列</th><th>X / Y / Z (m)</th><th>树高 m</th><th>冠幅 m</th><th>冠层体积 m³</th><th>健康等级</th><th>分块</th></tr></thead><tbody>
+            {treeData.items.map(tree => <tr key={tree.tree_id}><td><strong className="table-primary">{tree.tree_id}</strong></td><td>{tree.row_no} / {tree.col_no}</td><td>{Number(tree.x).toFixed(1)} / {Number(tree.y).toFixed(1)} / {Number(tree.z).toFixed(1)}</td><td>{Number(tree.height_m).toFixed(2)}</td><td>{Number(tree.crown_diam_m).toFixed(2)}</td><td>{Number(tree.crown_volume_m3).toFixed(2)}</td><td>{tree.health_class}</td><td>{tree.block_id}</td></tr>)}
+          </tbody></table></div>
+          <Pagination page={treeData.page} pageSize={treeData.page_size} total={treeData.total} onPage={setTreePage} />
+        </> : <EmptyState title="MySQL 尚无株级数据" description="请先运行场景生成器将 4,000 株写入 plot/tree 表；页面不编造株级属性。" />)}
+      </Panel>
+      <Panel flush title="展示模型 12 株索引（SHOW-T，仅展示）" subtitle="展示场景 manifest 的 12 个 SHOW-T 坐标；与 MySQL 正式属性表分开管理">
+        <div className="table-wrap"><table className="data-table"><thead><tr><th>展示 ID</th><th>X / m</th><th>Y / m</th><th>Z / m</th><th>模型变体</th><th>坐标性质</th></tr></thead><tbody>
+          {trees.map(tree => <tr key={tree.display_id}><td><strong className="table-primary">{tree.display_id}</strong></td><td>{tree.x_m}</td><td>{tree.y_m}</td><td>{tree.z_m}</td><td>variant {tree.variant}</td><td><span className="scope-text">仅展示位置，不是真实树位或正式属性表</span></td></tr>)}
+        </tbody></table></div>
+        <div className="table-footer"><span className="muted small">共 {trees.length} 条展示记录；MySQL 正式株级表 {formatNumber(dbTreeCount ?? 0)} 株，两者不混用。</span><Button size="sm" onClick={() => navigate('/events')}>查看事件如何按 tree_id 关联<ArrowRight size={14} /></Button></div>
+      </Panel>
+    </>}
 
     {tab === 'assets' && <div className="terrain-grid">
       <Panel title="已入库资产" subtitle="模型、材质与作者授权以源目录 ASSET_CREDITS.md 为准">

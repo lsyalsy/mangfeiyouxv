@@ -100,6 +100,71 @@ def create_device(conn, *, body: dict, user: dict) -> tuple[dict, str]:
     return result, token
 
 
+def business_summary(conn) -> dict:
+    """返回 MySQL 业务表计数、地块元数据与事件分类统计（供页面口径核对）。"""
+    tables = ("plot", "tree", "obstacle", "event", "device", "telemetry",
+              "event_review", "mission_draft", "route_draft")
+    counts = {}
+    with conn.cursor() as cursor:
+        for table in tables:
+            cursor.execute(f"SELECT COUNT(*) AS n FROM `{table}`")
+            counts[table] = int(cursor.fetchone()["n"])
+        cursor.execute(
+            "SELECT plot_id,name,area_mu,tree_count,data_origin,row_spacing_m,"
+            "tree_spacing_m,slope_mean_deg,slope_max_deg FROM plot ORDER BY plot_id"
+        )
+        plots = cursor.fetchall()
+        cursor.execute(
+            "SELECT category, COUNT(*) AS n FROM event GROUP BY category ORDER BY category"
+        )
+        event_categories = {row["category"]: int(row["n"]) for row in cursor.fetchall()}
+        cursor.execute(
+            "SELECT truth_label, COUNT(*) AS n FROM event GROUP BY truth_label ORDER BY truth_label"
+        )
+        event_truth = {row["truth_label"]: int(row["n"]) for row in cursor.fetchall()}
+    return {
+        "counts": counts,
+        "plots": plots,
+        "event_category_counts": event_categories,
+        "event_truth_counts": event_truth,
+    }
+
+
+def list_trees(conn, *, plot_id: str = "P01", page: int = 1, page_size: int = 25,
+               search: str = "") -> dict:
+    """分页读取 MySQL 株级属性表；只读，不修改数据。"""
+    plot_id = str(plot_id or "").strip()
+    if not plot_id or len(plot_id) > 40:
+        raise ValueError("plot_id 不合法")
+    page = max(1, int(page))
+    page_size = min(200, max(1, int(page_size)))
+    search = str(search or "").strip()[:60]
+    where = "plot_id=%s"
+    params: list[Any] = [plot_id]
+    if search:
+        where += " AND (tree_id LIKE %s OR block_id LIKE %s)"
+        like = f"%{search}%"
+        params.extend([like, like])
+    offset = (page - 1) * page_size
+    with conn.cursor() as cursor:
+        cursor.execute(f"SELECT COUNT(*) AS n FROM tree WHERE {where}", params)
+        total = int(cursor.fetchone()["n"])
+        cursor.execute(
+            "SELECT tree_id,plot_id,row_no,col_no,x,y,z,height_m,crown_diam_m,"
+            "crown_volume_m3,canopy_density,health_class,block_id,mesh_lod,updated_at "
+            f"FROM tree WHERE {where} ORDER BY row_no,col_no LIMIT %s OFFSET %s",
+            [*params, page_size, offset],
+        )
+        rows = cursor.fetchall()
+    return {
+        "plot_id": plot_id,
+        "page": page,
+        "page_size": page_size,
+        "total": total,
+        "items": rows,
+    }
+
+
 def list_devices(conn) -> list[dict]:
     with conn.cursor() as cursor:
         cursor.execute(

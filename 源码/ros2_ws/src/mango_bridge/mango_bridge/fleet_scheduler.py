@@ -120,7 +120,7 @@ def _segment_distance_2d(a, b, c, d):
     return math.hypot(px - qx, py - qy), t, s
 
 
-def detect_route_conflicts(routes, min_separation_m=3.0,
+def detect_route_conflicts(routes, min_separation_m=5.0,
                            vertical_layer_separation_m=5.0):
     """检测水平交叉/间隔不足；高度层差足够时判为已分层。
 

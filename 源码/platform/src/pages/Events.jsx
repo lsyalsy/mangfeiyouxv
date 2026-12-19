@@ -4,7 +4,7 @@ import {
   Search, Download, AlertTriangle, Bug, Leaf, HelpCircle, Flame,
   MapPin, ShieldQuestion, FlaskConical, Check, RotateCcw, ChevronRight,
 } from 'lucide-react'
-import { api, useApp, downloadCsv, categoryLabels, actionLabels, truthLabels, disposalLabels } from '../store.jsx'
+import { api, useApp, downloadCsv, formatNumber, categoryLabels, actionLabels, truthLabels, disposalLabels } from '../store.jsx'
 import {
   PageHeader, Panel, Button, Input, Select, StatusBadge, Drawer, Field,
   Textarea, Notice, KeyValue, Pagination, EmptyState, Modal,
@@ -15,7 +15,16 @@ const categoryTones = { PEST: 'orange', DISEASE: 'yellow', GROWTH: 'green', FORE
 const actionTones = { SPRAY_UP: 'orange', STOP: 'red', RECHECK: 'blue' }
 
 export default function Events() {
-  const { toast, refresh, canWrite } = useApp()
+  const { toast, refresh, canWrite, data: bootstrapData } = useApp()
+  const db = bootstrapData?.database || {}
+  const manifestTotals = bootstrapData?.manifest?.totals || {}
+  const dbEventCount = db.counts?.event
+  const manifestEventCount = manifestTotals.events
+  const eventCategories = ['PEST', 'DISEASE', 'GROWTH', 'FOREIGN', 'FIRE']
+  const categoryConsistent = eventCategories.every(key =>
+    Number(db.event_category_counts?.[key]) === Number(manifestTotals.category_counts?.[key]))
+  const eventConsistent = dbEventCount !== undefined
+    && dbEventCount === manifestEventCount && categoryConsistent
   const [params, setParams] = useSearchParams()
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -102,13 +111,16 @@ export default function Events() {
   }
 
   return (<div className="page">
-    <PageHeader eyebrow="EVENT LIBRARY / v1 只读" title="事件与处方" description="30 组、3,676 条固定种子注入事件。事件坐标尚未与候选 DEM、UTM 和起飞点配准。" actions={<>
+    <PageHeader eyebrow="EVENT LIBRARY / v1 只读" title="事件与处方" description={`${bootstrapData?.manifest?.group_count ?? 30} 组、${formatNumber(manifestEventCount ?? 3676)} 条固定种子注入事件。事件坐标尚未与候选 DEM、UTM 和起飞点配准。`} actions={<>
       <Button icon={FlaskConical} onClick={() => setTestOpen(true)}>处方规则试算</Button>
       <Button icon={Download} onClick={exportFiltered}>导出筛选</Button>
     </>} />
     <Notice tone="warning" title="注入事件 ≠ 实拍识别结果；v1 疑似事件按旧规则 RECHECK">
       新生成器默认 suspected_spray15（疑似轻度 +15%），但本页读取的是已归档 v1，不能用新策略覆盖旧动作。证据图路径仅为索引，不代表图片文件已采集或授权。
     </Notice>
+    {dbEventCount !== undefined && <Notice tone={eventConsistent ? 'info' : 'warning'} title="MySQL 事件表核对">
+      MySQL event 表 {formatNumber(dbEventCount)} 条（{eventCategories.map(key => `${categoryLabels[key]} ${formatNumber(db.event_category_counts?.[key] ?? 0)}`).join(' / ')}）；{eventConsistent ? `与 v1 manifest（${formatNumber(manifestEventCount)} 条 / ${bootstrapData?.manifest?.group_count ?? '—'} 组）分类计数一致。` : `与 v1 manifest（${formatNumber(manifestEventCount)} 条）不一致，请核对导入数据。`}
+    </Notice>}
     {!canWrite && <Notice tone="info" title="当前为只读查看者">事件查询、筛选、导出和处方规则试算均可用；人工复核、修改备注与清除复核需要编辑成员或管理员权限。</Notice>}
 
     <div className="event-category-grid">

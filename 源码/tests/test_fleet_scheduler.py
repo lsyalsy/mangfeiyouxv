@@ -59,6 +59,18 @@ class SchedulerTests(unittest.TestCase):
         ]
         self.assertEqual(scheduler.detect_route_conflicts(routes), [])
 
+    def test_default_min_separation_matches_five_meter_metric(self):
+        # 文档口径“最小间隔 ≥5 m”：默认 4 m 平行间隔应报冲突，5 m 不报。
+        def parallel(offset):
+            return [
+                {"drone_id": "a", "points": ((-10, 0, -10), (10, 0, -10))},
+                {"drone_id": "b", "points": ((-10, offset, -10), (10, offset, -10))},
+            ]
+        conflicts = scheduler.detect_route_conflicts(parallel(4.0))
+        self.assertEqual(len(conflicts), 1)
+        self.assertAlmostEqual(conflicts[0]["min_horizontal_m"], 4.0, places=3)
+        self.assertEqual(scheduler.detect_route_conflicts(parallel(5.0)), [])
+
     def test_no_duplicate_drone_assignment_and_queue_when_empty(self):
         tasks = [scheduler.MissionTask(f"t{i}", "Z1", ((0, 0, -8), (1, 1, -8)))
                  for i in range(3)]

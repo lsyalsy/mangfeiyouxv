@@ -32,7 +32,10 @@ export default function Cockpit() {
 
   const points = flight?.track?.points || []
   const summary = flight?.summary || {}
-  const duration = summary.ulog_duration_s || points.at(-1)?.t || 46
+  const trackWarning = flight?.track?.warning || ''
+  const hasTrack = points.length > 0
+  const hasSummary = Object.keys(summary).length > 0 && summary.ulog_duration_s !== undefined
+  const duration = summary.ulog_duration_s || points.at(-1)?.t || 0
   const activeIndex = Math.max(0, Math.min(points.length - 1, Math.floor(progress * (points.length - 1))))
   const current = points[activeIndex]
   const speedMs = current ? Math.sqrt((current.vx || 0) ** 2 + (current.vy || 0) ** 2 + (current.vz || 0) ** 2) : 0
@@ -93,9 +96,11 @@ export default function Cockpit() {
     <div className="cockpit-divider" />
     <div className="cockpit-panel-title"><span>历史飞行回放 · 2026-12-11 square</span><span>只读 ULog / 话题文本</span></div>
     <div className="cockpit-notice">
-      <Notice tone="warning" title="这是空场景 square 航线，不是果园作业">
+      {hasSummary ? <Notice tone="warning" title="这是空场景 square 航线，不是果园作业">
         最大相对 home 高度约 {formatNumber(summary.mission_max_altitude_above_home_z_m, 2)} m（任务段）；AUTO_RTL 先爬升，全程最大高度约 {formatNumber(summary.max_altitude_above_home_z_m, 2)} m，两者不能混写。
-      </Notice>
+      </Notice> : <Notice tone="warning" title="历史飞行摘要文件缺失，回放已降级">
+        flight_summary.json 未随仓库分发，任务段/全程高度与控制器结论不可用；页面不展示推测值，也不伪造轨迹曲线。
+      </Notice>}
     </div>
 
     <div className="cockpit-layout">
@@ -104,7 +109,7 @@ export default function Cockpit() {
         {devices.map((device, index) => <button key={device.id} className={`cockpit-device ${index === 0 ? 'selected' : ''}`} onClick={() => index !== 0 && navigate('/devices?device=' + device.id)}>
           <span className="drone-symbol"><Plane size={20} /></span>
           <div><strong>{device.name}</strong><small>{device.namespace || device.id}</small><span><i className="tiny-dot gray" />当前未连接</span></div>
-          {index === 0 && <StatusBadge tone="green">有回放</StatusBadge>}
+          {index === 0 && (hasTrack ? <StatusBadge tone="green">有回放</StatusBadge> : <StatusBadge tone="neutral">证据缺失</StatusBadge>)}
         </button>)}
         <div className="cockpit-divider" />
         <div className="cockpit-panel-title"><span>历史架次</span></div>
@@ -125,35 +130,39 @@ export default function Cockpit() {
 
       <section className="cockpit-stage">
         <div className="cockpit-scene-wrap">
-          <OrchardScene compact showFlight track={points} />
-          <div className="cockpit-live-tag"><span className="replay-dot" />LOG REPLAY · SITL</div>
-          <div className="cockpit-flight-overlay top-left">
-            <span>PX4 LOCAL NED</span><strong>{current ? `X ${current.x.toFixed(2)}  Y ${current.y.toFixed(2)}` : '—'}</strong><small>非果园 ENU / UTM 坐标</small>
-          </div>
-          <div className="cockpit-flight-overlay top-right">
-            <span>DATA SOURCE</span><strong>vehicle_local_position</strong><small>抽样轨迹 · {points.length} 点</small>
-          </div>
-          <div className="flight-instruments">
-            <div><Gauge size={16} /><span>地速</span><strong>{horizontalSpeed.toFixed(2)}<small>m/s</small></strong></div>
-            <div><ArrowUpFromLine size={16} /><span>相对高度</span><strong>{altitude.toFixed(2)}<small>m</small></strong></div>
-            <div><Navigation size={16} /><span>三维速度</span><strong>{speedMs.toFixed(2)}<small>m/s</small></strong></div>
-            <div><Timer size={16} /><span>日志时间</span><strong>{(current?.t || 0).toFixed(1)}<small>s</small></strong></div>
-            <div><Battery size={16} /><span>电量</span><strong className="instrument-unavailable">未接入<small>—</small></strong></div>
-          </div>
+          {hasTrack ? <>
+            <OrchardScene compact showFlight track={points} />
+            <div className="cockpit-live-tag"><span className="replay-dot" />LOG REPLAY · SITL</div>
+            <div className="cockpit-flight-overlay top-left">
+              <span>PX4 LOCAL NED</span><strong>{current ? `X ${current.x.toFixed(2)}  Y ${current.y.toFixed(2)}` : '—'}</strong><small>非果园 ENU / UTM 坐标</small>
+            </div>
+            <div className="cockpit-flight-overlay top-right">
+              <span>DATA SOURCE</span><strong>vehicle_local_position</strong><small>抽样轨迹 · {points.length} 点</small>
+            </div>
+            <div className="flight-instruments">
+              <div><Gauge size={16} /><span>地速</span><strong>{horizontalSpeed.toFixed(2)}<small>m/s</small></strong></div>
+              <div><ArrowUpFromLine size={16} /><span>相对高度</span><strong>{altitude.toFixed(2)}<small>m</small></strong></div>
+              <div><Navigation size={16} /><span>三维速度</span><strong>{speedMs.toFixed(2)}<small>m/s</small></strong></div>
+              <div><Timer size={16} /><span>日志时间</span><strong>{(current?.t || 0).toFixed(1)}<small>s</small></strong></div>
+              <div><Battery size={16} /><span>电量</span><strong className="instrument-unavailable">未接入<small>—</small></strong></div>
+            </div>
+          </> : <div style={{ height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f7faf6' }}>
+            <EmptyState icon={RouteIcon} title="历史轨迹文件缺失，回放已降级" description={`${trackWarning || 'fmu_out_vehicle_local_position.txt 未随仓库分发'}；不使用估算轨迹或伪造曲线。`} />
+          </div>}
         </div>
         <div className="replay-controls">
-          <button className="replay-play" onClick={togglePlay} disabled={!points.length} aria-label={playing ? '暂停' : '播放'}>{playing ? <Pause size={19} /> : <Play size={19} />}</button>
-          <button className="icon-button" onClick={reset} title="回到起点"><RotateCcw size={16} /></button>
-          <span className="replay-time">{(progress * duration).toFixed(1)} / {duration.toFixed(1)} s</span>
-          <input className="replay-range" type="range" min="0" max="1" step="0.001" value={progress} onChange={e => seek(e.target.value)} aria-label="回放进度" />
+          <button className="replay-play" onClick={togglePlay} disabled={!hasTrack} aria-label={playing ? '暂停' : '播放'}>{playing ? <Pause size={19} /> : <Play size={19} />}</button>
+          <button className="icon-button" onClick={reset} title="回到起点" disabled={!hasTrack}><RotateCcw size={16} /></button>
+          <span className="replay-time">{hasTrack ? `${(progress * duration).toFixed(1)} / ${duration.toFixed(1)} s` : '— / — s'}</span>
+          <input className="replay-range" type="range" min="0" max="1" step="0.001" value={progress} onChange={e => seek(e.target.value)} aria-label="回放进度" disabled={!hasTrack} />
           <Select value={speed} onChange={e => setSpeed(Number(e.target.value))} aria-label="回放速度" className="speed-select"><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></Select>
-          <StatusBadge tone={playing ? 'blue' : 'neutral'}>{playing ? '回放中' : progress >= 1 ? '已完成' : '已暂停'}</StatusBadge>
+          <StatusBadge tone={playing ? 'blue' : 'neutral'}>{!hasTrack ? '无轨迹数据' : playing ? '回放中' : progress >= 1 ? '已完成' : '已暂停'}</StatusBadge>
         </div>
       </section>
 
       <aside className="cockpit-right-panel">
         <div className="cockpit-panel-title"><span>飞行摘要</span><FileText size={15} /></div>
-        <div className="flight-result"><CheckCircle2 size={20} /><div><strong>控制器流程完成</strong><span>RTL → landed → disarmed</span></div></div>
+        {hasSummary ? <div className="flight-result"><CheckCircle2 size={20} /><div><strong>控制器流程完成</strong><span>RTL → landed → disarmed</span></div></div> : <Notice tone="warning" title="摘要文件缺失">flight_summary.json 未随仓库分发，不显示完成结论。</Notice>}
         <KeyValue items={[
           { label: '总日志时长', value: `${formatNumber(summary.ulog_duration_s, 3)} s` },
           { label: 'Arm → Disarm', value: `${formatNumber(summary.disarmed_t_s - summary.armed_t_s, 3)} s` },
@@ -164,20 +173,20 @@ export default function Cockpit() {
         ]} />
         <div className="cockpit-divider" />
         <div className="cockpit-panel-title"><span>航点</span><span>{flight?.route?.waypoints?.length || 0}</span></div>
-        <div className="waypoint-list">{flight?.route?.waypoints?.map((wp, index) => <div key={wp.name} className={index === 0 ? 'active' : ''}>
+        {flight?.route?.waypoints?.length ? <div className="waypoint-list">{flight.route.waypoints.map((wp, index) => <div key={wp.name} className={index === 0 ? 'active' : ''}>
           <span>{String(index + 1).padStart(2, '0')}</span><div><strong>{wp.name}</strong><small>x {wp.x.toFixed(2)} · y {wp.y.toFixed(2)} · z {wp.z.toFixed(2)}</small></div><em>{wp.hold_s}s</em>
-        </div>)}</div>
+        </div>)}</div> : <p className="live-hint">航点文件 waypoints.json 未随仓库分发。</p>}
         <p className="coordinate-warning"><TriangleAlert size={13} />{flight?.route?.comment}</p>
         <Button className="full-width" icon={Maximize2} onClick={() => navigate('/evidence')}>查看 ULog 与原始话题</Button>
       </aside>
     </div>
 
     <div className="cockpit-bottom-grid">
-      <Panel title="高度与垂直速度" subtitle="从真实 local_position 文本抽样；横轴为日志相对秒">
-        <LineChart height={180} labels={chartPoints.map(p => p.t.toFixed(0))} series={[
+      <Panel title="高度与垂直速度" subtitle={chartPoints.length ? '从真实 local_position 文本抽样；横轴为日志相对秒' : '轨迹文件缺失，不绘制推算曲线'}>
+        {chartPoints.length ? <LineChart height={180} labels={chartPoints.map(p => p.t.toFixed(0))} series={[
           { name: 'NED z（m）', data: chartPoints.map(p => p.z), color: '#39785b' },
           { name: 'vz（m/s）', data: chartPoints.map(p => p.vz), color: '#d99545' },
-        ]} />
+        ]} /> : <EmptyState compact icon={RouteIcon} title="轨迹数据缺失" description="fmu_out_vehicle_local_position.txt 未随仓库分发，未生成假曲线。" />}
       </Panel>
       <Panel title="实时视频 / 相机" subtitle="未接入仿真图像流或实拍视频">
         <EmptyState compact icon={Video} title="没有可显示的视频源" description="后续可接入 ROS 2 /camera/image_raw 或 WebRTC；当前不使用无关视频代替。" />

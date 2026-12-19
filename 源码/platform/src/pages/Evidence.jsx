@@ -51,6 +51,9 @@ export default function Evidence() {
   return (<div className="page">
     <PageHeader eyebrow="EVIDENCE LEDGER" title="证据与复现" description="每一项“已通过”都绑定范围、文件与未验证项。网页不修改原始证据，也不把历史记录变成实时状态。" actions={<Button variant="primary" icon={Download} onClick={exportBundle}>导出证据索引</Button>} />
     <Notice tone="info" title="最新运行交接：2026-12-11 收口">阶段一既定范围已完成；不代表多机飞行、真实样地、HITL 或全任务性能验收。权威项目口径仍以当前《芒飞有序_项目申报书.docx》为准。</Notice>
+    <Notice tone="warning" title="云端仓库缺少部分运行明细，相关页面已降级显示">
+      本页为证据索引；源码/results/sitl_benchmark/summary_table.csv、源码/results/sitl_runs/ 与 源码/results/orchard_live/evidence/ 未随仓库分发，也未在 Release 中提供。评价页降级使用已跟踪的 midterm 历史汇总（缺失 CPU/内存明细不编造），驾驶舱历史回放与轨迹曲线显示缺失提示，详细影响见 云端运行交接.md 第 11 节。
+    </Notice>
 
     <div className="evidence-summary">
       <div><strong>155</strong><span>Windows / WSL 单元测试</span><StatusBadge tone="green">历史 PASS</StatusBadge></div>
